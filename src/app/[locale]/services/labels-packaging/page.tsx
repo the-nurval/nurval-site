@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { Page } from "@/components/Page";
 import { LabelsSolution } from "@/components/PageBlocks";
 import { Section, SectionTitle } from "@/components/Section";
+import { getDirectionCase } from "@/lib/content";
 import { pageMetadata } from "@/lib/meta";
 
 const IMG = "/images/temp";
@@ -14,6 +15,7 @@ export const generateMetadata = () => pageMetadata("labels");
 export default async function LabelsPage() {
   const t = await getTranslations("Labels");
   const b = await getTranslations("Buttons");
+  const kase = await getDirectionCase("labels");
 
   return (
     <Page active="services">
@@ -82,30 +84,16 @@ export default async function LabelsPage() {
         />
       </Section>
 
-      <Section tone="tint">
-        <CaseBlock
-          image={`${IMG}/m-labels-case.jpg`}
-          imageAlt={t("case.imageAlt")}
-          title={t("case.title")}
-          rows={[
-            {
-              icon: "target",
-              label: t("case.taskLabel"),
-              text: t("case.task"),
-            },
-            {
-              icon: "layers",
-              label: t("case.solutionLabel"),
-              text: t("case.solution"),
-            },
-            {
-              icon: "flag",
-              label: t("case.resultLabel"),
-              text: t("case.result"),
-            },
-          ]}
-        />
-      </Section>
+      {kase && (
+        <Section tone="tint">
+          <CaseBlock
+            image={kase.image}
+            imageAlt={kase.imageAlt}
+            title={kase.title}
+            rows={kase.rows}
+          />
+        </Section>
+      )}
 
       <Section tone="neutral">
         <Steps

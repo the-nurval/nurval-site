@@ -4,6 +4,7 @@ import { Button } from "@/components/Button";
 import { Hero } from "@/components/Hero";
 import { Page } from "@/components/Page";
 import { Section, SectionTitle } from "@/components/Section";
+import { getDirectionCase, getFaq } from "@/lib/content";
 import { pageMetadata } from "@/lib/meta";
 
 const IMG = "/images/temp";
@@ -13,6 +14,8 @@ export const generateMetadata = () => pageMetadata("gifts");
 export default async function GiftsPage() {
   const t = await getTranslations("Gifts");
   const b = await getTranslations("Buttons");
+  const kase = await getDirectionCase("gifts");
+  const faq = await getFaq("gifts");
 
   return (
     <Page active="gifts">
@@ -59,41 +62,20 @@ export default async function GiftsPage() {
         />
       </Section>
 
-      <Section tone="tint">
-        <CaseBlock
-          image={`${IMG}/m-gifts-case.jpg`}
-          imageAlt={t("case.imageAlt")}
-          title={t("case.title")}
-          rows={[
-            {
-              icon: "target",
-              label: t("case.taskLabel"),
-              text: t("case.task"),
-            },
-            {
-              icon: "gift",
-              label: t("case.contentsLabel"),
-              text: t("case.contents"),
-            },
-            {
-              icon: "box",
-              label: t("case.packagingLabel"),
-              text: t("case.packaging"),
-            },
-          ]}
-        />
-      </Section>
+      {kase && (
+        <Section tone="tint">
+          <CaseBlock
+            image={kase.image}
+            imageAlt={kase.imageAlt}
+            title={kase.title}
+            rows={kase.rows}
+          />
+        </Section>
+      )}
 
       <Section>
         <SectionTitle>{t("faq.title")}</SectionTitle>
-        <Faq
-          items={(["minRun", "sample", "choose", "addresses"] as const).map(
-            (k) => ({
-              q: t(`faq.${k}.q`),
-              a: t(`faq.${k}.a`),
-            }),
-          )}
-        />
+        <Faq items={faq} />
       </Section>
 
       <CtaBand

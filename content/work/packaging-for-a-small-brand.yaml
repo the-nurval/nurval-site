@@ -1,0 +1,42 @@
+slug: "Packaging for a small brand"
+category: labels
+order: 1
+example: true
+showOnDirectionPage: true
+title:
+  en: "Packaging for a small brand"
+  et: "Pakend väikesele brändile"
+  ru: "Упаковка для небольшого бренда"
+image: /images/work/packaging-for-a-small-brand/image.jpg
+imageAlt:
+  en: "Jar with a label in an unfolded box"
+  et: "Etiketiga purk lahtivolditud karbis"
+  ru: "Банка с этикеткой в развёрнутой коробке"
+rows:
+  - icon: target
+    label:
+      en: "Task"
+      et: "Ülesanne"
+      ru: "Задача"
+    text:
+      en: "Create recognisable packaging for the launch of a new natural cosmetics line."
+      et: "Luua äratuntav pakend uue looduskosmeetika sarja turuletoomiseks."
+      ru: "Создать узнаваемую упаковку для запуска новой линии натуральной косметики."
+  - icon: layers
+    label:
+      en: "Solution"
+      et: "Lahendus"
+      ru: "Решение"
+    text:
+      en: "We developed the labels, a box with an insert and a leaflet with product information."
+      et: "Töötasime välja etiketid, sisestusega karbi ja tooteinfoga infolehe."
+      ru: "Разработали этикетки, коробку с ложементом и вкладыш с информацией о продукте."
+  - icon: flag
+    label:
+      en: "Result"
+      et: "Tulemus"
+      ru: "Результат"
+    text:
+      en: "A finished design that keeps the product’s natural feel and makes the brand stand out on the shelf."
+      et: "Valmis kujundus, mis hoiab toote looduslikku tunnet ja aitab brändil riiulil silma paista."
+      ru: "Готовый дизайн, который сохраняет натуральность продукта и выделяет бренд на полке."

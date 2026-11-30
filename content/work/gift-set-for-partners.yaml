@@ -1,0 +1,42 @@
+slug: "Gift set for partners"
+category: gifts
+order: 2
+example: true
+showOnDirectionPage: true
+title:
+  en: "Gift set for partners"
+  et: "Kinkekomplekt partneritele"
+  ru: "Подарочный набор для партнёров"
+image: /images/work/gift-set-for-partners/image.jpg
+imageAlt:
+  en: "Partner gift set in a branded box"
+  et: "Partnerite kinkekomplekt brändiga karbis"
+  ru: "Подарочный набор для партнёров в фирменной коробке"
+rows:
+  - icon: target
+    label:
+      en: "Task"
+      et: "Ülesanne"
+      ru: "Задача"
+    text:
+      en: "Prepare a prestigious and practical gift for partners."
+      et: "Valmistada partneritele esinduslik ja praktiline kingitus."
+      ru: "Подготовить статусный и практичный подарок для партнёров."
+  - icon: gift
+    label:
+      en: "Contents"
+      et: "Sisu"
+      ru: "Состав"
+    text:
+      en: "Bottle, notebook, textile and a card, all branded."
+      et: "Pudel, märkmik, tekstiil ja kaart — kõik brändiga."
+      ru: "Бутылка, блокнот, текстиль и открытка — всё с фирменным стилем."
+  - icon: box
+    label:
+      en: "Packaging"
+      et: "Pakend"
+      ru: "Упаковка"
+    text:
+      en: "A premium rigid box with an insert and branded finish."
+      et: "Esinduslik jäik karp sisestuse ja brändiga viimistlusega."
+      ru: "Премиальная жёсткая коробка с ложементом и фирменной отделкой."

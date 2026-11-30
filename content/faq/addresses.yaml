@@ -1,0 +1,11 @@
+id: "Several addresses"
+page: gifts
+order: 4
+question:
+  en: "Can you deliver to several addresses?"
+  et: "Kas saate tarnida mitmele aadressile?"
+  ru: "Можете доставить на несколько адресов?"
+answer:
+  en: "[TODO: delivery to several addresses]"
+  et: "[TODO: tarne mitmele aadressile]"
+  ru: "[TODO: доставка на несколько адресов]"

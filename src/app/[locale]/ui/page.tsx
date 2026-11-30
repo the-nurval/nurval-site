@@ -14,6 +14,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Section, SectionTitle } from "@/components/Section";
+import { getDirectionCase, getFaq } from "@/lib/content";
 
 // Internal component showcase for checking against the canvas. Not for search engines.
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -25,6 +26,8 @@ export default async function UiShowcase() {
   const labels = await getTranslations("Labels");
   const gifts = await getTranslations("Gifts");
   const btn = await getTranslations("Buttons");
+  const kase = await getDirectionCase("labels");
+  const faq = await getFaq("gifts");
 
   return (
     <>
@@ -101,30 +104,16 @@ export default async function UiShowcase() {
           />
         </Section>
 
-        <Section>
-          <CaseBlock
-            image={`${IMG}/m-labels-case.jpg`}
-            imageAlt={labels("case.imageAlt")}
-            title={labels("case.title")}
-            rows={[
-              {
-                icon: "target",
-                label: labels("case.taskLabel"),
-                text: labels("case.task"),
-              },
-              {
-                icon: "layers",
-                label: labels("case.solutionLabel"),
-                text: labels("case.solution"),
-              },
-              {
-                icon: "flag",
-                label: labels("case.resultLabel"),
-                text: labels("case.result"),
-              },
-            ]}
-          />
-        </Section>
+        {kase && (
+          <Section>
+            <CaseBlock
+              image={kase.image}
+              imageAlt={kase.imageAlt}
+              title={kase.title}
+              rows={kase.rows}
+            />
+          </Section>
+        )}
 
         <Section tone="tint">
           <SectionTitle>{home("work.title")}</SectionTitle>
@@ -143,14 +132,7 @@ export default async function UiShowcase() {
 
         <Section tone="neutral">
           <SectionTitle>{gifts("faq.title")}</SectionTitle>
-          <Faq
-            items={(["minRun", "sample", "choose", "addresses"] as const).map(
-              (k) => ({
-                q: gifts(`faq.${k}.q`),
-                a: gifts(`faq.${k}.a`),
-              }),
-            )}
-          />
+          <Faq items={faq} />
         </Section>
 
         <CtaBand
