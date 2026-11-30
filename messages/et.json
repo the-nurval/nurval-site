@@ -11,7 +11,8 @@
       "gifts": "Ärikingitused",
       "work": "Tööd",
       "contact": "Kontakt",
-      "privacy": "Privaatsuspoliitika"
+      "privacy": "Privaatsuspoliitika",
+      "samples": "Näidiste tellimine"
     }
   },
   "Placeholder": {
@@ -276,13 +277,51 @@
     "companyValue": "Nurval OÜ, Tallinn, Eesti",
     "response": "Vastamise aeg",
     "responseValue": "[TODO: vastamise aeg]",
-    "formTitle": "Saada päring",
-    "formPlaceholder": "[TODO: päringuvorm — etapp 4: nimi, ettevõte, e-post, mida vajate, kogus, tähtaeg, fail, kommentaar]"
+    "formTitle": "Saada päring"
   },
   "Privacy": {
     "intro": {
       "title": "Privaatsuspoliitika"
     },
     "body": ["[TODO: privaatsuspoliitika tekst (GDPR) — omanikult]"]
+  },
+  "Forms": {
+    "fields": {
+      "name": "Nimi",
+      "company": "Ettevõte",
+      "email": "E-post",
+      "need": "Mida vajate?",
+      "quantity": "Kogus",
+      "deadline": "Tähtaeg",
+      "file": "Fail (kujundus, logo, näidis)",
+      "comment": "Kommentaar",
+      "samples": "Milliseid näidiseid soovite?",
+      "address": "Tarneaadress"
+    },
+    "optional": "valikuline",
+    "fileHint": "Kuni {mb} MB. Suurema faili puhul lisage link kommentaari.",
+    "consent": "Vormi saatmisega nõustute, et töötleme teie andmeid päringule vastamiseks. <link>Privaatsuspoliitika</link>",
+    "submit": {
+      "request": "Saada päring",
+      "samples": "Telli näidised"
+    },
+    "sending": "Saatmine…",
+    "sent": {
+      "title": "Aitäh!",
+      "request": "Saime teie päringu kätte ja vastame e-posti teel. [TODO: vastamise aeg]",
+      "samples": "Saime teie näidiste päringu kätte ja võtame e-posti teel ühendust. [TODO: millal näidised saadetakse]"
+    },
+    "errors": {
+      "captcha": "Rämpspostikontroll ebaõnnestus. Proovige uuesti.",
+      "invalid": "Palun kontrollige kohustuslikke välju.",
+      "file": "Fail on suurem kui {mb} MB. Lisage kommentaari link.",
+      "delivery": "Midagi läks valesti. Proovige uuesti või kirjutage info@nurval.ee."
+    }
+  },
+  "Samples": {
+    "intro": {
+      "title": "Telli näidised",
+      "lead": "[TODO: üks lause — milliseid näidiseid saadate ja millistel tingimustel]"
+    }
   }
 }
