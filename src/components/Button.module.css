@@ -1,0 +1,71 @@
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 28px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%
+  );
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.primary {
+  background: var(--c-accent);
+  color: #ffffff;
+}
+.primary:hover {
+  background: var(--c-accent-dark);
+  color: #ffffff;
+}
+
+/* Outline: a 2 px frame that follows the cut corner. */
+.outline {
+  background: var(--c-accent);
+  color: var(--c-text);
+}
+.outline::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: #ffffff;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut) + 1px),
+    calc(100% - var(--cut) + 1px) 100%,
+    0 100%
+  );
+}
+.outline:hover {
+  color: var(--c-accent-dark);
+}
+
+.white {
+  background: #ffffff;
+  color: var(--c-accent);
+}
+.white:hover {
+  color: var(--c-accent-dark);
+}
+
+@media (max-width: 599px) {
+  .btn {
+    min-height: 48px;
+    padding: 0 24px;
+  }
+}

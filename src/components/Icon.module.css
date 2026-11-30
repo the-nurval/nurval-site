@@ -1,0 +1,9 @@
+.icon {
+  display: inline-block;
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  background: var(--c-accent);
+  -webkit-mask: var(--icon-src) center / contain no-repeat;
+  mask: var(--icon-src) center / contain no-repeat;
+}

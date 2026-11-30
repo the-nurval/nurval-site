@@ -3,8 +3,101 @@
     "title": "Nurval",
     "description": "[TODO: lehe kirjeldus, umbes 150 tähemärki]"
   },
-  "Home": {
+  "Placeholder": {
     "title": "Nurval",
     "text": "Uus veebileht on valmimas."
+  },
+  "Nav": {
+    "home": "Nurval avaleht",
+    "main": "Peamenüü",
+    "services": "Teenused",
+    "work": "Tööd",
+    "gifts": "Ärikingitused",
+    "contact": "Kontakt",
+    "openMenu": "Ava menüü",
+    "closeMenu": "Sulge menüü"
+  },
+  "Footer": {
+    "company": "Nurval OÜ, Tallinn",
+    "nav": "Jaluse menüü",
+    "privacy": "Privaatsuspoliitika",
+    "language": "Keel"
+  },
+  "Buttons": {
+    "contactUs": "Võta ühendust",
+    "seeWork": "Vaata töid",
+    "allWork": "Kõik tööd",
+    "sendRequest": "Saada päring"
+  },
+  "Home": {
+    "hero": {
+      "title": "Ideed, mida saab käes hoida",
+      "lead": "Trükised, etiketid ja pakendid, tekstiilitrükk ja ärikingitused — ideest valmis tiraažini.",
+      "imageAlt": "Käed laovad paberi värvinäidiseid trükiproovile"
+    },
+    "services": {
+      "title": "Teenused",
+      "printing": "Trükised",
+      "labels": "Etiketid ja pakendid",
+      "textile": "Tekstiilitrükk",
+      "gifts": "Ärikingitused"
+    },
+    "work": {
+      "title": "Tööd",
+      "printAlt": "Brändiga trükitud kalender",
+      "textileAlt": "Tikitud logo jakil"
+    },
+    "steps": {
+      "title": "Kuidas projekt käib",
+      "task": "Ülesanne",
+      "proposal": "Pakkumine",
+      "sample": "Näidis",
+      "production": "Tootmine"
+    },
+    "cta": {
+      "title": "On ülesanne?\nRäägime."
+    }
+  },
+  "Labels": {
+    "make": {
+      "title": "Mida teeme",
+      "selfAdhesive": "Kleebisetiketid",
+      "bottle": "Pudelietiketid",
+      "boxes": "Karbid",
+      "bags": "Paberkotid",
+      "sleeves": "Ümbrised ja vahelehed",
+      "inserts": "Karbi sisestused"
+    },
+    "case": {
+      "title": "Pakend väikesele brändile",
+      "imageAlt": "Etiketiga purk lahtivolditud karbis",
+      "taskLabel": "Ülesanne",
+      "task": "Luua äratuntav pakend uue looduskosmeetika sarja turuletoomiseks.",
+      "solutionLabel": "Lahendus",
+      "solution": "Töötasime välja etiketid, sisestusega karbi ja tooteinfoga infolehe.",
+      "resultLabel": "Tulemus",
+      "result": "Valmis kujundus, mis hoiab toote looduslikku tunnet ja aitab brändil riiulil silma paista."
+    }
+  },
+  "Gifts": {
+    "faq": {
+      "title": "KKK",
+      "minRun": {
+        "q": "Mis on minimaalne tiraaž?",
+        "a": "[TODO: kinkekomplektide minimaalne tiraaž]"
+      },
+      "sample": {
+        "q": "Kas saame esmalt näidise?",
+        "a": "[TODO: näidise tingimused — tasuta / tasuline / arvestatakse tellimusse]"
+      },
+      "choose": {
+        "q": "Kas aitate valida, mis komplekti läheb?",
+        "a": "[TODO: kuidas aitame tooteid valida]"
+      },
+      "addresses": {
+        "q": "Kas saate tarnida mitmele aadressile?",
+        "a": "[TODO: tarne mitmele aadressile]"
+      }
+    }
   }
 }
