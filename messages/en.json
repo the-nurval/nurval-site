@@ -11,7 +11,8 @@
       "gifts": "Corporate gifts",
       "work": "Work",
       "contact": "Contact",
-      "privacy": "Privacy policy"
+      "privacy": "Privacy policy",
+      "samples": "Order samples"
     }
   },
   "Placeholder": {
@@ -276,13 +277,51 @@
     "companyValue": "Nurval OÜ, Tallinn, Estonia",
     "response": "Response time",
     "responseValue": "[TODO: response time]",
-    "formTitle": "Send a request",
-    "formPlaceholder": "[TODO: request form — stage 4: name, company, e-mail, what you need, quantity, deadline, file, comment]"
+    "formTitle": "Send a request"
   },
   "Privacy": {
     "intro": {
       "title": "Privacy policy"
     },
     "body": ["[TODO: privacy policy text (GDPR) — provided by the owner]"]
+  },
+  "Forms": {
+    "fields": {
+      "name": "Name",
+      "company": "Company",
+      "email": "E-mail",
+      "need": "What do you need?",
+      "quantity": "Quantity",
+      "deadline": "Deadline",
+      "file": "File (layout, logo, reference)",
+      "comment": "Comment",
+      "samples": "Which samples would you like?",
+      "address": "Delivery address"
+    },
+    "optional": "optional",
+    "fileHint": "Up to {mb} MB. Larger files — send a link in the comment.",
+    "consent": "By sending the form you agree that we process your data to answer your request. <link>Privacy policy</link>",
+    "submit": {
+      "request": "Send a request",
+      "samples": "Order samples"
+    },
+    "sending": "Sending…",
+    "sent": {
+      "title": "Thank you!",
+      "request": "We have received your request and will reply by e-mail. [TODO: response time]",
+      "samples": "We have received your samples request and will contact you by e-mail. [TODO: when samples are sent]"
+    },
+    "errors": {
+      "captcha": "Spam check failed. Please try again.",
+      "invalid": "Please check the required fields.",
+      "file": "The file is larger than {mb} MB. Send a link in the comment instead.",
+      "delivery": "Something went wrong. Please try again or write to info@nurval.ee."
+    }
+  },
+  "Samples": {
+    "intro": {
+      "title": "Order samples",
+      "lead": "[TODO: one sentence — which samples you send and on what terms]"
+    }
   }
 }

@@ -35,7 +35,7 @@ export default async function WorkPage() {
       <CtaBand
         title={t("cta.title")}
         action={
-          <Button href="/contact" variant="white" arrow>
+          <Button href="/samples" variant="white" arrow>
             {b("orderSamples")}
           </Button>
         }

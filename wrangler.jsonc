@@ -2,12 +2,22 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // New worker for the site. Not "nurval" — that worker serves the coming-soon page.
   "name": "nurval-site",
-  "main": ".open-next/worker.js",
+  "main": "worker.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
+  },
+  // Files attached to requests. Create the bucket once: `npx wrangler r2 bucket create nurval-uploads`.
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "nurval-uploads" }],
+  // Non-secret settings. Secrets (SMTP_*, TURNSTILE_SECRET, SUPABASE_*) — via `wrangler secret put`, see docs/SETUP.md.
+  "vars": {
+    "SITE_URL": "https://nurval.ee",
+    "NOTIFY_TO": "info@nurval.ee",
+    "SMTP_HOST": "",
+    "SMTP_PORT": "465",
+    "CRM_URL": "",
   },
   "services": [
     {

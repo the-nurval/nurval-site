@@ -10,7 +10,8 @@ export type PageKey =
   | "gifts"
   | "work"
   | "contact"
-  | "privacy";
+  | "privacy"
+  | "samples";
 
 /** Title and description per page. Full SEO (hreflang, OG, schema) comes in stage 5. */
 export async function pageMetadata(page: PageKey): Promise<Metadata> {

@@ -59,7 +59,7 @@ export default async function CasePage({
       <CtaBand
         title={w("cta.title")}
         action={
-          <Button href="/contact" variant="white" arrow>
+          <Button href="/samples" variant="white" arrow>
             {b("orderSamples")}
           </Button>
         }
