@@ -1,0 +1,14 @@
+/* Base styles. Design tokens and components arrive in stage 1. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #111111;
+  background: #ffffff;
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
