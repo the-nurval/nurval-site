@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { CaseBlock, CtaBand } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Page, PageIntro } from "@/components/Page";
 import { Section } from "@/components/Section";
 import { getCase, getCaseSlugs } from "@/lib/content";
+import { buildMetadata } from "@/lib/seo";
+import { breadcrumbs, JsonLd } from "@/components/JsonLd";
 
 export async function generateStaticParams() {
   return (await getCaseSlugs()).map((slug) => ({ slug }));
@@ -19,8 +21,14 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = await getCase(slug);
   if (!item) notFound();
-  const meta = await getTranslations("Meta");
-  return { title: `${item.title} — Nurval`, description: meta("description") };
+  const locale = await getLocale();
+  return buildMetadata({
+    locale,
+    path: `/work/${slug}`,
+    title: `${item.title} — Nurval`,
+    description: item.rows[0]?.text ?? item.title,
+    image: item.image,
+  });
 }
 
 // Case template. No new-style mockup yet: built from existing components.
@@ -33,10 +41,17 @@ export default async function CasePage({
   const w = await getTranslations("Work");
   const home = await getTranslations("Home");
   const b = await getTranslations("Buttons");
+  const meta = await getTranslations("Meta");
   const category = home(`services.${item.category}`);
 
   return (
     <Page active="work">
+      <JsonLd
+        data={await breadcrumbs([
+          { name: meta("pages.work"), path: "/work" },
+          { name: item.title, path: `/work/${item.slug}` },
+        ])}
+      />
       <PageIntro
         title={item.title}
         lead={item.example ? `${category} · ${w("exampleNote")}` : category}

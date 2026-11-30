@@ -3,6 +3,7 @@ import { CtaBand, DirectionCards, Steps } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Page, PageIntro } from "@/components/Page";
 import { Section } from "@/components/Section";
+import { PageLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 
 export const generateMetadata = () => pageMetadata("services");
@@ -15,6 +16,7 @@ export default async function ServicesPage() {
 
   return (
     <Page active="services">
+      <PageLd page="services" />
       <PageIntro title={t("intro.title")} lead={t("intro.lead")} />
 
       <Section tone="neutral">

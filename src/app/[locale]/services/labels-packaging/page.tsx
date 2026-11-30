@@ -6,6 +6,7 @@ import { Page } from "@/components/Page";
 import { LabelsSolution } from "@/components/PageBlocks";
 import { Section, SectionTitle } from "@/components/Section";
 import { getDirectionCase } from "@/lib/content";
+import { PageLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 
 const IMG = "/images/temp";
@@ -19,6 +20,7 @@ export default async function LabelsPage() {
 
   return (
     <Page active="services">
+      <PageLd page="labels" />
       <Hero
         title={t("hero.title")}
         lead={t("hero.lead")}

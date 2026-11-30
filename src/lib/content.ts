@@ -26,8 +26,8 @@ export type WorkCase = {
   rows: { icon: IconName; label: string; text: string }[];
 };
 
-export async function getCases(): Promise<WorkCase[]> {
-  const locale = await getLocale();
+export async function getCases(forLocale?: string): Promise<WorkCase[]> {
+  const locale = forLocale ?? (await getLocale());
   const all = await reader.collections.work.all();
   return all
     .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0))
