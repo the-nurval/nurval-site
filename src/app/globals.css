@@ -37,6 +37,7 @@
 
   --icon: 56px;
   --cut: 16px;
+  --header-h: 80px;
 }
 
 @media (max-width: 1023px) {
@@ -74,6 +75,7 @@
     --fs-lead: 17px;
     --fs-tile: 18px;
     --icon: 48px;
+    --header-h: 56px;
   }
 }
 
@@ -85,6 +87,9 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Smooth in-page scrolling; anchored sections stop below the sticky header. */
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
 }
 
 body {
@@ -146,10 +151,43 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* Right-aligned row for navigation buttons ("All work" and the like). */
+.actions-end {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/*
+ * Blocks fade up as they scroll into view (CSS scroll-driven animations).
+ * Browsers without support simply show the content; reduced motion turns it off above.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal > * {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -64,7 +64,7 @@ export default async function CasePage({
           title={item.title}
           rows={item.rows}
         />
-        <div>
+        <div className="actions-end">
           <Button href="/work" variant="outline">
             {w("back")}
           </Button>

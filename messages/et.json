@@ -34,20 +34,28 @@
     "text": "Uus veebileht on valmimas."
   },
   "Nav": {
-    "home": "Nurval avaleht",
+    "home": "Avaleht",
     "main": "Peamenüü",
     "services": "Teenused",
     "work": "Tööd",
     "gifts": "Ärikingitused",
     "contact": "Kontakt",
     "openMenu": "Ava menüü",
-    "closeMenu": "Sulge menüü"
+    "closeMenu": "Sulge menüü",
+    "logo": "Nurval — avaleht",
+    "language": "Keel"
   },
   "Footer": {
-    "company": "Nurval OÜ, Tallinn",
     "nav": "Jaluse menüü",
     "privacy": "Privaatsuspoliitika",
-    "language": "Keel"
+    "language": "Keel",
+    "contactsTitle": "Kontaktid",
+    "address": "[TODO: tänav ja maja], Tallinn, Eesti",
+    "phone": "[TODO: telefon]",
+    "regCode": "[TODO: registrikood]",
+    "servicesTitle": "Teenused",
+    "navTitle": "Leht",
+    "samples": "Telli näidised"
   },
   "Buttons": {
     "contactUs": "Võta ühendust",
@@ -67,7 +75,8 @@
       "printing": "Trükised",
       "labels": "Etiketid ja pakendid",
       "textile": "Tekstiilitrükk",
-      "gifts": "Ärikingitused"
+      "gifts": "Ärikingitused",
+      "placeholder": "[TODO: suuna foto]"
     },
     "work": {
       "title": "Tööd",
@@ -83,10 +92,18 @@
       "task": "Ülesanne",
       "proposal": "Pakkumine",
       "sample": "Näidis",
-      "production": "Tootmine"
+      "production": "Tootmine ja tarne",
+      "taskText": "Saatke meile ülesanne ja failid — kontrollime küljenduse enne trükki tasuta.",
+      "proposalText": "Valime materjalid ja tehnika ning arvutame hinna. [TODO: kui kiiresti saadame pakkumise]",
+      "sampleText": "[TODO: näidise tingimused — tasuta / tasuline / arvestatakse tellimusse]",
+      "productionText": "Toodame ja toimetame kohale — peaaegu alati tasuta ja teile sobival ajal, ka õhtul või laupäeval."
     },
     "cta": {
       "title": "On ülesanne?\nRäägime."
+    },
+    "next": "Teenused",
+    "sections": {
+      "label": "Lehe osad"
     }
   },
   "Services": {

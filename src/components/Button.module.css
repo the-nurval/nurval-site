@@ -23,6 +23,10 @@
     color 0.15s;
 }
 
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
 .primary {
   background: var(--c-accent);
   color: #ffffff;

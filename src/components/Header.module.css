@@ -1,14 +1,26 @@
+/* Sticky header on every screen size. */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background: var(--c-bg);
+  transition: box-shadow 0.2s ease;
+}
+.scrolled {
+  box-shadow:
+    0 1px 0 var(--c-placeholder),
+    0 6px 16px rgb(17 17 17 / 0.04);
 }
 
 .bar {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding-top: 24px;
-  padding-bottom: 24px;
+  height: var(--header-h);
+  background: var(--c-bg);
 }
 
 .logo {
@@ -30,31 +42,73 @@
 .navLink {
   padding: 8px 0;
   text-decoration: none;
+  background: linear-gradient(var(--c-accent), var(--c-accent)) no-repeat left
+    bottom / 0 3px;
+  transition:
+    background-size 0.25s ease,
+    color 0.2s ease;
+}
+.navLink:hover {
+  background-size: 100% 3px;
 }
 .navLink[aria-current="page"] {
-  box-shadow: inset 0 -3px 0 var(--c-accent);
+  background-size: 100% 3px;
 }
 
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
+/* ---------- mobile menu button: three lines that turn into a cross ---------- */
 .burger {
   display: none;
   width: 44px;
   height: 44px;
   align-items: center;
   justify-content: center;
+  margin-left: -10px;
   padding: 0;
   border: 0;
   background: none;
   color: var(--c-text);
   cursor: pointer;
 }
+.burgerBox {
+  position: relative;
+  width: 24px;
+  height: 18px;
+}
+.burgerBox span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease,
+    top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.burgerBox span:nth-child(1) {
+  top: 0;
+}
+.burgerBox span:nth-child(2) {
+  top: 8px;
+}
+.burgerBox span:nth-child(3) {
+  top: 16px;
+}
+.isOpen .burgerBox span:nth-child(1) {
+  top: 8px;
+  transform: rotate(45deg);
+}
+.isOpen .burgerBox span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.isOpen .burgerBox span:nth-child(3) {
+  top: 8px;
+  transform: rotate(-45deg);
+}
 
-.mobileNav {
+/* ---------- full-screen menu (mobile only) ---------- */
+.menu {
   display: none;
 }
 
@@ -66,38 +120,96 @@
 
 @media (max-width: 599px) {
   .bar {
-    gap: 16px;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    gap: 8px;
+  }
+  .logo {
+    justify-self: center;
   }
   .logo img {
     height: 28px;
   }
-  .nav {
-    display: none;
-  }
+  .nav,
   .contact {
-    min-height: 44px;
-    padding: 0 20px;
-    font-size: 15px;
+    display: none;
   }
   .burger {
     display: flex;
   }
-  .mobileNav {
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    padding-bottom: 16px;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: calc(var(--header-h) + 24px) var(--gutter) 48px;
+    background: var(--c-bg);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0s linear 0.3s;
+  }
+  .isOpen .menu {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease;
+  }
+
+  .menuNav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .menuLink,
+  .menuLangs {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      color 0.2s ease;
+  }
+  .isOpen .menuLink,
+  .isOpen .menuLangs {
+    opacity: 1;
+    transform: none;
+  }
+  .menuLink {
     font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 600;
-  }
-  .mobileLink {
-    padding: 12px 0;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
     text-decoration: none;
-    border-top: 1px solid var(--c-placeholder);
+    color: var(--c-muted);
   }
-  .mobileLink[aria-current="page"] {
-    color: var(--c-accent);
+  .menuLink[aria-current="page"],
+  .menuLink:hover {
+    color: var(--c-text);
+  }
+
+  .menuLangs {
+    display: flex;
+    gap: 28px;
+  }
+  .menuLang {
+    min-width: 44px;
+    padding: 8px 0;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    color: var(--c-muted);
+  }
+  .menuLang[aria-current] {
+    color: var(--c-text);
   }
 }

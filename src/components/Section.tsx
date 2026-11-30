@@ -14,7 +14,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={`${styles.section} ${styles[tone]}`}>
-      <div className={`wrap ${styles.inner}`}>{children}</div>
+      <div className={`wrap reveal ${styles.inner}`}>{children}</div>
     </section>
   );
 }
