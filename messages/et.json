@@ -13,7 +13,21 @@
       "contact": "Kontakt",
       "privacy": "Privaatsuspoliitika",
       "samples": "Näidiste tellimine"
-    }
+    },
+    "descriptions": {
+      "services": "[TODO: lehe kirjeldus, umbes 150 tähemärki]",
+      "work": "[TODO: lehe kirjeldus, umbes 150 tähemärki]",
+      "contact": "[TODO: lehe kirjeldus, umbes 150 tähemärki]",
+      "privacy": "[TODO: lehe kirjeldus, umbes 150 tähemärki]",
+      "samples": "[TODO: lehe kirjeldus, umbes 150 tähemärki]",
+      "home": "Trükised, etiketid ja pakendid, tekstiilitrükk ja ärikingitused — ideest valmis tiraažini.",
+      "labels": "Kujundame toote välimuse — tekstuursest etiketist kuni eritellimusel sisestusega karbini.",
+      "printing": "Visiitkaartidest kataloogideni — valime paberi, trükiviisi ja viimistluse vastavalt ülesandele ja eelarvele.",
+      "textile": "T-särgid, pusad, riidest kotid ja muu tekstiil teie kujundusega — ühest näidisest täistiraažini.",
+      "gifts": "Koostame kinkekomplekte klientidele, partneritele ja meeskonnale — ideest ja toodete valikust kuni pakkimise ja tarneni."
+    },
+    "organization": "Trükised, etiketid ja pakendid, tekstiilitrükk ja ärikingitused ettevõtetele. Tallinn, Eesti.",
+    "breadcrumbHome": "Avaleht"
   },
   "Placeholder": {
     "title": "Nurval",

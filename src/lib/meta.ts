@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { buildMetadata } from "./seo";
 
 export type PageKey =
   | "home"
@@ -13,11 +14,37 @@ export type PageKey =
   | "privacy"
   | "samples";
 
-/** Title and description per page. Full SEO (hreflang, OG, schema) comes in stage 5. */
+/** URL path (without locale) of each page. */
+export const PAGE_PATH: Record<PageKey, string> = {
+  home: "",
+  services: "/services",
+  labels: "/services/labels-packaging",
+  printing: "/services/printing",
+  textile: "/services/textile-printing",
+  gifts: "/corporate-gifts",
+  work: "/work",
+  contact: "/contact",
+  privacy: "/privacy",
+  samples: "/samples",
+};
+
+/** Share images: the page's hero photo where there is one (temporary photos for now). */
+const PAGE_IMAGE: Partial<Record<PageKey, string>> = {
+  home: "/images/temp/m-home-hero.jpg",
+  labels: "/images/temp/m-labels-hero.jpg",
+  printing: "/images/temp/m-print-hero.jpg",
+  textile: "/images/temp/m-textile-hero.jpg",
+  gifts: "/images/temp/m-gifts-hero.jpg",
+};
+
 export async function pageMetadata(page: PageKey): Promise<Metadata> {
   const t = await getTranslations("Meta");
-  return {
+  const locale = await getLocale();
+  return buildMetadata({
+    locale,
+    path: PAGE_PATH[page],
     title: page === "home" ? t("pages.home") : `${t(`pages.${page}`)} — Nurval`,
-    description: t("description"),
-  };
+    description: t(`descriptions.${page}`),
+    image: PAGE_IMAGE[page],
+  });
 }

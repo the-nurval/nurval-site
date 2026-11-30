@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { Page } from "@/components/Page";
 import { Section, SectionTitle } from "@/components/Section";
 import { getDirectionCase, getFaq } from "@/lib/content";
+import { faqPage, PageLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 
 const IMG = "/images/temp";
@@ -19,6 +20,7 @@ export default async function GiftsPage() {
 
   return (
     <Page active="gifts">
+      <PageLd page="gifts" extra={[faqPage(faq)]} />
       <Hero
         title={t("hero.title")}
         lead={t("hero.lead")}

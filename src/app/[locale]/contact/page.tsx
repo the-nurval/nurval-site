@@ -3,6 +3,7 @@ import { Page, PageIntro } from "@/components/Page";
 import { LeadForm } from "@/components/LeadForm";
 import { ContactList } from "@/components/PageBlocks";
 import { Section, SectionTitle } from "@/components/Section";
+import { PageLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 
 export const generateMetadata = () => pageMetadata("contact");
@@ -13,6 +14,7 @@ export default async function ContactPage() {
 
   return (
     <Page>
+      <PageLd page="contact" />
       <PageIntro title={t("intro.title")} lead={t("intro.lead")} />
 
       <Section tone="neutral">

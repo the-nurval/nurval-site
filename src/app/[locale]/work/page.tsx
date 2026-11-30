@@ -5,6 +5,7 @@ import { Page, PageIntro } from "@/components/Page";
 import { CaseCards } from "@/components/PageBlocks";
 import { Section } from "@/components/Section";
 import { getCases } from "@/lib/content";
+import { PageLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 
 export const generateMetadata = () => pageMetadata("work");
@@ -18,6 +19,7 @@ export default async function WorkPage() {
 
   return (
     <Page active="work">
+      <PageLd page="work" />
       <PageIntro title={t("intro.title")} lead={t("intro.lead")} />
 
       <Section tone="neutral">

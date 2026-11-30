@@ -68,3 +68,8 @@
 2. Письмо пришло на info@nurval.ee, в нём есть ссылки на файл и на сделку.
 3. В CRM появились компания, контакт и сделка на этапе «Заявка».
 4. Отправить заявку на образцы на `/en/samples`.
+
+## 5. Аналитика и поиск (после запуска)
+
+- **Cloudflare Web Analytics** — без cookies, баннер согласия не нужен. Cloudflare → Analytics & Logs → Web Analytics → Add a site → `nurval.ee` → включить автоматическую установку (сайт проксируется через Cloudflare, код в сайт добавлять не нужно).
+- **Google Search Console** и **Bing Webmaster Tools** — добавить домен `nurval.ee` (проверка через DNS-запись TXT — это отдельная запись, существующие TXT Spacemail не трогаем), отправить `https://nurval.ee/sitemap.xml`.

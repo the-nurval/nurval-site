@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { Page } from "@/components/Page";
 import { Techniques } from "@/components/PageBlocks";
 import { Section, SectionTitle } from "@/components/Section";
+import { PageLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 
 const IMG = "/images/temp";
@@ -17,6 +18,7 @@ export default async function TextilePage() {
 
   return (
     <Page active="services">
+      <PageLd page="textile" />
       <Hero
         title={t("hero.title")}
         lead={t("hero.lead")}

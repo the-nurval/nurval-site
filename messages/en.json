@@ -13,7 +13,21 @@
       "contact": "Contact",
       "privacy": "Privacy policy",
       "samples": "Order samples"
-    }
+    },
+    "descriptions": {
+      "services": "[TODO: page description, about 150 characters]",
+      "work": "[TODO: page description, about 150 characters]",
+      "contact": "[TODO: page description, about 150 characters]",
+      "privacy": "[TODO: page description, about 150 characters]",
+      "samples": "[TODO: page description, about 150 characters]",
+      "home": "Printing, labels and packaging, textile printing and corporate gifts — from idea to finished run.",
+      "labels": "We design how your product looks — from a textured label to a box with a custom insert.",
+      "printing": "From business cards to catalogues — we’ll choose the paper, print method and finish for your task and budget.",
+      "textile": "T-shirts, hoodies, tote bags and other textiles with your design — from a single sample to a full run.",
+      "gifts": "We create gift sets for clients, partners and your team — from the idea and choice of items to packing and delivery."
+    },
+    "organization": "Printing, labels and packaging, textile printing and corporate gifts for businesses. Tallinn, Estonia.",
+    "breadcrumbHome": "Home"
   },
   "Placeholder": {
     "title": "Nurval",
