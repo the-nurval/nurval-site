@@ -34,20 +34,28 @@
     "text": "The new website is under construction."
   },
   "Nav": {
-    "home": "Nurval home",
+    "home": "Home",
     "main": "Main",
     "services": "Services",
     "work": "Work",
     "gifts": "Corporate gifts",
     "contact": "Contact",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "logo": "Nurval — home page",
+    "language": "Language"
   },
   "Footer": {
-    "company": "Nurval OÜ, Tallinn",
     "nav": "Footer",
     "privacy": "Privacy policy",
-    "language": "Language"
+    "language": "Language",
+    "contactsTitle": "Contacts",
+    "address": "[TODO: street address], Tallinn, Estonia",
+    "phone": "[TODO: phone]",
+    "regCode": "[TODO: registry code]",
+    "servicesTitle": "Services",
+    "navTitle": "Site",
+    "samples": "Order samples"
   },
   "Buttons": {
     "contactUs": "Contact us",
@@ -67,7 +75,8 @@
       "printing": "Printing",
       "labels": "Labels & packaging",
       "textile": "Textile printing",
-      "gifts": "Corporate gifts"
+      "gifts": "Corporate gifts",
+      "placeholder": "[TODO: photo of the direction]"
     },
     "work": {
       "title": "Work",
@@ -83,10 +92,18 @@
       "task": "Task",
       "proposal": "Proposal",
       "sample": "Sample",
-      "production": "Production"
+      "production": "Production & delivery",
+      "taskText": "Send us your task and files — we check the layout before printing for free.",
+      "proposalText": "We choose materials and technique and calculate the price. [TODO: how fast we send a quote]",
+      "sampleText": "[TODO: sample terms — free / paid / credited to the order]",
+      "productionText": "We produce and deliver — almost always free and at a time that suits you, even in the evening or on Saturday."
     },
     "cta": {
       "title": "Got a task?\nLet’s talk."
+    },
+    "next": "Services",
+    "sections": {
+      "label": "Page sections"
     }
   },
   "Services": {

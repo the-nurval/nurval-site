@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import { ScrollCue } from "./ScrollCue";
 import styles from "./Hero.module.css";
 
 export function Hero({
@@ -8,12 +9,15 @@ export function Hero({
   actions,
   image,
   imageAlt,
+  next,
 }: {
   title: string;
   lead: string;
   actions: ReactNode;
   image: string;
   imageAlt: string;
+  /** "Next section" cue under the first screen: label and in-page anchor. */
+  next?: { label: string; href: string };
 }) {
   return (
     <section className={styles.hero}>
@@ -36,6 +40,7 @@ export function Hero({
           />
         </div>
       </div>
+      {next && <ScrollCue label={next.label} href={next.href} />}
     </section>
   );
 }

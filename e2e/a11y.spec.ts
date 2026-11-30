@@ -6,6 +6,8 @@ import { PAGES } from "./pages";
 for (const path of PAGES) {
   test(`a11y /en${path || "/"}`, async ({ page }, info) => {
     test.skip(info.project.name === "tablet", "desktop and mobile are enough");
+    // Scroll-in animations off: axe should judge the final colours, not a fading frame.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`/en${path}`);
     // @axe-core/playwright is typed against its own playwright-core copy; the runtime object is the same.
     const { violations } = await new AxeBuilder({ page: page as never })

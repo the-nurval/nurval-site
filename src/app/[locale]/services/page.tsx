@@ -6,6 +6,9 @@ import { Section } from "@/components/Section";
 import { PageLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 
+// Temporary photos from the mockups.
+const IMG = "/images/temp";
+
 export const generateMetadata = () => pageMetadata("services");
 
 // No mockup for this page yet: built only from existing components.
@@ -26,21 +29,25 @@ export default async function ServicesPage() {
               icon: "layers",
               label: home("services.printing"),
               href: "/services/printing",
+              image: `${IMG}/m-print-hero.jpg`,
             },
             {
               icon: "box",
               label: home("services.labels"),
               href: "/services/labels-packaging",
+              image: `${IMG}/m-labels-hero.jpg`,
             },
             {
               icon: "tee",
               label: home("services.textile"),
               href: "/services/textile-printing",
+              image: `${IMG}/m-textile-hero.jpg`,
             },
             {
               icon: "gift",
               label: home("services.gifts"),
               href: "/corporate-gifts",
+              image: `${IMG}/m-gifts-hero.jpg`,
             },
           ]}
         />

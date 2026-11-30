@@ -15,7 +15,9 @@ export function WorkCollage({
 }) {
   const [big, a, b] = items;
   const fig = (p: Photo & { caption: string }, cls: string) => (
-    <figure className={styles.fig}>
+    <figure
+      className={`${styles.fig} ${cls === styles.big ? styles.figBig : ""}`}
+    >
       <Image
         src={p.src}
         alt={p.alt}

@@ -83,7 +83,7 @@ export default async function TextilePage() {
             { src: `${IMG}/m-textile-ex2.jpg`, alt: t("examples.alt2") },
           ]}
         />
-        <div>
+        <div className="actions-end">
           <Button href="/work" variant="outline">
             {b("allWork")}
           </Button>

@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { Page } from "@/components/Page";
 import { WorkCollage } from "@/components/PageBlocks";
 import { Section, SectionTitle } from "@/components/Section";
+import { SectionDots } from "@/components/SectionDots";
 import { PageLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 
@@ -19,11 +20,20 @@ export default async function HomePage() {
   return (
     <Page>
       <PageLd page="home" />
+      <SectionDots
+        label={t("sections.label")}
+        items={[
+          { id: "services", label: t("services.title") },
+          { id: "work", label: t("work.title") },
+          { id: "process", label: t("steps.title") },
+        ]}
+      />
       <Hero
         title={t("hero.title")}
         lead={t("hero.lead")}
         image={`${IMG}/m-home-hero.jpg`}
         imageAlt={t("hero.imageAlt")}
+        next={{ label: t("next"), href: "#services" }}
         actions={
           <>
             <Button href="/contact" arrow>
@@ -44,27 +54,31 @@ export default async function HomePage() {
               icon: "layers",
               label: t("services.printing"),
               href: "/services/printing",
+              image: `${IMG}/m-print-hero.jpg`,
             },
             {
               icon: "box",
               label: t("services.labels"),
               href: "/services/labels-packaging",
+              image: `${IMG}/m-labels-hero.jpg`,
             },
             {
               icon: "tee",
               label: t("services.textile"),
               href: "/services/textile-printing",
+              image: `${IMG}/m-textile-hero.jpg`,
             },
             {
               icon: "gift",
               label: t("services.gifts"),
               href: "/corporate-gifts",
+              image: `${IMG}/m-gifts-hero.jpg`,
             },
           ]}
         />
       </Section>
 
-      <Section>
+      <Section id="work">
         <SectionTitle>{t("work.title")}</SectionTitle>
         <WorkCollage
           items={[
@@ -85,21 +99,37 @@ export default async function HomePage() {
             },
           ]}
         />
-        <div>
+        <div className="actions-end">
           <Button href="/work" variant="outline">
             {b("allWork")}
           </Button>
         </div>
       </Section>
 
-      <Section tone="tint">
+      <Section tone="tint" id="process">
         <Steps
           title={t("steps.title")}
           items={[
-            { icon: "target", label: t("steps.task") },
-            { icon: "layers", label: t("steps.proposal") },
-            { icon: "cube", label: t("steps.sample") },
-            { icon: "factory", label: t("steps.production") },
+            {
+              icon: "target",
+              label: t("steps.task"),
+              text: t("steps.taskText"),
+            },
+            {
+              icon: "layers",
+              label: t("steps.proposal"),
+              text: t("steps.proposalText"),
+            },
+            {
+              icon: "cube",
+              label: t("steps.sample"),
+              text: t("steps.sampleText"),
+            },
+            {
+              icon: "factory",
+              label: t("steps.production"),
+              text: t("steps.productionText"),
+            },
           ]}
         />
       </Section>

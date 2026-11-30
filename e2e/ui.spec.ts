@@ -10,13 +10,22 @@ test("mobile menu opens and closes", async ({ page }, info) => {
   expect(box!.height).toBeGreaterThanOrEqual(44);
   await burger.click();
   await expect(burger).toHaveAttribute("aria-expanded", "true");
-  await expect(page.locator("#mobile-menu a")).toHaveText([
+  const links = page.locator("#mobile-menu nav a");
+  await expect(links).toHaveText([
+    "Avaleht",
     "Teenused",
     "Tööd",
     "Ärikingitused",
+    "Kontakt",
   ]);
-  await page.locator("#mobile-menu a").first().click();
+  await expect(page.locator("#mobile-menu [role=group] a")).toHaveText([
+    "EN",
+    "ET",
+    "RU",
+  ]);
+  await links.nth(1).click();
   await expect(page).toHaveURL(/\/et\/services$/);
+  await expect(burger).toHaveAttribute("aria-expanded", "false");
 });
 
 test("language switch keeps the page", async ({ page }) => {
@@ -36,4 +45,37 @@ test("FAQ opens", async ({ page }) => {
   const item = page.locator("details").first();
   await item.locator("summary").click();
   await expect(item).toHaveAttribute("open", "");
+});
+
+test("header stays on top while scrolling", async ({ page }) => {
+  await page.goto("/en");
+  await page.evaluate(() => window.scrollTo(0, 2000));
+  await expect(page.locator("header").first()).toBeInViewport();
+});
+
+test("mobile header: menu left, logo centre, no Contact button", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "mobile only");
+  await page.goto("/en");
+  const burger = await page
+    .locator('button[aria-controls="mobile-menu"]')
+    .boundingBox();
+  const logo = await page.locator("header a[aria-label]").first().boundingBox();
+  expect(burger!.x).toBeLessThan(40);
+  expect(Math.abs(logo!.x + logo!.width / 2 - 195)).toBeLessThan(8);
+  await expect(
+    page.locator("header").getByRole("link", { name: "Contact", exact: true }),
+  ).toBeHidden();
+});
+
+test("scroll cue moves to the services section", async ({ page }) => {
+  await page.goto("/en");
+  await page
+    .getByRole("link", { name: "Services" })
+    .filter({ has: page.locator("svg") })
+    .last()
+    .click();
+  await expect(page).toHaveURL(/#services$/);
+  await expect(page.locator("#services h2")).toBeInViewport();
 });

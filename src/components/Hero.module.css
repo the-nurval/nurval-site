@@ -80,6 +80,10 @@
   .media {
     flex: none;
   }
+  /* Tablet and mobile: photo first, then title, text and buttons. */
+  .media {
+    order: -1;
+  }
   .shape {
     left: -24px;
     right: 48px;

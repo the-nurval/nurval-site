@@ -23,27 +23,34 @@ export function Tiles({
   );
 }
 
-/** Process steps: icon first, small step number above the label. 4 / 2 / 1 columns. */
+/** Process steps: icon first, small step number above the label, optional short fact below. 4 / 2 / 1 columns. */
 export function Steps({
   title,
   items,
 }: {
   title: string;
-  items: { icon: IconName; label: string }[];
+  items: { icon: IconName; label: string; text?: string }[];
 }) {
+  const detailed = items.some((it) => it.text);
   return (
     <>
       <SectionTitle>{title}</SectionTitle>
       <ol className={`${styles.grid} ${styles.cols4}`}>
         {items.map((it, i) => (
-          <li key={it.label} className={styles.step}>
-            <Icon name={it.icon} />
-            <span className={styles.stepText}>
-              <span className={styles.stepNo}>
-                {String(i + 1).padStart(2, "0")}
+          <li
+            key={it.label}
+            className={`${styles.step} ${detailed ? styles.stepDetailed : ""}`}
+          >
+            <span className={styles.stepHead}>
+              <Icon name={it.icon} />
+              <span className={styles.stepText}>
+                <span className={styles.stepNo}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className={styles.tileLabel}>{it.label}</span>
               </span>
-              <span className={styles.tileLabel}>{it.label}</span>
             </span>
+            {it.text && <p className={styles.stepBody}>{it.text}</p>}
           </li>
         ))}
       </ol>
@@ -51,21 +58,45 @@ export function Steps({
   );
 }
 
-/** Direction cards on Home: 4 / 2 / 1 columns. */
+/** Direction cards: icon and title on the left, photo in a slanted panel on the right. 2 / 2 / 1 columns. */
 export function DirectionCards({
   items,
 }: {
-  items: { icon: IconName; label: string; href: string }[];
+  items: {
+    icon: IconName;
+    label: string;
+    href: string;
+    image?: string;
+    imageAlt?: string;
+    placeholder?: string;
+  }[];
 }) {
   return (
-    <ul className={`${styles.grid} ${styles.cols4}`}>
+    <ul className={`${styles.grid} ${styles.cols2} ${styles.cards}`}>
       {items.map((it) => (
         <li key={it.href}>
           <Link href={it.href} className={styles.card}>
-            <Icon name={it.icon} size={72} />
-            <span className={styles.cardFoot}>
-              <span className={styles.cardLabel}>{it.label}</span>
-              <Arrow color="var(--c-accent)" />
+            <span className={styles.cardText}>
+              <Icon name={it.icon} size={56} />
+              <span className={styles.cardFoot}>
+                <span className={styles.cardLabel}>{it.label}</span>
+                <span className={styles.cardArrow}>
+                  <Arrow color="var(--c-accent)" />
+                </span>
+              </span>
+            </span>
+            <span className={styles.cardMedia}>
+              {it.image ? (
+                <Image
+                  src={it.image}
+                  alt={it.imageAlt ?? ""}
+                  fill
+                  sizes="(max-width: 599px) 60vw, 30vw"
+                  className={styles.cardImg}
+                />
+              ) : (
+                <span className={styles.cardPlaceholder}>{it.placeholder}</span>
+              )}
             </span>
           </Link>
         </li>
