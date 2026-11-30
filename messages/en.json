@@ -1,7 +1,18 @@
 {
   "Meta": {
     "title": "Nurval",
-    "description": "[TODO: page description, about 150 characters]"
+    "description": "[TODO: page description, about 150 characters]",
+    "pages": {
+      "home": "Nurval — printing, labels, textile and corporate gifts",
+      "services": "Services",
+      "labels": "Labels & packaging",
+      "printing": "Printing",
+      "textile": "Textile printing",
+      "gifts": "Corporate gifts",
+      "work": "Work",
+      "contact": "Contact",
+      "privacy": "Privacy policy"
+    }
   },
   "Placeholder": {
     "title": "Nurval",
@@ -27,7 +38,8 @@
     "contactUs": "Contact us",
     "seeWork": "See work",
     "allWork": "All work",
-    "sendRequest": "Send a request"
+    "sendRequest": "Send a request",
+    "orderSamples": "Order samples"
   },
   "Home": {
     "hero": {
@@ -44,7 +56,11 @@
     },
     "work": {
       "title": "Work",
-      "printAlt": "Printed calendar with a branded design",
+      "big": "Gift packaging for a corporate project",
+      "bigAlt": "Embossed gift box with tissue paper",
+      "print": "Branded print and business materials",
+      "printAlt": "Printed brochure spread",
+      "textile": "Branded textile for the team",
       "textileAlt": "Embroidered logo on a jacket"
     },
     "steps": {
@@ -58,7 +74,22 @@
       "title": "Got a task?\nLet’s talk."
     }
   },
+  "Services": {
+    "intro": {
+      "title": "Services",
+      "lead": "[TODO: one or two sentences about what we do and for whom]"
+    },
+    "directions": "Directions",
+    "cta": {
+      "title": "Tell us about your task"
+    }
+  },
   "Labels": {
+    "hero": {
+      "title": "Labels and packaging that get noticed",
+      "lead": "We design how your product looks — from a textured label to a box with a custom insert.",
+      "imageAlt": "Bottle, jar, box and gift bag with branded labels"
+    },
     "make": {
       "title": "What we make",
       "selfAdhesive": "Self-adhesive labels",
@@ -67,6 +98,29 @@
       "bags": "Paper bags",
       "sleeves": "Sleeves & inserts",
       "inserts": "Box inserts"
+    },
+    "solution": {
+      "title": "Choosing the solution",
+      "material": {
+        "title": "Material",
+        "text": "Papers and films chosen for the task, the product and how it will be used."
+      },
+      "construction": {
+        "title": "Construction",
+        "text": "Packaging shape, inserts and sleeves that protect the product and present it well."
+      },
+      "finish": {
+        "title": "Finish",
+        "text": "Embossing, spot varnish and other accents that add value to the product."
+      },
+      "madeOf": {
+        "title": "What a label is made of",
+        "text": "Textured and smooth papers, special films, clear and white materials.",
+        "imageAlt": "Textured label paper close-up"
+      },
+      "layer1": "Print & finish",
+      "layer2": "Material (paper / film)",
+      "layer3": "Adhesive layer"
     },
     "case": {
       "title": "Packaging for a small brand",
@@ -77,9 +131,142 @@
       "solution": "We developed the labels, a box with an insert and a leaflet with product information.",
       "resultLabel": "Result",
       "result": "A finished design that keeps the product’s natural feel and makes the brand stand out on the shelf."
+    },
+    "steps": {
+      "title": "How it works",
+      "request": "Request",
+      "construction": "Construction",
+      "sample": "Sample",
+      "production": "Production"
+    },
+    "cta": {
+      "title": "Let’s discuss packaging for your product"
+    }
+  },
+  "Printing": {
+    "hero": {
+      "title": "Print that works for your brand",
+      "lead": "From business cards to catalogues — we’ll choose the paper, print method and finish for your task and budget.",
+      "imageAlt": "Business cards, folder, booklet and postcards"
+    },
+    "order": {
+      "title": "What you can order",
+      "cards": "Business cards",
+      "leaflets": "Leaflets & booklets",
+      "catalogues": "Catalogues & brochures",
+      "postcards": "Postcards & invitations",
+      "calendars": "Calendars",
+      "custom": "Custom print"
+    },
+    "materials": {
+      "title": "Materials & finishes",
+      "imageAlt": "Embossed foil logo on textured card",
+      "textured": "Textured paper",
+      "texturedAlt": "Textured paper with a printed logo",
+      "emboss": "Embossing & foil",
+      "embossAlt": "Embossed logo with foil",
+      "lamination": "Lamination",
+      "laminationAlt": "Laminated card surface",
+      "weights": "Different paper weights",
+      "eco": "Eco papers",
+      "dieCut": "Die-cutting"
+    },
+    "examples": {
+      "title": "Examples",
+      "alt1": "Printed calendar with a branded design",
+      "alt2": "Brochure spread"
+    },
+    "steps": {
+      "title": "How it works",
+      "request": "Request",
+      "quote": "Quote",
+      "layout": "Layout",
+      "run": "Finished run"
+    },
+    "cta": {
+      "title": "Get a price for your print job"
+    }
+  },
+  "Textile": {
+    "hero": {
+      "title": "Textile printing for brands and events",
+      "lead": "T-shirts, hoodies, tote bags and other textiles with your design — from a single sample to a full run.",
+      "imageAlt": "Printed T-shirt and embroidered jacket"
+    },
+    "printOn": {
+      "title": "What we print on",
+      "tees": "T-shirts",
+      "hoodies": "Hoodies & sweatshirts",
+      "totes": "Tote bags",
+      "workwear": "Workwear",
+      "events": "Event textiles",
+      "custom": "Custom items"
+    },
+    "tech": {
+      "title": "Choosing the technique",
+      "dtf": "DTF printing",
+      "dtfAlt": "Heat press applying a DTF transfer",
+      "screen": {
+        "title": "Screen printing",
+        "text": "Bright, durable images on textile"
+      },
+      "embroidery": {
+        "title": "Embroidery",
+        "text": "Raised, long-lasting application with a premium effect"
+      },
+      "sublimation": {
+        "title": "Sublimation",
+        "text": "High-quality colour printing on synthetic fabrics"
+      }
+    },
+    "examples": {
+      "title": "Examples",
+      "alt1": "Embroidered logo on a jacket",
+      "alt2": "Printed flag with a logo"
+    },
+    "steps": {
+      "title": "How it works",
+      "idea": "Idea",
+      "layout": "Layout",
+      "sample": "Sample",
+      "run": "Run"
+    },
+    "cta": {
+      "title": "Get a price for textile printing"
     }
   },
   "Gifts": {
+    "hero": {
+      "title": "Branded gifts with a personal touch",
+      "lead": "We create gift sets for clients, partners and your team — from the idea and choice of items to packing and delivery.",
+      "imageAlt": "Gift box with a mug, candle and scarf"
+    },
+    "make": {
+      "title": "What we can put together",
+      "sets": "Gift sets",
+      "merch": "Textile & merch",
+      "boxes": "Boxes & albums",
+      "events": "Event kits",
+      "employees": "Gifts for employees",
+      "special": "A special idea"
+    },
+    "steps": {
+      "title": "How a gift set is made",
+      "occasion": "Occasion & budget",
+      "proposal": "Proposal",
+      "sample": "Sample",
+      "delivery": "Packing & delivery"
+    },
+    "case": {
+      "title": "Gift set for partners",
+      "imageAlt": "Partner gift set in a branded box",
+      "taskLabel": "Task",
+      "task": "Prepare a prestigious and practical gift for partners.",
+      "contentsLabel": "Contents",
+      "contents": "Bottle, notebook, textile and a card, all branded.",
+      "packagingLabel": "Packaging",
+      "packaging": "A premium rigid box with an insert and branded finish."
+    },
     "faq": {
       "title": "FAQ",
       "minRun": {
@@ -98,6 +285,40 @@
         "q": "Can you deliver to several addresses?",
         "a": "[TODO: delivery to several addresses]"
       }
+    },
+    "cta": {
+      "title": "We’ll create a gift for your brand"
     }
+  },
+  "Work": {
+    "intro": {
+      "title": "Work",
+      "lead": "[TODO: one sentence about the work shown — anonymised projects]"
+    },
+    "casesTitle": "Projects",
+    "back": "All work",
+    "exampleNote": "[TODO: example case from the mockups — replace with a real project]",
+    "cta": {
+      "title": "Want to see the quality in person?"
+    }
+  },
+  "Contact": {
+    "intro": {
+      "title": "Contact",
+      "lead": "[TODO: one sentence — how to reach us and how fast we answer]"
+    },
+    "email": "E-mail",
+    "company": "Company",
+    "companyValue": "Nurval OÜ, Tallinn, Estonia",
+    "response": "Response time",
+    "responseValue": "[TODO: response time]",
+    "formTitle": "Send a request",
+    "formPlaceholder": "[TODO: request form — stage 4: name, company, e-mail, what you need, quantity, deadline, file, comment]"
+  },
+  "Privacy": {
+    "intro": {
+      "title": "Privacy policy"
+    },
+    "body": ["[TODO: privacy policy text (GDPR) — provided by the owner]"]
   }
 }
