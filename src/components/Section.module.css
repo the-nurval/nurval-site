@@ -1,0 +1,42 @@
+.section {
+  padding-top: var(--section-y);
+  padding-bottom: var(--section-y);
+}
+.white {
+  background: var(--c-bg);
+}
+.neutral {
+  background: var(--c-neutral);
+}
+.tint {
+  background: var(--c-tint);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.mark {
+  flex: none;
+  width: 24px;
+  height: 20px;
+  background: var(--c-accent);
+  clip-path: polygon(0 24%, 100% 0, 78% 100%, 12% 82%);
+}
+.h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.15;
+}
+
+@media (max-width: 599px) {
+  .title {
+    gap: 12px;
+  }
+}

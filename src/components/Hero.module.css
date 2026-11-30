@@ -1,0 +1,104 @@
+.hero {
+  padding-top: var(--hero-top);
+  padding-bottom: var(--hero-bottom);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--hero-gap);
+}
+
+.text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.05;
+  max-width: 600px;
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--c-text-2);
+  max-width: 480px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.media {
+  flex: 1.25 1 0;
+  min-width: 0;
+  position: relative;
+}
+
+/* Irregular accent polygon behind the photo. */
+.shape {
+  position: absolute;
+  left: -40px;
+  right: 64px;
+  top: 56px;
+  bottom: -56px;
+  background: var(--c-accent);
+  clip-path: polygon(4% 14%, 100% 0, 90% 100%, 0 84%);
+}
+
+.corner {
+  position: absolute;
+  right: -24px;
+  top: -28px;
+  width: 88px;
+  height: 72px;
+  background: var(--c-neutral);
+  clip-path: polygon(0 30%, 100% 0, 84% 100%, 18% 76%);
+}
+
+.img {
+  position: relative;
+  width: 100%;
+  height: var(--hero-img);
+  object-fit: cover;
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .text,
+  .media {
+    flex: none;
+  }
+  .shape {
+    left: -24px;
+    right: 48px;
+    top: 40px;
+    bottom: -40px;
+  }
+}
+
+@media (max-width: 599px) {
+  .text {
+    gap: 20px;
+  }
+  .shape {
+    left: -12px;
+    right: 24px;
+    top: 28px;
+    bottom: -24px;
+  }
+  .corner {
+    display: none;
+  }
+}

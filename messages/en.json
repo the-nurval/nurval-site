@@ -3,8 +3,101 @@
     "title": "Nurval",
     "description": "[TODO: page description, about 150 characters]"
   },
-  "Home": {
+  "Placeholder": {
     "title": "Nurval",
     "text": "The new website is under construction."
+  },
+  "Nav": {
+    "home": "Nurval home",
+    "main": "Main",
+    "services": "Services",
+    "work": "Work",
+    "gifts": "Corporate gifts",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "Footer": {
+    "company": "Nurval OÜ, Tallinn",
+    "nav": "Footer",
+    "privacy": "Privacy policy",
+    "language": "Language"
+  },
+  "Buttons": {
+    "contactUs": "Contact us",
+    "seeWork": "See work",
+    "allWork": "All work",
+    "sendRequest": "Send a request"
+  },
+  "Home": {
+    "hero": {
+      "title": "Ideas you can hold in your hands",
+      "lead": "Printing, labels and packaging, textile printing and corporate gifts — from idea to finished run.",
+      "imageAlt": "Hands laying out paper colour swatches on a print proof"
+    },
+    "services": {
+      "title": "Services",
+      "printing": "Printing",
+      "labels": "Labels & packaging",
+      "textile": "Textile printing",
+      "gifts": "Corporate gifts"
+    },
+    "work": {
+      "title": "Work",
+      "printAlt": "Printed calendar with a branded design",
+      "textileAlt": "Embroidered logo on a jacket"
+    },
+    "steps": {
+      "title": "How a project works",
+      "task": "Task",
+      "proposal": "Proposal",
+      "sample": "Sample",
+      "production": "Production"
+    },
+    "cta": {
+      "title": "Got a task?\nLet’s talk."
+    }
+  },
+  "Labels": {
+    "make": {
+      "title": "What we make",
+      "selfAdhesive": "Self-adhesive labels",
+      "bottle": "Bottle labels",
+      "boxes": "Boxes",
+      "bags": "Paper bags",
+      "sleeves": "Sleeves & inserts",
+      "inserts": "Box inserts"
+    },
+    "case": {
+      "title": "Packaging for a small brand",
+      "imageAlt": "Jar with a label in an unfolded box",
+      "taskLabel": "Task",
+      "task": "Create recognisable packaging for the launch of a new natural cosmetics line.",
+      "solutionLabel": "Solution",
+      "solution": "We developed the labels, a box with an insert and a leaflet with product information.",
+      "resultLabel": "Result",
+      "result": "A finished design that keeps the product’s natural feel and makes the brand stand out on the shelf."
+    }
+  },
+  "Gifts": {
+    "faq": {
+      "title": "FAQ",
+      "minRun": {
+        "q": "What is the minimum run?",
+        "a": "[TODO: minimum run for gift sets]"
+      },
+      "sample": {
+        "q": "Can we get a sample first?",
+        "a": "[TODO: sample terms — free / paid / credited to the order]"
+      },
+      "choose": {
+        "q": "Can you help choose what goes in the set?",
+        "a": "[TODO: how we help choose the items]"
+      },
+      "addresses": {
+        "q": "Can you deliver to several addresses?",
+        "a": "[TODO: delivery to several addresses]"
+      }
+    }
   }
 }

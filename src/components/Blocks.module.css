@@ -1,0 +1,365 @@
+/* ---------- grids ---------- */
+.grid {
+  display: grid;
+  gap: var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cols2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.cols3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cols4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1023px) {
+  .cols3,
+  .cols4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .cols2,
+  .cols3,
+  .cols4 {
+    grid-template-columns: 1fr;
+  }
+  .cols2 {
+    gap: 16px;
+  }
+}
+
+/* ---------- tiles & steps ---------- */
+.tile,
+.step {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 120px;
+  padding: 32px 28px;
+  background: #ffffff;
+}
+.step {
+  min-height: 0;
+  gap: 20px;
+}
+.tileLabel {
+  font-family: var(--font-display);
+  font-size: var(--fs-tile);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stepNo {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-muted);
+}
+
+@media (max-width: 1023px) {
+  .tile,
+  .step {
+    min-height: 112px;
+    padding: 28px 24px;
+  }
+  .step {
+    min-height: 0;
+  }
+}
+@media (max-width: 599px) {
+  .tile,
+  .step {
+    min-height: 88px;
+    padding: 20px;
+    gap: 20px;
+  }
+  .step {
+    min-height: 0;
+  }
+}
+
+/* ---------- direction cards ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 240px;
+  height: 100%;
+  padding: 36px 28px 32px;
+  background: #ffffff;
+  box-shadow: inset 0 6px 0 var(--c-accent);
+  text-decoration: none;
+}
+.cardFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.cardLabel {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+@media (max-width: 1023px) {
+  .card {
+    min-height: 200px;
+  }
+}
+@media (max-width: 599px) {
+  .card {
+    min-height: 160px;
+    padding: 28px 20px 24px;
+  }
+  .card > span:first-child {
+    width: 56px;
+    height: 56px;
+  }
+  .cardLabel {
+    font-size: 20px;
+  }
+}
+
+/* ---------- frame (2 px accent outline, no cut corner) ---------- */
+.frame {
+  border: 2px solid var(--c-accent);
+  background: #ffffff;
+}
+
+/* ---------- case ---------- */
+.case {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+}
+.caseMedia,
+.caseBody {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.caseImg {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+}
+.caseBody {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.caseTitle {
+  font-size: 32px;
+  line-height: 1.15;
+}
+.caseRows {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin: 0;
+}
+.caseRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+.caseRow dt {
+  flex: none;
+  width: 168px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+.caseRow dd {
+  margin: 0;
+  padding-top: 12px;
+  color: var(--c-text-2);
+}
+
+@media (max-width: 1023px) {
+  .case {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+  .caseImg {
+    height: 400px;
+  }
+}
+@media (max-width: 599px) {
+  .case {
+    gap: 32px;
+  }
+  .caseImg {
+    height: 260px;
+  }
+  .caseBody {
+    gap: 24px;
+  }
+  .caseTitle {
+    font-size: 26px;
+  }
+  .caseRows {
+    gap: 24px;
+  }
+  .caseRow {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .caseRow dt {
+    width: 148px;
+  }
+  .caseRow dd {
+    padding-top: 0;
+  }
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.faqItem {
+  padding: 0 28px;
+}
+.faqQ {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 72px;
+  padding: 20px 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+.faqQ::-webkit-details-marker {
+  display: none;
+}
+.plus {
+  flex: none;
+  color: var(--c-accent);
+  transition: transform 0.15s;
+}
+.faqItem[open] .plus {
+  transform: rotate(45deg);
+}
+.faqA {
+  padding-bottom: 24px;
+  color: var(--c-text-2);
+  max-width: 760px;
+}
+@media (max-width: 599px) {
+  .faq {
+    gap: 12px;
+  }
+  .faqItem {
+    padding: 0 20px;
+  }
+  .faqQ {
+    min-height: 64px;
+    font-size: 17px;
+  }
+}
+
+/* ---------- photo pair ---------- */
+.pairImg {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+@media (max-width: 1023px) {
+  .pairImg {
+    height: 320px;
+  }
+}
+@media (max-width: 599px) {
+  .pairImg {
+    height: 240px;
+  }
+}
+
+/* ---------- CTA band ---------- */
+.cta {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--cta-y);
+  padding-bottom: var(--cta-y);
+  background: var(--c-accent);
+}
+.ctaShape {
+  position: absolute;
+  right: -60px;
+  top: -40px;
+  width: 420px;
+  height: 360px;
+  background: var(--c-accent-dark);
+  clip-path: polygon(22% 0, 100% 10%, 100% 100%, 0 78%);
+}
+.ctaShape2 {
+  position: absolute;
+  right: 340px;
+  bottom: -20px;
+  width: 120px;
+  height: 96px;
+  background: #ffffff;
+  opacity: 0.14;
+  clip-path: polygon(0 30%, 100% 0, 80% 100%, 14% 80%);
+}
+.ctaInner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+.ctaTitle {
+  max-width: 640px;
+  font-size: var(--fs-cta);
+  line-height: 1.1;
+  color: #ffffff;
+  white-space: pre-line;
+}
+@media (max-width: 1023px) {
+  .ctaShape {
+    width: 300px;
+    height: 260px;
+  }
+  .ctaShape2 {
+    display: none;
+  }
+  .ctaInner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+}
+@media (max-width: 599px) {
+  .ctaShape {
+    top: auto;
+    right: -40px;
+    bottom: -32px;
+    width: 200px;
+    height: 160px;
+  }
+}
