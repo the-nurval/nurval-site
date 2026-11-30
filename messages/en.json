@@ -122,16 +122,6 @@
       "layer2": "Material (paper / film)",
       "layer3": "Adhesive layer"
     },
-    "case": {
-      "title": "Packaging for a small brand",
-      "imageAlt": "Jar with a label in an unfolded box",
-      "taskLabel": "Task",
-      "task": "Create recognisable packaging for the launch of a new natural cosmetics line.",
-      "solutionLabel": "Solution",
-      "solution": "We developed the labels, a box with an insert and a leaflet with product information.",
-      "resultLabel": "Result",
-      "result": "A finished design that keeps the product’s natural feel and makes the brand stand out on the shelf."
-    },
     "steps": {
       "title": "How it works",
       "request": "Request",
@@ -257,34 +247,8 @@
       "sample": "Sample",
       "delivery": "Packing & delivery"
     },
-    "case": {
-      "title": "Gift set for partners",
-      "imageAlt": "Partner gift set in a branded box",
-      "taskLabel": "Task",
-      "task": "Prepare a prestigious and practical gift for partners.",
-      "contentsLabel": "Contents",
-      "contents": "Bottle, notebook, textile and a card, all branded.",
-      "packagingLabel": "Packaging",
-      "packaging": "A premium rigid box with an insert and branded finish."
-    },
     "faq": {
-      "title": "FAQ",
-      "minRun": {
-        "q": "What is the minimum run?",
-        "a": "[TODO: minimum run for gift sets]"
-      },
-      "sample": {
-        "q": "Can we get a sample first?",
-        "a": "[TODO: sample terms — free / paid / credited to the order]"
-      },
-      "choose": {
-        "q": "Can you help choose what goes in the set?",
-        "a": "[TODO: how we help choose the items]"
-      },
-      "addresses": {
-        "q": "Can you deliver to several addresses?",
-        "a": "[TODO: delivery to several addresses]"
-      }
+      "title": "FAQ"
     },
     "cta": {
       "title": "We’ll create a gift for your brand"

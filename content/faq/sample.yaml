@@ -1,0 +1,11 @@
+id: "Sample first"
+page: gifts
+order: 2
+question:
+  en: "Can we get a sample first?"
+  et: "Kas saame esmalt näidise?"
+  ru: "Можно сначала получить образец?"
+answer:
+  en: "[TODO: sample terms — free / paid / credited to the order]"
+  et: "[TODO: näidise tingimused — tasuta / tasuline / arvestatakse tellimusse]"
+  ru: "[TODO: условия образцов — бесплатно / платно / с зачётом в заказ]"

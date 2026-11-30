@@ -5,30 +5,22 @@ import { CaseBlock, CtaBand } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Page, PageIntro } from "@/components/Page";
 import { Section } from "@/components/Section";
-import { WORK } from "@/content/work";
+import { getCase, getCaseSlugs } from "@/lib/content";
 
-export function generateStaticParams() {
-  return WORK.map((w) => ({ slug: w.slug }));
+export async function generateStaticParams() {
+  return (await getCaseSlugs()).map((slug) => ({ slug }));
 }
 
 export const dynamicParams = false;
-
-async function load(slug: string) {
-  const item = WORK.find((w) => w.slug === slug);
-  if (!item) notFound();
-  return { item, t: await getTranslations(item.namespace) };
-}
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const { t } = await load(slug);
+  const item = await getCase(slug);
+  if (!item) notFound();
   const meta = await getTranslations("Meta");
-  return {
-    title: `${t("case.title")} — Nurval`,
-    description: meta("description"),
-  };
+  return { title: `${item.title} — Nurval`, description: meta("description") };
 }
 
 // Case template. No new-style mockup yet: built from existing components.
@@ -36,28 +28,26 @@ export default async function CasePage({
   params,
 }: PageProps<"/[locale]/work/[slug]">) {
   const { slug } = await params;
-  const { item, t } = await load(slug);
+  const item = await getCase(slug);
+  if (!item) notFound();
   const w = await getTranslations("Work");
   const home = await getTranslations("Home");
   const b = await getTranslations("Buttons");
+  const category = home(`services.${item.category}`);
 
   return (
     <Page active="work">
       <PageIntro
-        title={t("case.title")}
-        lead={`${home(`services.${item.category}`)} · ${w("exampleNote")}`}
+        title={item.title}
+        lead={item.example ? `${category} · ${w("exampleNote")}` : category}
       />
 
       <Section tone="neutral">
         <CaseBlock
           image={item.image}
-          imageAlt={t("case.imageAlt")}
-          title={t("case.title")}
-          rows={item.rows.map((r) => ({
-            icon: r.icon,
-            label: t(r.labelKey),
-            text: t(r.textKey),
-          }))}
+          imageAlt={item.imageAlt}
+          title={item.title}
+          rows={item.rows}
         />
         <div>
           <Button href="/work" variant="outline">

@@ -122,16 +122,6 @@
       "layer2": "Materjal (paber / kile)",
       "layer3": "Liimikiht"
     },
-    "case": {
-      "title": "Pakend väikesele brändile",
-      "imageAlt": "Etiketiga purk lahtivolditud karbis",
-      "taskLabel": "Ülesanne",
-      "task": "Luua äratuntav pakend uue looduskosmeetika sarja turuletoomiseks.",
-      "solutionLabel": "Lahendus",
-      "solution": "Töötasime välja etiketid, sisestusega karbi ja tooteinfoga infolehe.",
-      "resultLabel": "Tulemus",
-      "result": "Valmis kujundus, mis hoiab toote looduslikku tunnet ja aitab brändil riiulil silma paista."
-    },
     "steps": {
       "title": "Kuidas see käib",
       "request": "Päring",
@@ -257,34 +247,8 @@
       "sample": "Näidis",
       "delivery": "Pakkimine ja tarne"
     },
-    "case": {
-      "title": "Kinkekomplekt partneritele",
-      "imageAlt": "Partnerite kinkekomplekt brändiga karbis",
-      "taskLabel": "Ülesanne",
-      "task": "Valmistada partneritele esinduslik ja praktiline kingitus.",
-      "contentsLabel": "Sisu",
-      "contents": "Pudel, märkmik, tekstiil ja kaart — kõik brändiga.",
-      "packagingLabel": "Pakend",
-      "packaging": "Esinduslik jäik karp sisestuse ja brändiga viimistlusega."
-    },
     "faq": {
-      "title": "KKK",
-      "minRun": {
-        "q": "Mis on minimaalne tiraaž?",
-        "a": "[TODO: kinkekomplektide minimaalne tiraaž]"
-      },
-      "sample": {
-        "q": "Kas saame esmalt näidise?",
-        "a": "[TODO: näidise tingimused — tasuta / tasuline / arvestatakse tellimusse]"
-      },
-      "choose": {
-        "q": "Kas aitate valida, mis komplekti läheb?",
-        "a": "[TODO: kuidas aitame tooteid valida]"
-      },
-      "addresses": {
-        "q": "Kas saate tarnida mitmele aadressile?",
-        "a": "[TODO: tarne mitmele aadressile]"
-      }
+      "title": "KKK"
     },
     "cta": {
       "title": "Loome kingituse teie brändile"

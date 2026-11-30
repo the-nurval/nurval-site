@@ -1,0 +1,11 @@
+id: "Minimum run"
+page: gifts
+order: 1
+question:
+  en: "What is the minimum run?"
+  et: "Mis on minimaalne tiraaž?"
+  ru: "Какой минимальный тираж?"
+answer:
+  en: "[TODO: minimum run for gift sets]"
+  et: "[TODO: kinkekomplektide minimaalne tiraaž]"
+  ru: "[TODO: минимальный тираж подарочных наборов]"

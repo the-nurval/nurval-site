@@ -1,0 +1,11 @@
+id: "Choose items"
+page: gifts
+order: 3
+question:
+  en: "Can you help choose what goes in the set?"
+  et: "Kas aitate valida, mis komplekti läheb?"
+  ru: "Поможете подобрать, что положить в набор?"
+answer:
+  en: "[TODO: how we help choose the items]"
+  et: "[TODO: kuidas aitame tooteid valida]"
+  ru: "[TODO: как помогаем подобрать состав набора]"
