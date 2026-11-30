@@ -1,0 +1,60 @@
+import { expect, test } from "@playwright/test";
+import { LOCALES, PAGES } from "./pages";
+
+test("robots.txt allows the agreed bots and closes service URLs", async ({
+  request,
+}) => {
+  const txt = await (await request.get("/robots.txt")).text();
+  for (const bot of [
+    "Googlebot",
+    "Bingbot",
+    "OAI-SearchBot",
+    "ClaudeBot",
+    "PerplexityBot",
+    "Google-Extended",
+  ]) {
+    expect(txt).toContain(`User-Agent: ${bot}`);
+  }
+  expect(txt).toContain("Disallow: /api/");
+  expect(txt).toContain("Disallow: /keystatic");
+  expect(txt).toContain("Sitemap: https://nurval.ee/sitemap.xml");
+});
+
+test("sitemap lists every page in every language", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  for (const l of LOCALES)
+    for (const p of PAGES)
+      expect(xml).toContain(`<loc>https://nurval.ee/${l}${p}</loc>`);
+  expect(xml).toContain('hreflang="x-default"');
+});
+
+test("llms.txt is served as markdown", async ({ request }) => {
+  const res = await request.get("/llms.txt");
+  expect(res.headers()["content-type"]).toContain("text/markdown");
+  expect(await res.text()).toMatch(/^# Nurval/);
+});
+
+test("pages carry hreflang and valid JSON-LD", async ({ page }) => {
+  await page.goto("/et/services/printing");
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(4);
+  const ld = await page
+    .locator('script[type="application/ld+json"]')
+    .allTextContents();
+  const types = ld.flatMap((s) =>
+    [JSON.parse(s)].flat().map((o: { "@type": string }) => o["@type"]),
+  );
+  expect(types).toEqual(expect.arrayContaining(["BreadcrumbList", "Service"]));
+  await page.goto("/en");
+  const home = (
+    await page.locator('script[type="application/ld+json"]').allTextContents()
+  ).join("");
+  expect(home).toContain('"Organization"');
+});
+
+test("internal pages are hidden from search", async ({ page }) => {
+  await page.goto("/en/ui");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/,
+  );
+});

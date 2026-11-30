@@ -11,7 +11,7 @@
   --c-placeholder: #e8e6e1;
   --c-text: #111111;
   --c-text-2: #4a4741;
-  --c-muted: #8a8780;
+  --c-muted: #6f6c65; /* #8A8780 failed WCAG AA (3.6:1); darkened to ≥ 4.5:1 on white, neutral and tint */
   --c-bg: #ffffff;
   --c-line: #c9c5bd;
 
