@@ -1,0 +1,20 @@
+.intro {
+  padding-top: var(--hero-top);
+  padding-bottom: var(--section-y);
+}
+.introInner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.h1 {
+  font-size: var(--fs-h1);
+  line-height: 1.05;
+  max-width: 800px;
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--c-text-2);
+  max-width: 640px;
+}

@@ -1,0 +1,69 @@
+import { getTranslations } from "next-intl/server";
+import { CtaBand, DirectionCards, Steps } from "@/components/Blocks";
+import { Button } from "@/components/Button";
+import { Page, PageIntro } from "@/components/Page";
+import { Section } from "@/components/Section";
+import { pageMetadata } from "@/lib/meta";
+
+export const generateMetadata = () => pageMetadata("services");
+
+// No mockup for this page yet: built only from existing components.
+export default async function ServicesPage() {
+  const t = await getTranslations("Services");
+  const home = await getTranslations("Home");
+  const b = await getTranslations("Buttons");
+
+  return (
+    <Page active="services">
+      <PageIntro title={t("intro.title")} lead={t("intro.lead")} />
+
+      <Section tone="neutral">
+        <DirectionCards
+          items={[
+            {
+              icon: "layers",
+              label: home("services.printing"),
+              href: "/services/printing",
+            },
+            {
+              icon: "box",
+              label: home("services.labels"),
+              href: "/services/labels-packaging",
+            },
+            {
+              icon: "tee",
+              label: home("services.textile"),
+              href: "/services/textile-printing",
+            },
+            {
+              icon: "gift",
+              label: home("services.gifts"),
+              href: "/corporate-gifts",
+            },
+          ]}
+        />
+      </Section>
+
+      <Section tone="tint">
+        <Steps
+          title={home("steps.title")}
+          items={[
+            { icon: "target", label: home("steps.task") },
+            { icon: "layers", label: home("steps.proposal") },
+            { icon: "cube", label: home("steps.sample") },
+            { icon: "factory", label: home("steps.production") },
+          ]}
+        />
+      </Section>
+
+      <CtaBand
+        title={t("cta.title")}
+        action={
+          <Button href="/contact" variant="white" arrow>
+            {b("sendRequest")}
+          </Button>
+        }
+      />
+    </Page>
+  );
+}

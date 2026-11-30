@@ -1,0 +1,409 @@
+.fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.caption {
+  font-size: 15px;
+  color: var(--c-text-2);
+}
+.h3 {
+  font-size: 24px;
+  line-height: 1.2;
+}
+.text {
+  color: var(--c-text-2);
+}
+
+/* ---------- Home: work collage ---------- */
+.collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.big {
+  width: 100%;
+  height: 560px;
+  object-fit: cover;
+}
+.small {
+  width: 100%;
+  height: 268px;
+  object-fit: cover;
+}
+@media (max-width: 1023px) {
+  .big {
+    height: 456px;
+  }
+  .small {
+    height: 216px;
+  }
+}
+@media (max-width: 599px) {
+  .collage {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .stack {
+    gap: 20px;
+  }
+  .big {
+    height: 300px;
+  }
+  .small {
+    height: 220px;
+  }
+}
+
+/* ---------- Labels: choosing the solution ---------- */
+.solCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+.solCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 28px;
+  box-shadow: inset 0 2px 0 var(--c-accent);
+}
+.madeOf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  align-items: center;
+}
+.madeOfImg {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+.madeOfText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.layers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 15px;
+}
+.layer + .layer {
+  margin-top: -12px;
+}
+.bar {
+  flex: none;
+  width: 200px;
+  height: 52px;
+  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+}
+.bar0 {
+  background: var(--c-accent);
+}
+.bar1 {
+  background: var(--c-placeholder);
+}
+.bar2 {
+  background: var(--c-tint);
+  box-shadow: inset 0 0 0 2px var(--c-line);
+}
+@media (max-width: 1023px) {
+  .solCols {
+    gap: 24px;
+  }
+  .solCol {
+    gap: 12px;
+    padding-top: 24px;
+  }
+  .h3 {
+    font-size: 21px;
+  }
+  .text {
+    font-size: 15px;
+  }
+  .madeOf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 40px;
+  }
+  .madeOfImg {
+    grid-row: span 2;
+  }
+  .bar {
+    width: 180px;
+  }
+}
+@media (max-width: 599px) {
+  .solCols {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .madeOf {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .madeOfImg {
+    grid-row: auto;
+    height: 220px;
+  }
+  .bar {
+    width: 160px;
+  }
+}
+
+/* ---------- Printing: materials & finishes ---------- */
+.materials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+.matBig {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+.matSide {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+.finishes,
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.finishImg {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.finishTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+@media (max-width: 1023px) {
+  .materials {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .matBig {
+    height: 360px;
+  }
+  .matSide {
+    gap: 32px;
+  }
+  .finishImg {
+    height: 140px;
+  }
+}
+@media (max-width: 599px) {
+  .materials {
+    gap: 28px;
+  }
+  .matBig {
+    height: 240px;
+  }
+  .finishes {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .finishImg {
+    height: 160px;
+  }
+  .finishTitle {
+    font-size: 17px;
+  }
+  .features {
+    gap: 12px;
+  }
+  .feature {
+    font-size: 15px;
+  }
+}
+
+/* ---------- Textile: techniques ---------- */
+.techs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+.dtf {
+  position: relative;
+  min-height: 300px;
+}
+.dtfImg {
+  object-fit: cover;
+}
+.dtfLabel {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 12px 24px;
+  background: var(--c-accent);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+.tech {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 28px;
+  background: var(--c-neutral);
+}
+.techTitle {
+  font-size: 22px;
+}
+.techText {
+  font-size: 15px;
+  color: var(--c-text-2);
+}
+@media (max-width: 1023px) {
+  .techs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dtf {
+    min-height: 280px;
+  }
+  .tech {
+    padding: 28px 24px;
+  }
+}
+@media (max-width: 599px) {
+  .techs {
+    grid-template-columns: 1fr;
+  }
+  .dtf {
+    min-height: 240px;
+  }
+  .dtfLabel {
+    font-size: 18px;
+  }
+  .tech {
+    gap: 12px;
+    padding: 20px;
+  }
+  .techTitle {
+    font-size: 20px;
+  }
+}
+
+/* ---------- Contact ---------- */
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+  margin: 0;
+}
+.contactRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.contactLabel {
+  font-size: 14px;
+  color: var(--c-muted);
+}
+.contactValue {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+.contactValue a {
+  text-decoration: none;
+}
+@media (max-width: 1023px) {
+  .contacts {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* ---------- Prose ---------- */
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+  color: var(--c-text-2);
+}
+
+/* ---------- Work list ---------- */
+.caseCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.caseCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+}
+.caseCardImg {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+.caseCardCat {
+  font-size: 14px;
+  color: var(--c-muted);
+}
+.caseCardTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+@media (max-width: 1023px) {
+  .caseCardImg {
+    height: 320px;
+  }
+}
+@media (max-width: 599px) {
+  .caseCards {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .caseCardImg {
+    height: 240px;
+  }
+  .caseCardTitle {
+    font-size: 20px;
+  }
+}

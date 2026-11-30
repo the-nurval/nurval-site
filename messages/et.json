@@ -1,7 +1,18 @@
 {
   "Meta": {
     "title": "Nurval",
-    "description": "[TODO: lehe kirjeldus, umbes 150 tähemärki]"
+    "description": "[TODO: lehe kirjeldus, umbes 150 tähemärki]",
+    "pages": {
+      "home": "Nurval — trükised, etiketid, tekstiil ja ärikingitused",
+      "services": "Teenused",
+      "labels": "Etiketid ja pakendid",
+      "printing": "Trükised",
+      "textile": "Tekstiilitrükk",
+      "gifts": "Ärikingitused",
+      "work": "Tööd",
+      "contact": "Kontakt",
+      "privacy": "Privaatsuspoliitika"
+    }
   },
   "Placeholder": {
     "title": "Nurval",
@@ -27,7 +38,8 @@
     "contactUs": "Võta ühendust",
     "seeWork": "Vaata töid",
     "allWork": "Kõik tööd",
-    "sendRequest": "Saada päring"
+    "sendRequest": "Saada päring",
+    "orderSamples": "Telli näidised"
   },
   "Home": {
     "hero": {
@@ -44,7 +56,11 @@
     },
     "work": {
       "title": "Tööd",
-      "printAlt": "Brändiga trükitud kalender",
+      "big": "Kingituspakend ettevõtte projektile",
+      "bigAlt": "Reljeefse mustriga kinkekarp siidipaberiga",
+      "print": "Brändiga trükised ja ärimaterjalid",
+      "printAlt": "Trükitud brošüüri leht",
+      "textile": "Brändiga tekstiil meeskonnale",
       "textileAlt": "Tikitud logo jakil"
     },
     "steps": {
@@ -58,7 +74,22 @@
       "title": "On ülesanne?\nRäägime."
     }
   },
+  "Services": {
+    "intro": {
+      "title": "Teenused",
+      "lead": "[TODO: üks-kaks lauset sellest, mida ja kellele teeme]"
+    },
+    "directions": "Suunad",
+    "cta": {
+      "title": "Räägi meile oma ülesandest"
+    }
+  },
   "Labels": {
+    "hero": {
+      "title": "Etiketid ja pakendid, mis jäävad silma",
+      "lead": "Kujundame toote välimuse — tekstuursest etiketist kuni eritellimusel sisestusega karbini.",
+      "imageAlt": "Brändiga etikettidega pudel, purk, karp ja kinkekott"
+    },
     "make": {
       "title": "Mida teeme",
       "selfAdhesive": "Kleebisetiketid",
@@ -67,6 +98,29 @@
       "bags": "Paberkotid",
       "sleeves": "Ümbrised ja vahelehed",
       "inserts": "Karbi sisestused"
+    },
+    "solution": {
+      "title": "Lahenduse valik",
+      "material": {
+        "title": "Materjal",
+        "text": "Paberid ja kiled, mis on valitud ülesande, toote ja kasutusviisi järgi."
+      },
+      "construction": {
+        "title": "Konstruktsioon",
+        "text": "Pakendi kuju, sisestused ja ümbrised, mis kaitsevad toodet ja esitlevad seda hästi."
+      },
+      "finish": {
+        "title": "Viimistlus",
+        "text": "Reljeef, osaline lakk ja muud aktsendid, mis lisavad tootele väärtust."
+      },
+      "madeOf": {
+        "title": "Millest etikett koosneb",
+        "text": "Tekstuursed ja siledad paberid, erikiled, läbipaistvad ja valged materjalid.",
+        "imageAlt": "Tekstuurse etiketipaberi lähivõte"
+      },
+      "layer1": "Trükk ja viimistlus",
+      "layer2": "Materjal (paber / kile)",
+      "layer3": "Liimikiht"
     },
     "case": {
       "title": "Pakend väikesele brändile",
@@ -77,9 +131,142 @@
       "solution": "Töötasime välja etiketid, sisestusega karbi ja tooteinfoga infolehe.",
       "resultLabel": "Tulemus",
       "result": "Valmis kujundus, mis hoiab toote looduslikku tunnet ja aitab brändil riiulil silma paista."
+    },
+    "steps": {
+      "title": "Kuidas see käib",
+      "request": "Päring",
+      "construction": "Konstruktsioon",
+      "sample": "Näidis",
+      "production": "Tootmine"
+    },
+    "cta": {
+      "title": "Arutame teie toote pakendit"
+    }
+  },
+  "Printing": {
+    "hero": {
+      "title": "Trükised, mis töötavad teie brändi heaks",
+      "lead": "Visiitkaartidest kataloogideni — valime paberi, trükiviisi ja viimistluse vastavalt ülesandele ja eelarvele.",
+      "imageAlt": "Visiitkaardid, kaust, voldik ja postkaardid"
+    },
+    "order": {
+      "title": "Mida saab tellida",
+      "cards": "Visiitkaardid",
+      "leaflets": "Flaierid ja voldikud",
+      "catalogues": "Kataloogid ja brošüürid",
+      "postcards": "Postkaardid ja kutsed",
+      "calendars": "Kalendrid",
+      "custom": "Eritrükised"
+    },
+    "materials": {
+      "title": "Materjalid ja viimistlus",
+      "imageAlt": "Fooliumiga reljeefne logo tekstuursel kartongil",
+      "textured": "Tekstuurne paber",
+      "texturedAlt": "Trükitud logoga tekstuurne paber",
+      "emboss": "Reljeef ja foolium",
+      "embossAlt": "Reljeefne fooliumlogo",
+      "lamination": "Lamineerimine",
+      "laminationAlt": "Lamineeritud kaardi pind",
+      "weights": "Erineva grammaažiga paberid",
+      "eco": "Ökopaberid",
+      "dieCut": "Stantsimine"
+    },
+    "examples": {
+      "title": "Näited",
+      "alt1": "Brändiga trükitud kalender",
+      "alt2": "Brošüüri leht"
+    },
+    "steps": {
+      "title": "Kuidas see käib",
+      "request": "Päring",
+      "quote": "Hinnapakkumine",
+      "layout": "Küljendus",
+      "run": "Valmis tiraaž"
+    },
+    "cta": {
+      "title": "Küsi oma trükitööle hinda"
+    }
+  },
+  "Textile": {
+    "hero": {
+      "title": "Tekstiilitrükk brändidele ja üritustele",
+      "lead": "T-särgid, pusad, riidest kotid ja muu tekstiil teie kujundusega — ühest näidisest täistiraažini.",
+      "imageAlt": "Trükitud T-särk ja tikitud jakk"
+    },
+    "printOn": {
+      "title": "Millele trükime",
+      "tees": "T-särgid",
+      "hoodies": "Pusad ja dressipluusid",
+      "totes": "Riidest kotid",
+      "workwear": "Töörõivad",
+      "events": "Ürituste tekstiil",
+      "custom": "Eritooted"
+    },
+    "tech": {
+      "title": "Tehnika valik",
+      "dtf": "DTF-trükk",
+      "dtfAlt": "Kuumpress kannab DTF-kujundust riidele",
+      "screen": {
+        "title": "Siiditrükk",
+        "text": "Erksad ja vastupidavad kujutised tekstiilil"
+      },
+      "embroidery": {
+        "title": "Tikand",
+        "text": "Ruumiline ja kauakestev kaunistus esindusliku efektiga"
+      },
+      "sublimation": {
+        "title": "Sublimatsioon",
+        "text": "Kvaliteetne värvitrükk sünteetilistel kangastel"
+      }
+    },
+    "examples": {
+      "title": "Näited",
+      "alt1": "Tikitud logo jakil",
+      "alt2": "Logoga trükitud lipp"
+    },
+    "steps": {
+      "title": "Kuidas see käib",
+      "idea": "Idee",
+      "layout": "Kujundus",
+      "sample": "Näidis",
+      "run": "Tiraaž"
+    },
+    "cta": {
+      "title": "Küsi tekstiilitrüki hinda"
     }
   },
   "Gifts": {
+    "hero": {
+      "title": "Brändiga kingitused isikliku puudutusega",
+      "lead": "Koostame kinkekomplekte klientidele, partneritele ja meeskonnale — ideest ja toodete valikust kuni pakkimise ja tarneni.",
+      "imageAlt": "Kinkekarp tassi, küünla ja salliga"
+    },
+    "make": {
+      "title": "Mida saame koostada",
+      "sets": "Kinkekomplektid",
+      "merch": "Tekstiil ja meened",
+      "boxes": "Karbid ja albumid",
+      "events": "Ürituste komplektid",
+      "employees": "Kingitused töötajatele",
+      "special": "Eriline idee"
+    },
+    "steps": {
+      "title": "Kuidas kinkekomplekt valmib",
+      "occasion": "Sündmus ja eelarve",
+      "proposal": "Pakkumine",
+      "sample": "Näidis",
+      "delivery": "Pakkimine ja tarne"
+    },
+    "case": {
+      "title": "Kinkekomplekt partneritele",
+      "imageAlt": "Partnerite kinkekomplekt brändiga karbis",
+      "taskLabel": "Ülesanne",
+      "task": "Valmistada partneritele esinduslik ja praktiline kingitus.",
+      "contentsLabel": "Sisu",
+      "contents": "Pudel, märkmik, tekstiil ja kaart — kõik brändiga.",
+      "packagingLabel": "Pakend",
+      "packaging": "Esinduslik jäik karp sisestuse ja brändiga viimistlusega."
+    },
     "faq": {
       "title": "KKK",
       "minRun": {
@@ -98,6 +285,40 @@
         "q": "Kas saate tarnida mitmele aadressile?",
         "a": "[TODO: tarne mitmele aadressile]"
       }
+    },
+    "cta": {
+      "title": "Loome kingituse teie brändile"
     }
+  },
+  "Work": {
+    "intro": {
+      "title": "Tööd",
+      "lead": "[TODO: üks lause näidatud töödest — anonüümsed projektid]"
+    },
+    "casesTitle": "Projektid",
+    "back": "Kõik tööd",
+    "exampleNote": "[TODO: näidisjuhtum makettidest — asendada päris projektiga]",
+    "cta": {
+      "title": "Soovite kvaliteeti oma silmaga näha?"
+    }
+  },
+  "Contact": {
+    "intro": {
+      "title": "Kontakt",
+      "lead": "[TODO: üks lause — kuidas meiega ühendust võtta ja kui kiiresti vastame]"
+    },
+    "email": "E-post",
+    "company": "Ettevõte",
+    "companyValue": "Nurval OÜ, Tallinn, Eesti",
+    "response": "Vastamise aeg",
+    "responseValue": "[TODO: vastamise aeg]",
+    "formTitle": "Saada päring",
+    "formPlaceholder": "[TODO: päringuvorm — etapp 4: nimi, ettevõte, e-post, mida vajate, kogus, tähtaeg, fail, kommentaar]"
+  },
+  "Privacy": {
+    "intro": {
+      "title": "Privaatsuspoliitika"
+    },
+    "body": ["[TODO: privaatsuspoliitika tekst (GDPR) — omanikult]"]
   }
 }
