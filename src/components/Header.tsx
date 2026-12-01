@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { rememberLangSwitch, takeLangSwitch } from "@/lib/langSwitch";
 import { Button } from "./Button";
 import styles from "./Header.module.css";
 
@@ -32,9 +33,27 @@ export function Header({ active }: { active?: NavKey }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // True for a moment after a language switch: the menu reappears without animation.
+  const [instant, setInstant] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const current: NavKey | undefined =
     active ?? (pathname === "/" ? "home" : undefined);
+
+  // After a language switch: same scroll position, menu open again if it was open.
+  useEffect(() => {
+    const saved = takeLangSwitch();
+    if (!saved) return;
+    window.scrollTo({ top: saved.y, behavior: "instant" });
+    if (!saved.menu) return;
+    let id = requestAnimationFrame(() => {
+      setInstant(true);
+      setOpen(true);
+      id = requestAnimationFrame(() =>
+        requestAnimationFrame(() => setInstant(false)),
+      );
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   // Shadow under the bar once the page is scrolled.
   useEffect(() => {
@@ -64,7 +83,7 @@ export function Header({ active }: { active?: NavKey }) {
 
   return (
     <header
-      className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${open ? styles.isOpen : ""}`}
+      className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${open ? styles.isOpen : ""} ${instant ? styles.instant : ""}`}
     >
       <div className={`wrap ${styles.bar}`}>
         <button
@@ -148,7 +167,9 @@ export function Header({ active }: { active?: NavKey }) {
               lang={l}
               className={styles.menuLang}
               aria-current={l === locale ? "true" : undefined}
-              onClick={() => setOpen(false)}
+              scroll={false}
+              // Only the language changes: the menu stays open.
+              onClick={() => rememberLangSwitch(true)}
             >
               {l.toUpperCase()}
             </Link>

@@ -79,3 +79,29 @@ test("scroll cue moves to the services section", async ({ page }) => {
   await expect(page).toHaveURL(/#services$/);
   await expect(page.locator("#services h2")).toBeInViewport();
 });
+
+test("language switch in the mobile menu keeps the menu open", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "mobile only");
+  await page.goto("/en/services");
+  await page.locator('button[aria-controls="mobile-menu"]').click();
+  await page.locator("#mobile-menu [role=group]").getByText("RU").click();
+  await expect(page).toHaveURL(/\/ru\/services$/);
+  const burger = page.locator('button[aria-controls="mobile-menu"]');
+  await expect(burger).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#mobile-menu nav a").nth(1)).toHaveText("Услуги");
+  await expect(page.locator("#mobile-menu nav a").nth(1)).toBeInViewport();
+});
+
+test("language switch keeps the scroll position", async ({ page }) => {
+  await page.goto("/en/services/printing");
+  const footer = page.locator("footer");
+  await footer.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => window.scrollY);
+  await footer.getByRole("link", { name: "ET", exact: true }).click();
+  await expect(page).toHaveURL(/\/et\/services\/printing$/);
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(before - 80);
+});
