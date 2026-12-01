@@ -1,12 +1,22 @@
 import styles from "./ScrollCue.module.css";
 
 /**
- * Scroll cue: a bouncing chevron under the first screen (variant C, chosen 01.12).
+ * Scroll cue: a bouncing chevron to the next section (variant C, chosen 01.12):
+ * under the first screen and at the bottom of every home page section.
  * Scrolls smoothly to the next section; the label is for screen readers only.
  */
-export function ScrollCue({ label, href }: { label: string; href: string }) {
+export function ScrollCue({
+  label,
+  href,
+  inSection = false,
+}: {
+  label: string;
+  href: string;
+  /** At the bottom of a section (inside its container) instead of under the first screen. */
+  inSection?: boolean;
+}) {
   return (
-    <div className={`wrap ${styles.wrap}`}>
+    <div className={inSection ? styles.inSection : `wrap ${styles.wrap}`}>
       <a href={href} className={styles.cue} aria-label={label}>
         <svg
           aria-hidden="true"

@@ -3,6 +3,12 @@
   justify-content: center;
   padding-top: 48px;
 }
+/* Inside a section: the section gap gives the space above; pull it closer to the next section. */
+.inSection {
+  display: flex;
+  justify-content: center;
+  margin-bottom: calc(var(--section-y) * -0.5);
+}
 .cue {
   display: inline-flex;
   align-items: center;

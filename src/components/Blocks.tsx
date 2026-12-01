@@ -200,12 +200,14 @@ export function PhotoPair({
 export function CtaBand({
   title,
   action,
+  id,
 }: {
   title: string;
   action: ReactNode;
+  id?: string;
 }) {
   return (
-    <section className={styles.cta}>
+    <section id={id} className={styles.cta}>
       <span aria-hidden="true" className={styles.ctaShape} />
       <span aria-hidden="true" className={styles.ctaShape2} />
       <div className={`wrap ${styles.ctaInner}`}>

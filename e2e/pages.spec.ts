@@ -65,7 +65,18 @@ test("unknown case → 404", async ({ page }) => {
   expect(res?.status()).toBe(404);
 });
 
-test("root redirects to a locale", async ({ page }) => {
+test("start page opens in Estonian, whatever the browser language", async ({
+  browser,
+}) => {
+  const ctx = await browser.newContext({ locale: "en-US" });
+  const page = await ctx.newPage();
   await page.goto("/");
-  await expect(page).toHaveURL(/\/(en|et|ru)$/);
+  await expect(page).toHaveURL(/\/et$/);
+  await ctx.close();
+});
+
+test("start page remembers the chosen language", async ({ page }) => {
+  await page.goto("/ru");
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/ru$/);
 });

@@ -13,7 +13,7 @@ const OG_LOCALE: Record<string, string> = {
 export const url = (locale: string, path = "") =>
   `${SITE_URL}/${locale}${path}`;
 
-/** hreflang alternates for one path, x-default → English. */
+/** hreflang alternates for one path, x-default → Estonian (default locale). */
 export function languageAlternates(path = "") {
   return {
     ...Object.fromEntries(routing.locales.map((l) => [l, url(l, path)])),

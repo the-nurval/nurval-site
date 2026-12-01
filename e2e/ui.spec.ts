@@ -169,3 +169,26 @@ test("phone footer: contacts only, no language switch", async ({
   const box = await footer.boundingBox();
   expect(box!.height).toBeLessThan(560);
 });
+
+test("home: every section has a cue to the next one", async ({ page }) => {
+  await page.goto("/en");
+  // Next.js rewrites the URL once on hydration (dropping a hash set earlier): wait for it.
+  await page.waitForLoadState("networkidle");
+  for (const [from, to] of [
+    ["services", "work"],
+    ["work", "process"],
+    ["process", "contact"],
+  ]) {
+    await page.locator(`#${from} a[href="#${to}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`#${to}$`));
+    await expect(page.locator(`#${to} h2`)).toBeInViewport();
+    // Wait for the smooth scroll to finish before the next click.
+    await expect
+      .poll(async () => {
+        const a = await page.evaluate(() => window.scrollY);
+        await page.waitForTimeout(150);
+        return a === (await page.evaluate(() => window.scrollY));
+      })
+      .toBe(true);
+  }
+});

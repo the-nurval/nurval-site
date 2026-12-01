@@ -19,6 +19,7 @@ export default async function HomePage({ params }: LocaleParams) {
   await initLocale(params);
   const t = await getTranslations("Home");
   const b = await getTranslations("Buttons");
+  const nav = await getTranslations("Nav");
 
   return (
     <Page>
@@ -49,7 +50,11 @@ export default async function HomePage({ params }: LocaleParams) {
         }
       />
 
-      <Section tone="neutral" id="services">
+      <Section
+        tone="neutral"
+        id="services"
+        next={{ label: t("work.title"), href: "#work" }}
+      >
         <SectionTitle>{t("services.title")}</SectionTitle>
         <DirectionCards
           items={[
@@ -81,7 +86,7 @@ export default async function HomePage({ params }: LocaleParams) {
         />
       </Section>
 
-      <Section id="work">
+      <Section id="work" next={{ label: t("steps.title"), href: "#process" }}>
         <SectionTitle>{t("work.title")}</SectionTitle>
         <WorkCollage
           items={[
@@ -109,7 +114,11 @@ export default async function HomePage({ params }: LocaleParams) {
         </div>
       </Section>
 
-      <Section tone="tint" id="process">
+      <Section
+        tone="tint"
+        id="process"
+        next={{ label: nav("contact"), href: "#contact" }}
+      >
         <Steps
           title={t("steps.title")}
           items={[
@@ -138,6 +147,7 @@ export default async function HomePage({ params }: LocaleParams) {
       </Section>
 
       <CtaBand
+        id="contact"
         title={t("cta.title")}
         action={
           <Button href="/contact" variant="white" arrow>
