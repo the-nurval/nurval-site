@@ -201,3 +201,22 @@ test("home: the cue at the bottom of the screen leads section by section", async
   );
   await expect(cue).toBeHidden();
 });
+
+test("scroll cue turns white over the purple contact band", async ({
+  page,
+}) => {
+  await page.goto("/en");
+  const cue = page.getByTestId("scroll-cue");
+  const color = () => cue.evaluate((el) => getComputedStyle(el).color);
+  await expect.poll(color).toBe("rgb(109, 71, 167)");
+  // Put the contact band under the bottom of the screen, where the cue sits.
+  await page.evaluate(() => {
+    const band = document.getElementById("contact")!;
+    const top = band.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({
+      top: top - window.innerHeight + 120,
+      behavior: "instant",
+    });
+  });
+  await expect.poll(color).toBe("rgb(255, 255, 255)");
+});

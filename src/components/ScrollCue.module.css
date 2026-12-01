@@ -19,6 +19,10 @@
 .cue:hover {
   color: var(--c-accent-dark);
 }
+.onDark,
+.onDark:hover {
+  color: #ffffff;
+}
 .hidden {
   opacity: 0;
   visibility: hidden;

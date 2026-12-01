@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./ScrollCue.module.css";
 
 type Target = { id: string; label: string };
@@ -12,6 +12,9 @@ type Target = { id: string; label: string };
  */
 export function ScrollCue({ targets }: { targets: Target[] }) {
   const [next, setNext] = useState<Target | null>(null);
+  // Over a dark block (marked data-cue="dark", e.g. the purple CTA band) the chevron turns white.
+  const [onDark, setOnDark] = useState(false);
+  const ref = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -34,6 +37,14 @@ export function ScrollCue({ targets }: { targets: Target[] }) {
             return section && section.getBoundingClientRect().top > header + 24;
           });
       setNext(found ?? null);
+
+      const cue = ref.current?.getBoundingClientRect();
+      if (cue) {
+        const under = document
+          .elementsFromPoint(cue.left + cue.width / 2, cue.top + cue.height / 2)
+          .find((n) => !ref.current?.contains(n));
+        setOnDark(!!under?.closest('[data-cue="dark"]'));
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -50,11 +61,12 @@ export function ScrollCue({ targets }: { targets: Target[] }) {
 
   return (
     <a
+      ref={ref}
       href={next ? `#${next.id}` : undefined}
       aria-label={next?.label}
       aria-hidden={!next}
       tabIndex={next ? undefined : -1}
-      className={`${styles.cue} ${next ? "" : styles.hidden}`}
+      className={`${styles.cue} ${next ? "" : styles.hidden} ${onDark ? styles.onDark : ""}`}
       data-testid="scroll-cue"
     >
       <svg

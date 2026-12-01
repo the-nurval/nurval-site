@@ -213,7 +213,7 @@ export function CtaBand({
   id?: string;
 }) {
   return (
-    <section id={id} className={styles.cta}>
+    <section id={id} className={styles.cta} data-cue="dark">
       <span aria-hidden="true" className={styles.ctaShape} />
       <span aria-hidden="true" className={styles.ctaShape2} />
       <div className={`wrap ${styles.ctaInner}`}>
