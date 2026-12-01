@@ -10,9 +10,7 @@
   width: 48px;
   height: 48px;
   margin-left: -24px;
-  background: var(--c-bg);
   color: var(--c-accent);
-  box-shadow: 0 4px 16px rgb(17 17 17 / 0.12);
   transition:
     opacity 0.3s ease,
     visibility 0s linear 0s,
