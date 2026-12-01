@@ -107,6 +107,12 @@
   transform: rotate(-45deg);
 }
 
+/* Right after a language switch the menu is restored as it was, without animation. */
+.instant *,
+.instant .menu {
+  transition: none !important;
+}
+
 /* ---------- full-screen menu (mobile only) ---------- */
 .menu {
   display: none;

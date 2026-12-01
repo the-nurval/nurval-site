@@ -1,0 +1,16 @@
+/* Sits right under the sticky header (header z-index is 50). */
+.track {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  z-index: 49;
+  height: 4px;
+  pointer-events: none;
+}
+.bar {
+  height: 100%;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
