@@ -4,9 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { rememberLangSwitch, takeLangSwitch } from "@/lib/langSwitch";
 import { Button } from "./Button";
 import styles from "./Header.module.css";
+
+/*
+ * Switching language is a client-side navigation, but the header is re-created for the new
+ * language. This flag tells the new header that the menu was open, so it stays open
+ * (without replaying the opening animation).
+ */
+let keepMenuOpen = false;
 
 export type NavKey = "home" | "services" | "work" | "gifts" | "contact";
 
@@ -31,29 +37,33 @@ export function Header({ active }: { active?: NavKey }) {
   const t = useTranslations("Nav");
   const locale = useLocale();
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(() => keepMenuOpen);
   const [scrolled, setScrolled] = useState(false);
-  // True for a moment after a language switch: the menu reappears without animation.
-  const [instant, setInstant] = useState(false);
+  // Menu restored after a language switch: no opening animation on the first frames.
+  const [instant, setInstant] = useState(open);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const current: NavKey | undefined =
     active ?? (pathname === "/" ? "home" : undefined);
 
-  // After a language switch: same scroll position, menu open again if it was open.
   useEffect(() => {
-    const saved = takeLangSwitch();
-    if (!saved) return;
-    window.scrollTo({ top: saved.y, behavior: "instant" });
-    if (!saved.menu) return;
-    let id = requestAnimationFrame(() => {
-      setInstant(true);
-      setOpen(true);
-      id = requestAnimationFrame(() =>
-        requestAnimationFrame(() => setInstant(false)),
-      );
-    });
+    keepMenuOpen = false;
+    if (!instant) return;
+    const id = requestAnimationFrame(() =>
+      requestAnimationFrame(() => setInstant(false)),
+    );
     return () => cancelAnimationFrame(id);
-  }, []);
+  }, [instant]);
+
+  // A link to the page you are already on: close the menu and go back to the top.
+  const go = (href: string) => {
+    setOpen(false);
+    if (href !== pathname) return;
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() =>
+        window.scrollTo({ top: 0, behavior: "smooth" }),
+      ),
+    );
+  };
 
   // Shadow under the bar once the page is scrolled.
   useEffect(() => {
@@ -106,7 +116,7 @@ export function Header({ active }: { active?: NavKey }) {
           href="/"
           aria-label={t("logo")}
           className={styles.logo}
-          onClick={() => setOpen(false)}
+          onClick={() => go("/")}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.svg" alt="Nurval" width={92} height={32} />
@@ -119,6 +129,7 @@ export function Header({ active }: { active?: NavKey }) {
               href={href}
               className={styles.navLink}
               aria-current={key === current ? "page" : undefined}
+              onClick={() => go(href)}
             >
               {t(key)}
             </Link>
@@ -145,7 +156,7 @@ export function Header({ active }: { active?: NavKey }) {
               className={styles.menuLink}
               style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }}
               aria-current={key === current ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              onClick={() => go(href)}
             >
               {t(key)}
             </Link>
@@ -169,7 +180,9 @@ export function Header({ active }: { active?: NavKey }) {
               aria-current={l === locale ? "true" : undefined}
               scroll={false}
               // Only the language changes: the menu stays open.
-              onClick={() => rememberLangSwitch(true)}
+              onClick={() => {
+                keepMenuOpen = true;
+              }}
             >
               {l.toUpperCase()}
             </Link>

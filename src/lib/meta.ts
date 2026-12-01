@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import { initLocale, type LocaleParams } from "./locale";
 import { buildMetadata } from "./seo";
 
 export type PageKey =
@@ -37,7 +38,11 @@ const PAGE_IMAGE: Partial<Record<PageKey, string>> = {
   gifts: "/images/temp/m-gifts-hero.jpg",
 };
 
-export async function pageMetadata(page: PageKey): Promise<Metadata> {
+export async function pageMetadata(
+  page: PageKey,
+  params: LocaleParams["params"],
+): Promise<Metadata> {
+  await initLocale(params);
   const t = await getTranslations("Meta");
   const locale = await getLocale();
   return buildMetadata({

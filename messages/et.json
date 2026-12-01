@@ -46,16 +46,12 @@
     "language": "Keel"
   },
   "Footer": {
-    "nav": "Jaluse menüü",
     "privacy": "Privaatsuspoliitika",
     "language": "Keel",
     "contactsTitle": "Kontaktid",
     "address": "[TODO: tänav ja maja], Tallinn, Eesti",
     "phone": "[TODO: telefon]",
-    "regCode": "[TODO: registrikood]",
-    "servicesTitle": "Teenused",
-    "navTitle": "Leht",
-    "samples": "Telli näidised"
+    "regCode": "[TODO: registrikood]"
   },
   "Buttons": {
     "contactUs": "Võta ühendust",

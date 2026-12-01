@@ -46,16 +46,12 @@
     "language": "Language"
   },
   "Footer": {
-    "nav": "Footer",
     "privacy": "Privacy policy",
     "language": "Language",
     "contactsTitle": "Contacts",
     "address": "[TODO: street address], Tallinn, Estonia",
     "phone": "[TODO: phone]",
-    "regCode": "[TODO: registry code]",
-    "servicesTitle": "Services",
-    "navTitle": "Site",
-    "samples": "Order samples"
+    "regCode": "[TODO: registry code]"
   },
   "Buttons": {
     "contactUs": "Contact us",

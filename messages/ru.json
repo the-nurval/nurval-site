@@ -46,16 +46,12 @@
     "language": "Язык"
   },
   "Footer": {
-    "nav": "Меню в подвале",
     "privacy": "Политика конфиденциальности",
     "language": "Язык",
     "contactsTitle": "Контакты",
     "address": "[TODO: улица и дом], Таллин, Эстония",
     "phone": "[TODO: телефон]",
-    "regCode": "[TODO: регистрационный код]",
-    "servicesTitle": "Услуги",
-    "navTitle": "Разделы",
-    "samples": "Заказать образцы"
+    "regCode": "[TODO: регистрационный код]"
   },
   "Buttons": {
     "contactUs": "Связаться",

@@ -5,6 +5,9 @@
  * code as CommonJS, where that import becomes an unsupported `require`. Wrangler bundles this
  * file as ESM, so the import works here; the Next.js route picks the mailer up from globalThis.
  *
+ * <html lang>: the language segment is below the root layout (so switching language needs
+ * no reload), so the static HTML has the default lang; it is corrected here for crawlers.
+ *
  * Preview (env PREVIEW = "1", the service link on workers.dev): pages are hidden from search
  * engines and the CMS admin is closed.
  */
@@ -17,22 +20,42 @@ import handler from "./.open-next/worker.js";
 
 type Env = { PREVIEW?: string };
 
+const LOCALES = ["en", "et", "ru"];
+
+function withLang(res: Response, pathname: string): Response {
+  const locale = pathname.split("/")[1];
+  if (
+    !LOCALES.includes(locale) ||
+    !res.headers.get("content-type")?.includes("text/html")
+  )
+    return res;
+  return new HTMLRewriter()
+    .on("html", {
+      element(el) {
+        el.setAttribute("lang", locale);
+      },
+    })
+    .transform(res);
+}
+
 export default {
   async fetch(req: Request, env: Env, ctx: unknown): Promise<Response> {
-    if (env.PREVIEW !== "1") return handler.fetch(req, env, ctx);
-
     const { pathname } = new URL(req.url);
-    if (
-      pathname.startsWith("/keystatic") ||
-      pathname.startsWith("/api/keystatic")
-    )
-      return new Response("Not found", { status: 404 });
-    if (pathname === "/robots.txt")
-      return new Response("User-agent: *\nDisallow: /\n", {
-        headers: { "content-type": "text/plain" },
-      });
 
-    const res: Response = await handler.fetch(req, env, ctx);
+    if (env.PREVIEW === "1") {
+      if (
+        pathname.startsWith("/keystatic") ||
+        pathname.startsWith("/api/keystatic")
+      )
+        return new Response("Not found", { status: 404 });
+      if (pathname === "/robots.txt")
+        return new Response("User-agent: *\nDisallow: /\n", {
+          headers: { "content-type": "text/plain" },
+        });
+    }
+
+    const res = withLang(await handler.fetch(req, env, ctx), pathname);
+    if (env.PREVIEW !== "1") return res;
     const out = new Response(res.body, res);
     out.headers.set("X-Robots-Tag", "noindex, nofollow");
     return out;

@@ -1,3 +1,4 @@
+import { initLocale, type LocaleParams } from "@/lib/locale";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/Button";
@@ -21,7 +22,8 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const IMG = "/images/temp"; // temporary photos from the mockups
 
-export default async function UiShowcase() {
+export default async function UiShowcase({ params }: LocaleParams) {
+  await initLocale(params);
   const home = await getTranslations("Home");
   const labels = await getTranslations("Labels");
   const gifts = await getTranslations("Gifts");

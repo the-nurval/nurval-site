@@ -28,7 +28,11 @@ test("mobile menu opens and closes", async ({ page }, info) => {
   await expect(burger).toHaveAttribute("aria-expanded", "false");
 });
 
-test("language switch keeps the page", async ({ page }) => {
+test("language switch keeps the page", async ({ page }, info) => {
+  test.skip(
+    info.project.name === "mobile",
+    "footer switch is hidden on phones",
+  );
   await page.goto("/en/services/printing");
   await page
     .locator("footer")
@@ -85,16 +89,28 @@ test("language switch in the mobile menu keeps the menu open", async ({
 }, info) => {
   test.skip(info.project.name !== "mobile", "mobile only");
   await page.goto("/en/services");
+  // Marker survives only if the page is not reloaded.
+  await page.evaluate(
+    () => ((window as { noReload?: boolean }).noReload = true),
+  );
   await page.locator('button[aria-controls="mobile-menu"]').click();
   await page.locator("#mobile-menu [role=group]").getByText("RU").click();
   await expect(page).toHaveURL(/\/ru\/services$/);
+  expect(
+    await page.evaluate(() => (window as { noReload?: boolean }).noReload),
+  ).toBe(true);
+  await expect(page.locator("html")).toHaveAttribute("lang", "ru");
   const burger = page.locator('button[aria-controls="mobile-menu"]');
   await expect(burger).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("#mobile-menu nav a").nth(1)).toHaveText("Услуги");
   await expect(page.locator("#mobile-menu nav a").nth(1)).toBeInViewport();
 });
 
-test("language switch keeps the scroll position", async ({ page }) => {
+test("language switch keeps the scroll position", async ({ page }, info) => {
+  test.skip(
+    info.project.name === "mobile",
+    "footer switch is hidden on phones",
+  );
   await page.goto("/en/services/printing");
   const footer = page.locator("footer");
   await footer.scrollIntoViewIfNeeded();
@@ -120,4 +136,36 @@ test("case page: scroll cue and reading progress", async ({ page }) => {
     window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
   );
   await expect.poll(scale).toBeGreaterThan(0.95);
+});
+
+test("home link and logo go to the top of the home page", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "mobile only");
+  const burger = page.locator('button[aria-controls="mobile-menu"]');
+  // From another page, through the menu.
+  await page.goto("/en/services");
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await burger.click();
+  await page.locator("#mobile-menu nav a").first().click();
+  await expect(page).toHaveURL(/\/en$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  // Already on home: the logo scrolls back up.
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await page.locator("header a[aria-label]").first().click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("phone footer: contacts only, no language switch", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "mobile only");
+  await page.goto("/en");
+  const footer = page.locator("footer");
+  await expect(
+    footer.getByRole("link", { name: "RU", exact: true }),
+  ).toBeHidden();
+  await expect(footer.locator("nav")).toHaveCount(0);
+  const box = await footer.boundingBox();
+  expect(box!.height).toBeLessThan(560);
 });

@@ -6,7 +6,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 40px;
 }
 
@@ -97,34 +97,40 @@
 
 @media (max-width: 1023px) {
   .footer {
-    padding-top: 64px;
-  }
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .brand {
-    grid-column: 1 / -1;
+    padding-top: 56px;
   }
 }
 
+/* Phone: compact — logo, contacts, © and privacy. No language switch (it is in the menu). */
 @media (max-width: 599px) {
   .footer {
-    padding-top: 56px;
+    padding-top: 40px;
+    padding-bottom: 24px;
   }
   .grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 24px;
   }
-  .col a,
-  .address a {
-    padding: 4px 0;
+  .brand {
+    gap: 12px;
+  }
+  .address {
+    gap: 4px;
+  }
+  .heading {
+    margin-bottom: 4px;
   }
   .bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    margin-top: 40px;
+    margin-top: 24px;
+    padding-top: 16px;
+    gap: 8px 24px;
+  }
+  .bottom a {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
   }
   .langs {
-    margin-left: 0;
+    display: none;
   }
 }

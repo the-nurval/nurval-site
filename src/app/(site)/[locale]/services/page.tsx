@@ -1,3 +1,4 @@
+import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
 import { CtaBand, DirectionCards, Steps } from "@/components/Blocks";
 import { Button } from "@/components/Button";
@@ -9,10 +10,12 @@ import { pageMetadata } from "@/lib/meta";
 // Temporary photos from the mockups.
 const IMG = "/images/temp";
 
-export const generateMetadata = () => pageMetadata("services");
+export const generateMetadata = ({ params }: LocaleParams) =>
+  pageMetadata("services", params);
 
 // No mockup for this page yet: built only from existing components.
-export default async function ServicesPage() {
+export default async function ServicesPage({ params }: LocaleParams) {
+  await initLocale(params);
   const t = await getTranslations("Services");
   const home = await getTranslations("Home");
   const b = await getTranslations("Buttons");

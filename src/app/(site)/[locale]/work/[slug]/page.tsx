@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
+import { initLocale } from "@/lib/locale";
 import { notFound } from "next/navigation";
 import { CaseBlock, CtaBand } from "@/components/Blocks";
 import { Button } from "@/components/Button";
@@ -19,6 +20,7 @@ export const dynamicParams = false;
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/work/[slug]">): Promise<Metadata> {
+  await initLocale(params);
   const { slug } = await params;
   const item = await getCase(slug);
   if (!item) notFound();
@@ -36,6 +38,7 @@ export async function generateMetadata({
 export default async function CasePage({
   params,
 }: PageProps<"/[locale]/work/[slug]">) {
+  await initLocale(params);
   const { slug } = await params;
   const item = await getCase(slug);
   if (!item) notFound();

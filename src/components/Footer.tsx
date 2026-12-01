@@ -4,9 +4,7 @@ import { LangSwitch } from "./LangSwitch";
 import styles from "./Footer.module.css";
 
 export async function Footer() {
-  const t = await getTranslations("Nav");
   const f = await getTranslations("Footer");
-  const home = await getTranslations("Home");
   const meta = await getTranslations("Meta");
 
   return (
@@ -34,32 +32,12 @@ export async function Footer() {
             <span className={styles.muted}>{f("regCode")}</span>
           </address>
         </div>
-
-        <nav aria-label={f("servicesTitle")} className={styles.col}>
-          <h2 className={styles.heading}>{f("servicesTitle")}</h2>
-          <Link href="/services/printing">{home("services.printing")}</Link>
-          <Link href="/services/labels-packaging">
-            {home("services.labels")}
-          </Link>
-          <Link href="/services/textile-printing">
-            {home("services.textile")}
-          </Link>
-          <Link href="/corporate-gifts">{home("services.gifts")}</Link>
-        </nav>
-
-        <nav aria-label={f("nav")} className={styles.col}>
-          <h2 className={styles.heading}>{f("navTitle")}</h2>
-          <Link href="/">{t("home")}</Link>
-          <Link href="/services">{t("services")}</Link>
-          <Link href="/work">{t("work")}</Link>
-          <Link href="/samples">{f("samples")}</Link>
-          <Link href="/contact">{t("contact")}</Link>
-        </nav>
       </div>
 
       <div className={`wrap ${styles.bottom}`}>
         <span>© {new Date().getFullYear()} Nurval OÜ</span>
         <Link href="/privacy">{f("privacy")}</Link>
+        {/* Language: on phones it is in the menu, so here only on larger screens. */}
         <LangSwitch label={f("language")} className={styles.langs} />
       </div>
     </footer>

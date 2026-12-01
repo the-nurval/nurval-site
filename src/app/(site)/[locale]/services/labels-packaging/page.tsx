@@ -1,3 +1,4 @@
+import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
 import { CaseBlock, CtaBand, Steps, Tiles } from "@/components/Blocks";
 import { Button } from "@/components/Button";
@@ -11,9 +12,11 @@ import { pageMetadata } from "@/lib/meta";
 
 const IMG = "/images/temp";
 
-export const generateMetadata = () => pageMetadata("labels");
+export const generateMetadata = ({ params }: LocaleParams) =>
+  pageMetadata("labels", params);
 
-export default async function LabelsPage() {
+export default async function LabelsPage({ params }: LocaleParams) {
+  await initLocale(params);
   const t = await getTranslations("Labels");
   const b = await getTranslations("Buttons");
   const kase = await getDirectionCase("labels");

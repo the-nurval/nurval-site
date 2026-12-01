@@ -3,7 +3,6 @@
 import { useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { rememberLangSwitch } from "@/lib/langSwitch";
 
 /** EN · ET · RU — keeps the current page when switching language. */
 export function LangSwitch({
@@ -25,8 +24,8 @@ export function LangSwitch({
             locale={l}
             lang={l}
             aria-current={l === current ? "true" : undefined}
+            // Only the language changes: stay at the same place on the page.
             scroll={false}
-            onClick={() => rememberLangSwitch(false)}
           >
             {l.toUpperCase()}
           </Link>

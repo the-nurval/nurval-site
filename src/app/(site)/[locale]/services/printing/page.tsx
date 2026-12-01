@@ -1,3 +1,4 @@
+import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
 import { CtaBand, PhotoPair, Steps, Tiles } from "@/components/Blocks";
 import { Button } from "@/components/Button";
@@ -10,9 +11,11 @@ import { pageMetadata } from "@/lib/meta";
 
 const IMG = "/images/temp";
 
-export const generateMetadata = () => pageMetadata("printing");
+export const generateMetadata = ({ params }: LocaleParams) =>
+  pageMetadata("printing", params);
 
-export default async function PrintingPage() {
+export default async function PrintingPage({ params }: LocaleParams) {
+  await initLocale(params);
   const t = await getTranslations("Printing");
   const b = await getTranslations("Buttons");
 
