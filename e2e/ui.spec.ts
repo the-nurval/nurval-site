@@ -75,11 +75,11 @@ test("mobile header: menu left, logo centre, no Contact button", async ({
 
 test("scroll cue moves to the services section", async ({ page }) => {
   await page.goto("/en");
-  await page
-    .getByRole("link", { name: "Services" })
-    .filter({ has: page.locator("svg") })
-    .last()
-    .click();
+  await page.waitForLoadState("networkidle");
+  const cue = page.getByTestId("scroll-cue");
+  await expect(cue).toBeInViewport();
+  await expect(cue).toHaveAccessibleName("Services");
+  await cue.click();
   await expect(page).toHaveURL(/#services$/);
   await expect(page.locator("#services h2")).toBeInViewport();
 });
@@ -130,7 +130,8 @@ test("case page: scroll cue and reading progress", async ({ page }) => {
   const scale = () =>
     bar.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
   expect(await scale()).toBeLessThan(0.05);
-  await page.getByRole("link", { name: "Project details" }).click();
+  await page.waitForLoadState("networkidle");
+  await page.getByTestId("scroll-cue").click();
   await expect(page).toHaveURL(/#case$/);
   await page.evaluate(() =>
     window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
@@ -170,25 +171,33 @@ test("phone footer: contacts only, no language switch", async ({
   expect(box!.height).toBeLessThan(560);
 });
 
-test("home: every section has a cue to the next one", async ({ page }) => {
+test("home: the cue at the bottom of the screen leads section by section", async ({
+  page,
+}) => {
   await page.goto("/en");
   // Next.js rewrites the URL once on hydration (dropping a hash set earlier): wait for it.
   await page.waitForLoadState("networkidle");
-  for (const [from, to] of [
-    ["services", "work"],
-    ["work", "process"],
-    ["process", "contact"],
-  ]) {
-    await page.locator(`#${from} a[href="#${to}"]`).click();
-    await expect(page).toHaveURL(new RegExp(`#${to}$`));
-    await expect(page.locator(`#${to} h2`)).toBeInViewport();
-    // Wait for the smooth scroll to finish before the next click.
-    await expect
+  const cue = page.getByTestId("scroll-cue");
+  const settled = () =>
+    expect
       .poll(async () => {
         const a = await page.evaluate(() => window.scrollY);
         await page.waitForTimeout(150);
         return a === (await page.evaluate(() => window.scrollY));
       })
       .toBe(true);
+  for (const id of ["services", "work", "process", "contact"]) {
+    // Fixed to the bottom of the screen.
+    const box = await cue.boundingBox();
+    const vh = page.viewportSize()!.height;
+    expect(box!.y + box!.height).toBeGreaterThan(vh - 80);
+    await cue.click();
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    await settled();
   }
+  // Nothing below the last section: the cue is gone.
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+  );
+  await expect(cue).toBeHidden();
 });

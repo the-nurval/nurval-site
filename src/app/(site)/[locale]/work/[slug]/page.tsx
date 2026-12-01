@@ -6,6 +6,7 @@ import { CaseBlock, CtaBand } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Page, PageIntro } from "@/components/Page";
 import { ReadingProgress } from "@/components/ReadingProgress";
+import { ScrollCue } from "@/components/ScrollCue";
 import { Section } from "@/components/Section";
 import { getCase, getCaseSlugs } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
@@ -51,6 +52,12 @@ export default async function CasePage({
   return (
     <Page active="work">
       <ReadingProgress />
+      <ScrollCue
+        targets={[
+          { id: "case", label: w("details") },
+          { id: "cta", label: w("cta.title") },
+        ]}
+      />
       <JsonLd
         data={await breadcrumbs([
           { name: meta("pages.work"), path: "/work" },
@@ -60,7 +67,6 @@ export default async function CasePage({
       <PageIntro
         title={item.title}
         lead={item.example ? `${category} · ${w("exampleNote")}` : category}
-        next={{ label: w("details"), href: "#case" }}
       />
 
       <Section tone="neutral" id="case">
@@ -78,6 +84,7 @@ export default async function CasePage({
       </Section>
 
       <CtaBand
+        id="cta"
         title={w("cta.title")}
         action={
           <Button href="/samples" variant="white" arrow>

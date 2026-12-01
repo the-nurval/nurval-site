@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { CtaBand, DirectionCards, Steps } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Hero } from "@/components/Hero";
+import { ScrollCue } from "@/components/ScrollCue";
 import { Page } from "@/components/Page";
 import { WorkCollage } from "@/components/PageBlocks";
 import { Section, SectionTitle } from "@/components/Section";
@@ -24,6 +25,14 @@ export default async function HomePage({ params }: LocaleParams) {
   return (
     <Page>
       <PageLd page="home" />
+      <ScrollCue
+        targets={[
+          { id: "services", label: t("services.title") },
+          { id: "work", label: t("work.title") },
+          { id: "process", label: t("steps.title") },
+          { id: "contact", label: nav("contact") },
+        ]}
+      />
       <SectionDots
         label={t("sections.label")}
         items={[
@@ -37,7 +46,6 @@ export default async function HomePage({ params }: LocaleParams) {
         lead={t("hero.lead")}
         image={`${IMG}/m-home-hero.jpg`}
         imageAlt={t("hero.imageAlt")}
-        next={{ label: t("next"), href: "#services" }}
         actions={
           <>
             <Button href="/contact" arrow>
@@ -50,11 +58,7 @@ export default async function HomePage({ params }: LocaleParams) {
         }
       />
 
-      <Section
-        tone="neutral"
-        id="services"
-        next={{ label: t("work.title"), href: "#work" }}
-      >
+      <Section tone="neutral" id="services">
         <SectionTitle>{t("services.title")}</SectionTitle>
         <DirectionCards
           items={[
@@ -86,7 +90,7 @@ export default async function HomePage({ params }: LocaleParams) {
         />
       </Section>
 
-      <Section id="work" next={{ label: t("steps.title"), href: "#process" }}>
+      <Section id="work">
         <SectionTitle>{t("work.title")}</SectionTitle>
         <WorkCollage
           items={[
@@ -114,11 +118,7 @@ export default async function HomePage({ params }: LocaleParams) {
         </div>
       </Section>
 
-      <Section
-        tone="tint"
-        id="process"
-        next={{ label: nav("contact"), href: "#contact" }}
-      >
+      <Section tone="tint" id="process">
         <Steps
           title={t("steps.title")}
           items={[

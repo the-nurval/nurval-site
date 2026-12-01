@@ -1,26 +1,35 @@
-.wrap {
-  display: flex;
-  justify-content: center;
-  padding-top: 48px;
-}
-/* Inside a section: the section gap gives the space above; pull it closer to the next section. */
-.inSection {
-  display: flex;
-  justify-content: center;
-  margin-bottom: calc(var(--section-y) * -0.5);
-}
+/* Fixed to the bottom of the screen, over the content (below the header and its menu). */
 .cue {
-  display: inline-flex;
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 48px;
   height: 48px;
+  margin-left: -24px;
+  background: var(--c-bg);
   color: var(--c-accent);
-  transition: color 0.2s ease;
+  box-shadow: 0 4px 16px rgb(17 17 17 / 0.12);
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0s,
+    color 0.2s ease;
 }
 .cue:hover {
   color: var(--c-accent-dark);
 }
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
 /* Bounce with a small rebound, then a pause. */
 .arrow {
   animation: bounce 2.4s cubic-bezier(0.3, 0.6, 0.3, 1) infinite;
@@ -32,17 +41,12 @@
     transform: translateY(0);
   }
   20% {
-    transform: translateY(10px);
-  }
-  32% {
-    transform: translateY(3px);
-  }
-  40% {
     transform: translateY(6px);
   }
-}
-@media (max-width: 599px) {
-  .wrap {
-    padding-top: 40px;
+  32% {
+    transform: translateY(2px);
+  }
+  40% {
+    transform: translateY(4px);
   }
 }
