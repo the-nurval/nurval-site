@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CaseBlock, CtaBand } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Page, PageIntro } from "@/components/Page";
+import { ReadingProgress } from "@/components/ReadingProgress";
 import { Section } from "@/components/Section";
 import { getCase, getCaseSlugs } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
@@ -46,6 +47,7 @@ export default async function CasePage({
 
   return (
     <Page active="work">
+      <ReadingProgress />
       <JsonLd
         data={await breadcrumbs([
           { name: meta("pages.work"), path: "/work" },
@@ -55,9 +57,10 @@ export default async function CasePage({
       <PageIntro
         title={item.title}
         lead={item.example ? `${category} · ${w("exampleNote")}` : category}
+        next={{ label: w("details"), href: "#case" }}
       />
 
-      <Section tone="neutral">
+      <Section tone="neutral" id="case">
         <CaseBlock
           image={item.image}
           imageAlt={item.imageAlt}

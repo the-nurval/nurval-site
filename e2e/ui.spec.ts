@@ -105,3 +105,19 @@ test("language switch keeps the scroll position", async ({ page }) => {
     .poll(() => page.evaluate(() => window.scrollY))
     .toBeGreaterThan(before - 80);
 });
+
+test("case page: scroll cue and reading progress", async ({ page }) => {
+  await page.goto("/en/work");
+  await page.locator("main a[href*='/work/']").first().click();
+  await expect(page).toHaveURL(/\/en\/work\/.+/);
+  const bar = page.getByTestId("reading-progress");
+  const scale = () =>
+    bar.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
+  expect(await scale()).toBeLessThan(0.05);
+  await page.getByRole("link", { name: "Project details" }).click();
+  await expect(page).toHaveURL(/#case$/);
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+  );
+  await expect.poll(scale).toBeGreaterThan(0.95);
+});
