@@ -25,4 +25,25 @@
       "service": "nurval-site",
     },
   ],
+  // Service link for the owner to review the site before launch (no domain, no R2, no secrets):
+  // https://nurval-site-preview.<account>.workers.dev — deployed by .github/workflows/preview.yml.
+  "env": {
+    "preview": {
+      "name": "nurval-site-preview",
+      "vars": {
+        "PREVIEW": "1",
+        "SITE_URL": "https://nurval.ee",
+        "NOTIFY_TO": "info@nurval.ee",
+        "SMTP_HOST": "",
+        "SMTP_PORT": "465",
+        "CRM_URL": "",
+      },
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "nurval-site-preview",
+        },
+      ],
+    },
+  },
 }

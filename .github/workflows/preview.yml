@@ -1,0 +1,32 @@
+name: Preview
+
+# Builds the site and deploys it to a service link for review:
+#   https://nurval-site-preview.<account>.workers.dev
+# Worker "nurval-site-preview" — separate from the coming-soon worker "nurval".
+# nurval.ee and DNS are NOT touched. Pages carry noindex, the CMS admin is closed,
+# forms cannot deliver anything (no mail, CRM or file storage is connected).
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build and deploy the preview
+        run: npx opennextjs-cloudflare build && npx opennextjs-cloudflare deploy --env preview
