@@ -1,6 +1,6 @@
 import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
-import { CtaBand, DirectionCards, Steps } from "@/components/Blocks";
+import { CtaBand, DirectionCards, Steps, Tiles } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Hero } from "@/components/Hero";
 import { ScrollCue } from "@/components/ScrollCue";
@@ -21,6 +21,8 @@ export default async function HomePage({ params }: LocaleParams) {
   const t = await getTranslations("Home");
   const b = await getTranslations("Buttons");
   const nav = await getTranslations("Nav");
+  const gifts = await getTranslations("Gifts");
+  const footer = await getTranslations("Footer");
 
   return (
     <Page>
@@ -29,6 +31,7 @@ export default async function HomePage({ params }: LocaleParams) {
         targets={[
           { id: "services", label: t("services.title") },
           { id: "work", label: t("work.title") },
+          { id: "gifts", label: nav("gifts") },
           { id: "process", label: t("steps.title") },
           { id: "contact", label: nav("contact") },
         ]}
@@ -38,7 +41,9 @@ export default async function HomePage({ params }: LocaleParams) {
         items={[
           { id: "services", label: t("services.title") },
           { id: "work", label: t("work.title") },
+          { id: "gifts", label: nav("gifts") },
           { id: "process", label: t("steps.title") },
+          { id: "contact", label: nav("contact") },
         ]}
       />
       <Hero
@@ -118,6 +123,25 @@ export default async function HomePage({ params }: LocaleParams) {
         </div>
       </Section>
 
+      <Section tone="neutral" id="gifts">
+        <SectionTitle>{nav("gifts")}</SectionTitle>
+        <Tiles
+          items={[
+            { icon: "gift", label: gifts("make.sets") },
+            { icon: "tee", label: gifts("make.merch") },
+            { icon: "box", label: gifts("make.boxes") },
+            { icon: "calendar", label: gifts("make.events") },
+            { icon: "people", label: gifts("make.employees") },
+            { icon: "bulb", label: gifts("make.special") },
+          ]}
+        />
+        <div className="actions-end">
+          <Button href="/corporate-gifts" variant="outline">
+            {b("aboutGifts")}
+          </Button>
+        </div>
+      </Section>
+
       <Section tone="tint" id="process">
         <Steps
           title={t("steps.title")}
@@ -149,6 +173,13 @@ export default async function HomePage({ params }: LocaleParams) {
       <CtaBand
         id="contact"
         title={t("cta.title")}
+        text={t("cta.text")}
+        contacts={
+          <>
+            <a href="mailto:info@nurval.ee">info@nurval.ee</a>
+            <span>{footer("phone")}</span>
+          </>
+        }
         action={
           <Button href="/contact" variant="white" arrow>
             {b("contactUs")}

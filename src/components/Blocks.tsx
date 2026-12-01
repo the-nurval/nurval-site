@@ -199,10 +199,16 @@ export function PhotoPair({
 /** Solid accent band with irregular darker shapes and a white CTA. */
 export function CtaBand({
   title,
+  text,
+  contacts,
   action,
   id,
 }: {
   title: string;
+  /** Optional line under the title. */
+  text?: string;
+  /** Optional contact lines (e-mail, phone) under the text. */
+  contacts?: ReactNode;
   action: ReactNode;
   id?: string;
 }) {
@@ -211,7 +217,11 @@ export function CtaBand({
       <span aria-hidden="true" className={styles.ctaShape} />
       <span aria-hidden="true" className={styles.ctaShape2} />
       <div className={`wrap ${styles.ctaInner}`}>
-        <h2 className={styles.ctaTitle}>{title}</h2>
+        <div className={styles.ctaText}>
+          <h2 className={styles.ctaTitle}>{title}</h2>
+          {text && <p className={styles.ctaLead}>{text}</p>}
+          {contacts && <div className={styles.ctaContacts}>{contacts}</div>}
+        </div>
         {action}
       </div>
     </section>

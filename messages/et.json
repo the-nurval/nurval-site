@@ -58,7 +58,8 @@
     "seeWork": "Vaata töid",
     "allWork": "Kõik tööd",
     "sendRequest": "Saada päring",
-    "orderSamples": "Telli näidised"
+    "orderSamples": "Telli näidised",
+    "aboutGifts": "Ärikingitustest lähemalt"
   },
   "Home": {
     "hero": {
@@ -95,7 +96,8 @@
       "productionText": "Toodame ja toimetame kohale — peaaegu alati tasuta ja teile sobival ajal, ka õhtul või laupäeval."
     },
     "cta": {
-      "title": "On ülesanne?\nRäägime."
+      "title": "On ülesanne?\nRäägime.",
+      "text": "Kirjutage või helistage: arutame läbi ülesande, koguse ja tähtajad."
     },
     "sections": {
       "label": "Lehe osad"

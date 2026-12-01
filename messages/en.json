@@ -58,7 +58,8 @@
     "seeWork": "See work",
     "allWork": "All work",
     "sendRequest": "Send a request",
-    "orderSamples": "Order samples"
+    "orderSamples": "Order samples",
+    "aboutGifts": "About corporate gifts"
   },
   "Home": {
     "hero": {
@@ -95,7 +96,8 @@
       "productionText": "We produce and deliver — almost always free and at a time that suits you, even in the evening or on Saturday."
     },
     "cta": {
-      "title": "Got a task?\nLet’s talk."
+      "title": "Got a task?\nLet’s talk.",
+      "text": "Write or call us: we will talk through the task, quantity and deadlines."
     },
     "sections": {
       "label": "Page sections"
