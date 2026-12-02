@@ -47,7 +47,7 @@ export async function getEnv(): Promise<Env> {
   }
 }
 
-// Cloudflare's documented test secret: always passes. Used only when no secret is configured.
+// Cloudflare's documented test secret: always passes. Local development only.
 const TURNSTILE_TEST_SECRET = "1x0000000000000000000000000000000AA";
 
 export async function verifyTurnstile(
@@ -56,8 +56,16 @@ export async function verifyTurnstile(
   ip: string | null,
 ) {
   if (!token) return false;
+  const secret =
+    env.TURNSTILE_SECRET ||
+    (process.env.NODE_ENV === "development" ? TURNSTILE_TEST_SECRET : "");
+  if (!secret) {
+    // Fail closed: on the live site a missing secret must not turn the check off.
+    console.error("leads: TURNSTILE_SECRET is not configured");
+    return false;
+  }
   const body = new FormData();
-  body.append("secret", env.TURNSTILE_SECRET || TURNSTILE_TEST_SECRET);
+  body.append("secret", secret);
   body.append("response", token);
   if (ip) body.append("remoteip", ip);
   try {

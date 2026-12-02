@@ -29,6 +29,12 @@ export const PAGE_PATH: Record<PageKey, string> = {
   samples: "/samples",
 };
 
+/**
+ * Stage 1 (one-page site, 02.12): only the home page and the privacy policy are in search.
+ * The other pages stay reachable by URL for stage 2 but are kept out of search results.
+ */
+const INDEXED: PageKey[] = ["home", "privacy"];
+
 /** Share images: the page's hero photo where there is one (temporary photos for now). */
 const PAGE_IMAGE: Partial<Record<PageKey, string>> = {
   home: "/images/temp/m-home-hero.jpg",
@@ -51,5 +57,6 @@ export async function pageMetadata(
     title: page === "home" ? t("pages.home") : `${t(`pages.${page}`)} — Nurval`,
     description: t(`descriptions.${page}`),
     image: PAGE_IMAGE[page],
+    noindex: !INDEXED.includes(page),
   });
 }

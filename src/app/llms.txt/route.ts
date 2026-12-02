@@ -19,6 +19,17 @@ export async function GET() {
     .filter(([, d]) => clean(d))
     .map(([n, d]) => `- ${n}: ${d}`);
 
+  type Text = { title: string; text: string };
+  const facts = (home.raw("facts.items") as Text[])
+    .filter((f) => clean(f.title) && clean(f.text))
+    .map((f) => `- ${f.title}: ${f.text}`);
+  const faq = (home.raw("faq.items") as { q: string; a: string }[])
+    .filter((f) => clean(f.a))
+    .flatMap((f) => [`### ${f.q}`, "", f.a, ""]);
+  const about = (home.raw("about.items") as Text[])
+    .filter((f) => clean(f.text))
+    .flatMap((f) => [`## ${f.title}`, "", f.text, ""]);
+
   const body = [
     "# Nurval",
     "",
@@ -30,14 +41,23 @@ export async function GET() {
     "",
     ...services,
     "",
+    `## ${home("facts.label")}`,
+    "",
+    ...facts,
+    "",
+    ...about,
     "## Sections",
     "",
     `- [${home("services.title")}](${home_}#services)`,
     `- [${home("work.title")}](${home_}#work)`,
     `- [${nav("gifts")}](${home_}#gifts)`,
     `- [${nav("contact")}](${home_}#contact)`,
+    `- [${home("faq.title")}](${home_}#faq)`,
     `- [${home("request.title")}](${home_}#request): ${home("request.lead")}`,
     "",
+    `## ${home("faq.title")}`,
+    "",
+    ...faq,
     "## Contact",
     "",
     "- E-mail: info@nurval.ee",

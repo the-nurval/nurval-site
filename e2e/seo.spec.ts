@@ -61,3 +61,32 @@ test("internal pages are hidden from search", async ({ page }) => {
     /noindex/,
   );
 });
+
+test("stage 1: only home and privacy are indexable; home has share cards", async ({
+  page,
+}) => {
+  await page.goto("/en/services/printing");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    "content",
+    /noindex/,
+  );
+  await page.goto("/en");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+    "content",
+    "summary_large_image",
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://nurval.ee/en",
+  );
+});
+
+test("llms.txt lists the FAQ answers without placeholders", async ({
+  request,
+}) => {
+  const txt = await (await request.get("/llms.txt")).text();
+  expect(txt).toContain("Frequently asked questions");
+  expect(txt).not.toContain("[TODO");
+});

@@ -15,19 +15,22 @@ import {
  */
 
 const text = (max: number) => z.string().trim().max(max);
+/** One-line fields (go into the e-mail subject and CRM names): no line breaks or control characters. */
+const line = (max: number) =>
+  text(max).transform((v) => v.replace(/[\u0000-\u001f\u007f]+/g, " "));
 const base = {
   kind: z.enum(["request", "samples"]),
   locale: z.enum(["en", "et", "ru"]),
-  name: text(120).min(1),
-  company: text(160).optional().default(""),
+  name: line(120).pipe(z.string().min(1)),
+  company: line(160).optional().default(""),
   email: z.email().max(200),
 };
 const Request = z.object({
   ...base,
   kind: z.literal("request"),
   need: text(4000).min(1),
-  quantity: text(200).optional().default(""),
-  deadline: text(200).optional().default(""),
+  quantity: line(200).optional().default(""),
+  deadline: line(200).optional().default(""),
   comment: text(4000).optional().default(""),
 });
 const Samples = z.object({

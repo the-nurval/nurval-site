@@ -8,6 +8,9 @@
  * <html lang>: the language segment is below the root layout (so switching language needs
  * no reload), so the static HTML has the default lang; it is corrected here for crawlers.
  *
+ * Security headers on every response (CSP, HSTS, no framing, no MIME sniffing); the CMS admin
+ * (/keystatic) keeps its own rules because it talks to GitHub.
+ *
  * Preview (env PREVIEW = "1", the service link on workers.dev): pages are hidden from search
  * engines and the CMS admin is closed.
  */
@@ -19,6 +22,50 @@ import handler from "./.open-next/worker.js";
   WorkerMailer;
 
 type Env = { PREVIEW?: string };
+
+/*
+ * 'unsafe-inline' for scripts: the pages are static (SSG), so Next.js inline scripts cannot carry
+ * a per-request nonce. Everything else is limited to this site, plus Cloudflare Turnstile (form check).
+ */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "media-src 'self'",
+  "connect-src 'self'",
+  "frame-src https://challenges.cloudflare.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+const SECURITY_HEADERS: Record<string, string> = {
+  // No includeSubDomains: other subdomains (arved, mail) are not this site's business.
+  "Strict-Transport-Security": "max-age=31536000",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy":
+    "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+  "Cross-Origin-Opener-Policy": "same-origin",
+};
+
+function secure(res: Response, pathname: string, preview: boolean): Response {
+  const out = new Response(res.body, res);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) out.headers.set(k, v);
+  if (
+    !pathname.startsWith("/keystatic") &&
+    !pathname.startsWith("/api/keystatic")
+  )
+    out.headers.set("Content-Security-Policy", CSP);
+  out.headers.delete("X-Powered-By");
+  if (preview) out.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return out;
+}
 
 const LOCALES = ["en", "et", "ru"];
 
@@ -55,9 +102,6 @@ export default {
     }
 
     const res = withLang(await handler.fetch(req, env, ctx), pathname);
-    if (env.PREVIEW !== "1") return res;
-    const out = new Response(res.body, res);
-    out.headers.set("X-Robots-Tag", "noindex, nofollow");
-    return out;
+    return secure(res, pathname, env.PREVIEW === "1");
   },
 };

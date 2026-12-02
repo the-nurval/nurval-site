@@ -15,11 +15,15 @@ export async function GET(
   const env = await getEnv();
   const obj = await env.UPLOADS?.get(key.join("/"));
   if (!obj) return new Response("Not found", { status: 404 });
+  const name = key[1].replace(/[^\w.-]+/g, "_") || "file";
   return new Response(obj.body, {
     headers: {
       "Content-Type":
         obj.httpMetadata?.contentType || "application/octet-stream",
-      "Content-Disposition": `attachment; filename="${key[1]}"`,
+      "Content-Disposition": `attachment; filename="${name}"`,
+      // Uploaded files are never run or shown as a page of this site.
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "sandbox; default-src 'none'",
       "X-Robots-Tag": "noindex",
       "Cache-Control": "private, no-store",
     },

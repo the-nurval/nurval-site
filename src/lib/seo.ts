@@ -28,17 +28,27 @@ export function buildMetadata({
   title,
   description,
   image,
+  noindex,
 }: {
   locale: string;
   path: string;
   title: string;
   description: string;
   image?: string;
+  /** Kept out of search results, links still followed. */
+  noindex?: boolean;
 }): Metadata {
   return {
     metadataBase: new URL(SITE_URL),
     title,
     description,
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    twitter: {
+      card: image ? "summary_large_image" : "summary",
+      title,
+      description,
+      ...(image ? { images: [image] } : {}),
+    },
     alternates: {
       canonical: url(locale, path),
       languages: languageAlternates(path),
