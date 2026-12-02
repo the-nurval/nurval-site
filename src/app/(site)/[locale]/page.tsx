@@ -45,6 +45,7 @@ export default async function HomePage({ params }: LocaleParams) {
       <SectionDots
         label={t("sections.label")}
         items={[
+          { id: "top", label: nav("home") },
           { id: "services", label: t("services.title") },
           { id: "work", label: t("work.title") },
           { id: "gifts", label: nav("gifts") },

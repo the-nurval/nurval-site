@@ -16,7 +16,7 @@ export function Hero({
   imageAlt: string;
 }) {
   return (
-    <section className={styles.hero}>
+    <section id="top" className={styles.hero}>
       <div className={`wrap ${styles.inner}`}>
         <div className={styles.text}>
           <h1 className={styles.h1}>{title}</h1>

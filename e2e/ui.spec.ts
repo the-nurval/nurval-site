@@ -265,3 +265,18 @@ test("desktop header: language switch next to Contact", async ({
   await expect(page).toHaveURL(/\/ru$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ru");
 });
+
+test("desktop side dots start with Home and lead back to the top", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "desktop", "desktop only");
+  await page.goto("/en");
+  await page.waitForLoadState("networkidle");
+  const dots = page.getByRole("navigation", { name: "Page sections" });
+  const home = dots.getByRole("link").first();
+  await expect(home).toHaveAccessibleName("Home");
+  await page.evaluate(() => window.scrollTo(0, 2500));
+  await home.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(home).toHaveAttribute("aria-current", "true");
+});
