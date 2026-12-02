@@ -55,6 +55,34 @@
   background-size: 100% 3px;
 }
 
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* EN · ET · RU (desktop): the current language dark, the others muted. */
+.langs {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-muted);
+  white-space: nowrap;
+}
+.langs a {
+  display: inline-block;
+  min-width: 32px;
+  padding: 12px 4px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--c-muted);
+  transition: color 0.2s ease;
+}
+.langs a:hover,
+.langs a[aria-current] {
+  color: var(--c-text);
+}
+
 /* ---------- mobile menu button: three lines that turn into a cross ---------- */
 .burger {
   display: none;
@@ -122,6 +150,9 @@
   .nav {
     gap: 28px;
   }
+  .langs {
+    display: none;
+  }
 }
 
 @media (max-width: 599px) {
@@ -137,7 +168,7 @@
     height: 28px;
   }
   .nav,
-  .contact {
+  .actions {
     display: none;
   }
   .burger {

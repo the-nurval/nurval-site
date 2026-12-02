@@ -253,3 +253,15 @@ test("home: “Ask for a price” scrolls to the form on the same page", async (
   await expect(page.locator("#request form")).toBeVisible();
   await expect(page.locator("#request-name")).toBeInViewport();
 });
+
+test("desktop header: language switch next to Contact", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "desktop", "desktop only");
+  await page.goto("/en");
+  const langs = page.locator("header [role=group]").first();
+  await expect(langs.getByRole("link")).toHaveText(["EN", "ET", "RU"]);
+  await langs.getByRole("link", { name: "RU", exact: true }).click();
+  await expect(page).toHaveURL(/\/ru$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "ru");
+});

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import btn from "./Button.module.css";
+import { LangSwitch } from "./LangSwitch";
 import styles from "./Header.module.css";
 
 /*
@@ -31,7 +32,7 @@ const MENU: { key: NavKey; hash: string }[] = [
 
 /**
  * Sticky header.
- * Desktop/tablet: logo · nav · Contact button.
+ * Desktop: logo · nav · EN · ET · RU · Contact button. Tablet: the same without languages.
  * Mobile: menu button (left) · logo (centre); the menu opens full screen.
  */
 export function Header({ active }: { active?: NavKey }) {
@@ -145,13 +146,17 @@ export function Header({ active }: { active?: NavKey }) {
           ))}
         </nav>
 
-        <Link
-          href={to("contact")}
-          className={`${btn.btn} ${btn.primary} ${styles.contact}`}
-          onClick={(e) => go(e, "contact")}
-        >
-          {t("contact")}
-        </Link>
+        <div className={styles.actions}>
+          {/* Desktop only: on tablets the switch is in the footer, on phones in the menu. */}
+          <LangSwitch label={t("language")} className={styles.langs} />
+          <Link
+            href={to("contact")}
+            className={`${btn.btn} ${btn.primary} ${styles.contact}`}
+            onClick={(e) => go(e, "contact")}
+          >
+            {t("contact")}
+          </Link>
+        </div>
       </div>
 
       <div
