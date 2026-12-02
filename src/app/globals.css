@@ -191,3 +191,12 @@ a:hover {
     transform: none;
   }
 }
+
+/* A short line right under a section title (16 px below it, not the full title gap). */
+.section-lead {
+  max-width: 720px;
+  margin-top: calc(16px - var(--section-gap));
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--c-text-2);
+}

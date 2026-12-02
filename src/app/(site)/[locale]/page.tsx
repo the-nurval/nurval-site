@@ -2,6 +2,7 @@ import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
 import { CtaBand, DirectionCards, Tiles } from "@/components/Blocks";
 import { Button } from "@/components/Button";
+import { LeadForm } from "@/components/LeadForm";
 import { Hero } from "@/components/Hero";
 import { ScrollCue } from "@/components/ScrollCue";
 import { Page } from "@/components/Page";
@@ -33,6 +34,7 @@ export default async function HomePage({ params }: LocaleParams) {
           { id: "work", label: t("work.title") },
           { id: "gifts", label: nav("gifts") },
           { id: "contact", label: nav("contact") },
+          { id: "request", label: t("request.title") },
         ]}
       />
       <SectionDots
@@ -42,6 +44,7 @@ export default async function HomePage({ params }: LocaleParams) {
           { id: "work", label: t("work.title") },
           { id: "gifts", label: nav("gifts") },
           { id: "contact", label: nav("contact") },
+          { id: "request", label: t("request.title") },
         ]}
       />
       <Hero
@@ -51,10 +54,10 @@ export default async function HomePage({ params }: LocaleParams) {
         imageAlt={t("hero.imageAlt")}
         actions={
           <>
-            <Button href="/contact" arrow>
-              {b("contactUs")}
+            <Button href="#request" arrow>
+              {b("askPrice")}
             </Button>
-            <Button href="/work" variant="outline">
+            <Button href="#work" variant="outline">
               {b("seeWork")}
             </Button>
           </>
@@ -148,14 +151,16 @@ export default async function HomePage({ params }: LocaleParams) {
           <>
             <a href="mailto:info@nurval.ee">info@nurval.ee</a>
             <span>{footer("phone")}</span>
+            <span>{t("cta.hours")}</span>
           </>
         }
-        action={
-          <Button href="/contact" variant="white" arrow>
-            {b("contactUs")}
-          </Button>
-        }
       />
+
+      <Section id="request">
+        <SectionTitle>{t("request.title")}</SectionTitle>
+        <p className="section-lead">{t("request.lead")}</p>
+        <LeadForm kind="request" />
+      </Section>
     </Page>
   );
 }

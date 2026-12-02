@@ -59,7 +59,8 @@
     "allWork": "Kõik tööd",
     "sendRequest": "Saada päring",
     "orderSamples": "Telli näidised",
-    "aboutGifts": "Ärikingitustest lähemalt"
+    "aboutGifts": "Ärikingitustest lähemalt",
+    "askPrice": "Küsi hinda"
   },
   "Home": {
     "hero": {
@@ -86,10 +87,15 @@
     },
     "cta": {
       "title": "On ülesanne?\nRäägime.",
-      "text": "Kirjutage või helistage: arutame läbi ülesande, koguse ja tähtajad."
+      "text": "Kirjutage või helistage: arutame läbi ülesande, koguse ja tähtajad.",
+      "hours": "[TODO: lahtiolekuajad, nt E–R 9–17]"
     },
     "sections": {
       "label": "Lehe osad"
+    },
+    "request": {
+      "title": "Saada päring",
+      "lead": "Kirjeldage ülesannet: vastame hinna ja tähtaegadega. Tasumine: [TODO: maksetingimused — nt uutele klientidele ettemaks, püsiklientidele arve]"
     }
   },
   "Services": {

@@ -59,7 +59,8 @@
     "allWork": "All work",
     "sendRequest": "Send a request",
     "orderSamples": "Order samples",
-    "aboutGifts": "About corporate gifts"
+    "aboutGifts": "About corporate gifts",
+    "askPrice": "Ask for a price"
   },
   "Home": {
     "hero": {
@@ -86,10 +87,15 @@
     },
     "cta": {
       "title": "Got a task?\nLet’s talk.",
-      "text": "Write or call us: we will talk through the task, quantity and deadlines."
+      "text": "Write or call us: we will talk through the task, quantity and deadlines.",
+      "hours": "[TODO: working hours, e.g. Mon–Fri 9–17]"
     },
     "sections": {
       "label": "Page sections"
+    },
+    "request": {
+      "title": "Send a request",
+      "lead": "Describe the task: we will reply with a price and deadlines. Payment: [TODO: payment terms — e.g. prepayment for new clients, invoice for regular clients]"
     }
   },
   "Services": {

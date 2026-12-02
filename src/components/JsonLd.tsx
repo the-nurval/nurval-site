@@ -16,6 +16,7 @@ export function JsonLd({ data }: { data: object | object[] }) {
 }
 
 const ORG_ID = `${SITE_URL}/#organization`;
+const SERVICE_PAGES: PageKey[] = ["labels", "printing", "textile", "gifts"];
 
 export async function organization() {
   const t = await getTranslations("Meta");
@@ -33,6 +34,26 @@ export async function organization() {
       "@type": "PostalAddress",
       addressLocality: "Tallinn",
       addressCountry: "EE",
+    },
+    areaServed: { "@type": "Country", name: "Estonia" },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: "info@nurval.ee",
+      availableLanguage: ["et", "en", "ru"],
+    },
+    // What we do, so search engines and AI assistants can name the services.
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: t("pages.services"),
+      itemListElement: SERVICE_PAGES.map((p) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: t(`pages.${p}`),
+          description: t(`descriptions.${p}`),
+        },
+      })),
     },
   };
 }
@@ -89,7 +110,6 @@ const PARENT: Partial<Record<PageKey, PageKey>> = {
   printing: "services",
   textile: "services",
 };
-const SERVICE_PAGES: PageKey[] = ["labels", "printing", "textile", "gifts"];
 
 /** Structured data for a page: breadcrumbs, plus Service on direction pages and Organization on Home. */
 export async function PageLd({

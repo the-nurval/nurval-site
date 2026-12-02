@@ -186,7 +186,7 @@ test("home: the cue at the bottom of the screen leads section by section", async
         return a === (await page.evaluate(() => window.scrollY));
       })
       .toBe(true);
-  for (const id of ["services", "work", "gifts", "contact"]) {
+  for (const id of ["services", "work", "gifts", "contact", "request"]) {
     // Fixed to the bottom of the screen.
     const box = await cue.boundingBox();
     const vh = page.viewportSize()!.height;
@@ -219,4 +219,15 @@ test("scroll cue turns white over the purple contact band", async ({
     });
   });
   await expect.poll(color).toBe("rgb(255, 255, 255)");
+});
+
+test("home: “Ask for a price” scrolls to the form on the same page", async ({
+  page,
+}) => {
+  await page.goto("/en");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("link", { name: "Ask for a price" }).first().click();
+  await expect(page).toHaveURL(/\/en#request$/);
+  await expect(page.locator("#request form")).toBeVisible();
+  await expect(page.locator("#request-name")).toBeInViewport();
 });

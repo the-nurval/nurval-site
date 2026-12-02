@@ -173,7 +173,7 @@ export function CtaBand({
   text?: string;
   /** Optional contact lines (e-mail, phone) under the text. */
   contacts?: ReactNode;
-  action: ReactNode;
+  action?: ReactNode;
   id?: string;
 }) {
   return (
