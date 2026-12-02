@@ -1,6 +1,6 @@
 import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
-import { CtaBand, DirectionCards, Steps, Tiles } from "@/components/Blocks";
+import { CtaBand, DirectionCards, Tiles } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Hero } from "@/components/Hero";
 import { ScrollCue } from "@/components/ScrollCue";
@@ -32,7 +32,6 @@ export default async function HomePage({ params }: LocaleParams) {
           { id: "services", label: t("services.title") },
           { id: "work", label: t("work.title") },
           { id: "gifts", label: nav("gifts") },
-          { id: "process", label: t("steps.title") },
           { id: "contact", label: nav("contact") },
         ]}
       />
@@ -42,7 +41,6 @@ export default async function HomePage({ params }: LocaleParams) {
           { id: "services", label: t("services.title") },
           { id: "work", label: t("work.title") },
           { id: "gifts", label: nav("gifts") },
-          { id: "process", label: t("steps.title") },
           { id: "contact", label: nav("contact") },
         ]}
       />
@@ -140,34 +138,6 @@ export default async function HomePage({ params }: LocaleParams) {
             {b("aboutGifts")}
           </Button>
         </div>
-      </Section>
-
-      <Section tone="tint" id="process">
-        <Steps
-          title={t("steps.title")}
-          items={[
-            {
-              icon: "target",
-              label: t("steps.task"),
-              text: t("steps.taskText"),
-            },
-            {
-              icon: "layers",
-              label: t("steps.proposal"),
-              text: t("steps.proposalText"),
-            },
-            {
-              icon: "cube",
-              label: t("steps.sample"),
-              text: t("steps.sampleText"),
-            },
-            {
-              icon: "factory",
-              label: t("steps.production"),
-              text: t("steps.productionText"),
-            },
-          ]}
-        />
       </Section>
 
       <CtaBand

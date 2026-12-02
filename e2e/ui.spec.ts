@@ -186,7 +186,7 @@ test("home: the cue at the bottom of the screen leads section by section", async
         return a === (await page.evaluate(() => window.scrollY));
       })
       .toBe(true);
-  for (const id of ["services", "work", "gifts", "process", "contact"]) {
+  for (const id of ["services", "work", "gifts", "contact"]) {
     // Fixed to the bottom of the screen.
     const box = await cue.boundingBox();
     const vh = page.viewportSize()!.height;

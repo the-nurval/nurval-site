@@ -84,17 +84,6 @@
       "textile": "Brändiga tekstiil meeskonnale",
       "textileAlt": "Tikitud logo jakil"
     },
-    "steps": {
-      "title": "Kuidas projekt käib",
-      "task": "Ülesanne",
-      "proposal": "Pakkumine",
-      "sample": "Näidis",
-      "production": "Tootmine ja tarne",
-      "taskText": "Saatke meile ülesanne ja failid — kontrollime küljenduse enne trükki tasuta.",
-      "proposalText": "Valime materjalid ja tehnika ning arvutame hinna. [TODO: kui kiiresti saadame pakkumise]",
-      "sampleText": "[TODO: näidise tingimused — tasuta / tasuline / arvestatakse tellimusse]",
-      "productionText": "Toodame ja toimetame kohale — peaaegu alati tasuta ja teile sobival ajal, ka õhtul või laupäeval."
-    },
     "cta": {
       "title": "On ülesanne?\nRäägime.",
       "text": "Kirjutage või helistage: arutame läbi ülesande, koguse ja tähtajad."
