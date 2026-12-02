@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { LOCALES, PAGES } from "./pages";
+import { LOCALES } from "./pages";
 
 test("robots.txt allows the agreed bots and closes service URLs", async ({
   request,
@@ -20,11 +20,14 @@ test("robots.txt allows the agreed bots and closes service URLs", async ({
   expect(txt).toContain("Sitemap: https://nurval.ee/sitemap.xml");
 });
 
-test("sitemap lists every page in every language", async ({ request }) => {
+test("sitemap lists the one page and the privacy policy in every language", async ({
+  request,
+}) => {
   const xml = await (await request.get("/sitemap.xml")).text();
   for (const l of LOCALES)
-    for (const p of PAGES)
+    for (const p of ["", "/privacy"])
       expect(xml).toContain(`<loc>https://nurval.ee/${l}${p}</loc>`);
+  expect(xml).not.toContain("/services");
   expect(xml).toContain('hreflang="x-default"');
 });
 

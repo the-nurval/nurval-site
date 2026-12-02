@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { Button } from "./Button";
+import btn from "./Button.module.css";
 import styles from "./Header.module.css";
 
 /*
@@ -16,16 +16,17 @@ let keepMenuOpen = false;
 
 export type NavKey = "home" | "services" | "work" | "gifts" | "contact";
 
-const NAV: { key: Exclude<NavKey, "home" | "contact">; href: string }[] = [
-  { key: "services", href: "/services" },
-  { key: "work", href: "/work" },
-  { key: "gifts", href: "/corporate-gifts" },
+// One-page site (stage 1): every menu item is a section of the home page.
+const NAV: { key: Exclude<NavKey, "home" | "contact">; hash: string }[] = [
+  { key: "services", hash: "services" },
+  { key: "work", hash: "work" },
+  { key: "gifts", hash: "gifts" },
 ];
 
-const MENU: { key: NavKey; href: string }[] = [
-  { key: "home", href: "/" },
+const MENU: { key: NavKey; hash: string }[] = [
+  { key: "home", hash: "" },
   ...NAV,
-  { key: "contact", href: "/contact" },
+  { key: "contact", hash: "contact" },
 ];
 
 /**
@@ -54,16 +55,25 @@ export function Header({ active }: { active?: NavKey }) {
     return () => cancelAnimationFrame(id);
   }, [instant]);
 
-  // A link to the page you are already on: close the menu and go back to the top.
-  const go = (href: string) => {
+  /*
+   * Menu links lead to sections of the home page. On the home page itself: close the menu
+   * and scroll smoothly (after the menu has released the page scroll). Elsewhere (privacy
+   * policy) the link opens the home page at that section.
+   */
+  const go = (e: React.MouseEvent, hash: string) => {
     setOpen(false);
-    if (href !== pathname) return;
+    if (pathname !== "/") return;
+    e.preventDefault();
+    history.replaceState(null, "", hash ? `#${hash}` : location.pathname);
     requestAnimationFrame(() =>
-      requestAnimationFrame(() =>
-        window.scrollTo({ top: 0, behavior: "smooth" }),
-      ),
+      requestAnimationFrame(() => {
+        const el = hash ? document.getElementById(hash) : null;
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+      }),
     );
   };
+  const to = (hash: string) => (hash ? { pathname: "/", hash } : "/");
 
   // Shadow under the bar once the page is scrolled.
   useEffect(() => {
@@ -116,29 +126,32 @@ export function Header({ active }: { active?: NavKey }) {
           href="/"
           aria-label={t("logo")}
           className={styles.logo}
-          onClick={() => go("/")}
+          onClick={(e) => go(e, "")}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.svg" alt="Nurval" width={92} height={32} />
         </Link>
 
         <nav aria-label={t("main")} className={styles.nav}>
-          {NAV.map(({ key, href }) => (
+          {NAV.map(({ key, hash }) => (
             <Link
               key={key}
-              href={href}
+              href={to(hash)}
               className={styles.navLink}
-              aria-current={key === current ? "page" : undefined}
-              onClick={() => go(href)}
+              onClick={(e) => go(e, hash)}
             >
               {t(key)}
             </Link>
           ))}
         </nav>
 
-        <Button href="/contact" className={styles.contact}>
+        <Link
+          href={to("contact")}
+          className={`${btn.btn} ${btn.primary} ${styles.contact}`}
+          onClick={(e) => go(e, "contact")}
+        >
           {t("contact")}
-        </Button>
+        </Link>
       </div>
 
       <div
@@ -149,14 +162,14 @@ export function Header({ active }: { active?: NavKey }) {
         inert={!open}
       >
         <nav aria-label={t("main")} className={styles.menuNav}>
-          {MENU.map(({ key, href }, i) => (
+          {MENU.map(({ key, hash }, i) => (
             <Link
               key={key}
-              href={href}
+              href={to(hash)}
               className={styles.menuLink}
               style={{ transitionDelay: open ? `${80 + i * 40}ms` : "0ms" }}
               aria-current={key === current ? "page" : undefined}
-              onClick={() => go(href)}
+              onClick={(e) => go(e, hash)}
             >
               {t(key)}
             </Link>

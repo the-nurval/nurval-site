@@ -76,25 +76,21 @@ export default async function HomePage({ params }: LocaleParams) {
             {
               icon: "layers",
               label: t("services.printing"),
-              href: "/services/printing",
               image: `${IMG}/m-print-hero.jpg`,
             },
             {
               icon: "box",
               label: t("services.labels"),
-              href: "/services/labels-packaging",
               image: `${IMG}/m-labels-hero.jpg`,
             },
             {
               icon: "tee",
               label: t("services.textile"),
-              href: "/services/textile-printing",
               image: `${IMG}/m-textile-hero.jpg`,
             },
             {
               icon: "gift",
               label: t("services.gifts"),
-              href: "/corporate-gifts",
               image: `${IMG}/m-gifts-hero.jpg`,
             },
           ]}
@@ -122,11 +118,6 @@ export default async function HomePage({ params }: LocaleParams) {
             },
           ]}
         />
-        <div className="actions-end">
-          <Button href="/work" variant="outline">
-            {b("allWork")}
-          </Button>
-        </div>
       </Section>
 
       <Section tone="neutral" id="gifts">
@@ -153,11 +144,6 @@ export default async function HomePage({ params }: LocaleParams) {
             { icon: "bulb", label: gifts("make.special") },
           ]}
         />
-        <div className="actions-end">
-          <Button href="/corporate-gifts" variant="outline">
-            {b("aboutGifts")}
-          </Button>
-        </div>
       </Section>
 
       <CtaBand

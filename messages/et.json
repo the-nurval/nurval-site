@@ -88,14 +88,14 @@
     "cta": {
       "title": "On ülesanne?\nRäägime.",
       "text": "Kirjutage või helistage: arutame läbi ülesande, koguse ja tähtajad.",
-      "hours": "[TODO: lahtiolekuajad, nt E–R 9–17]"
+      "hours": "Peaaegu 24/7"
     },
     "sections": {
       "label": "Lehe osad"
     },
     "request": {
       "title": "Saada päring",
-      "lead": "Kirjeldage ülesannet: vastame hinna ja tähtaegadega. Tasumine: [TODO: maksetingimused — nt uutele klientidele ettemaks, püsiklientidele arve]"
+      "lead": "Kirjeldage ülesannet: vastame hinna ja tähtaegadega. Tasumine: uutele klientidele ettemaks, püsiklientidele arve."
     },
     "gifts": {
       "photoAlt": "Trükitud täpimustriga kinkekarp ja etikett",

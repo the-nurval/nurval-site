@@ -1,43 +1,47 @@
 import { getTranslations } from "next-intl/server";
-import { getCases } from "@/lib/content";
-import { PAGE_PATH, type PageKey } from "@/lib/meta";
 import { url } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-/** llms.txt — a short Markdown map of the site for AI assistants (https://llmstxt.org). */
+/**
+ * llms.txt — a short Markdown map of the site for AI assistants (https://llmstxt.org).
+ * Stage 1 is a one-page site: the sections of the home page.
+ */
 export async function GET() {
   const locale = "en";
   const meta = await getTranslations({ locale, namespace: "Meta" });
   const home = await getTranslations({ locale, namespace: "Home" });
-  const line = (p: PageKey) =>
-    `- [${meta(`pages.${p}`)}](${url(locale, PAGE_PATH[p])}): ${meta(`descriptions.${p}`)}`;
-  const clean = (s: string) =>
-    s.includes("[TODO") ? s.split(": [TODO")[0] : s;
-  const cases = await getCases(locale);
+  const nav = await getTranslations({ locale, namespace: "Nav" });
+  const home_ = url(locale, "");
+  const clean = (s: string) => !s.includes("[TODO");
+  const services = (["labels", "printing", "textile", "gifts"] as const)
+    .map((p) => [meta(`pages.${p}`), meta(`descriptions.${p}`)])
+    .filter(([, d]) => clean(d))
+    .map(([n, d]) => `- ${n}: ${d}`);
 
   const body = [
     "# Nurval",
     "",
     `> ${meta("organization")}`,
     "",
-    "Nurval OÜ works with businesses (B2B): printing, labels and packaging, textile printing and corporate gifts. Contact: info@nurval.ee. The site is available in English (/en), Estonian (/et) and Russian (/ru).",
+    "Nurval OÜ works with businesses (B2B): printing, labels and packaging, textile printing and corporate gifts. The site is one page, available in Estonian (/et), English (/en) and Russian (/ru).",
     "",
     `## ${home("services.title")}`,
     "",
-    ...(["labels", "printing", "textile", "gifts"] as PageKey[]).map((p) =>
-      clean(line(p)),
-    ),
+    ...services,
     "",
-    "## Work",
+    "## Sections",
     "",
-    clean(line("work")),
-    ...cases.map((c) => `- [${c.title}](${url(locale, `/work/${c.slug}`)})`),
+    `- [${home("services.title")}](${home_}#services)`,
+    `- [${home("work.title")}](${home_}#work)`,
+    `- [${nav("gifts")}](${home_}#gifts)`,
+    `- [${nav("contact")}](${home_}#contact)`,
+    `- [${home("request.title")}](${home_}#request): ${home("request.lead")}`,
     "",
     "## Contact",
     "",
-    clean(line("contact")),
-    clean(line("samples")),
+    "- E-mail: info@nurval.ee",
+    `- Hours: ${home("cta.hours")}`,
     "",
   ].join("\n");
 

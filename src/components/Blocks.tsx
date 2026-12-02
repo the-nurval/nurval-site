@@ -30,7 +30,8 @@ export function DirectionCards({
   items: {
     icon: IconName;
     label: string;
-    href: string;
+    /** Without a link (one-page site) the card is a plain block with no arrow. */
+    href?: string;
     image?: string;
     imageAlt?: string;
     placeholder?: string;
@@ -38,16 +39,18 @@ export function DirectionCards({
 }) {
   return (
     <ul className={`${styles.grid} ${styles.cols2} ${styles.cards}`}>
-      {items.map((it) => (
-        <li key={it.href}>
-          <Link href={it.href} className={styles.card}>
+      {items.map((it) => {
+        const body = (
+          <>
             <span className={styles.cardText}>
               <Icon name={it.icon} size={56} />
               <span className={styles.cardFoot}>
                 <span className={styles.cardLabel}>{it.label}</span>
-                <span className={styles.cardArrow}>
-                  <Arrow color="var(--c-accent)" />
-                </span>
+                {it.href && (
+                  <span className={styles.cardArrow}>
+                    <Arrow color="var(--c-accent)" />
+                  </span>
+                )}
               </span>
             </span>
             <span className={styles.cardMedia}>
@@ -63,9 +66,22 @@ export function DirectionCards({
                 <span className={styles.cardPlaceholder}>{it.placeholder}</span>
               )}
             </span>
-          </Link>
-        </li>
-      ))}
+          </>
+        );
+        return (
+          <li key={it.label}>
+            {it.href ? (
+              <Link href={it.href} className={styles.card}>
+                {body}
+              </Link>
+            ) : (
+              <div className={`${styles.card} ${styles.cardStatic}`}>
+                {body}
+              </div>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }

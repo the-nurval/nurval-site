@@ -23,9 +23,31 @@ test("mobile menu opens and closes", async ({ page }, info) => {
     "ET",
     "RU",
   ]);
+  // One-page site: menu items scroll to sections of the home page.
   await links.nth(1).click();
-  await expect(page).toHaveURL(/\/et\/services$/);
+  await expect(page).toHaveURL(/\/et#services$/);
   await expect(burger).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#services h2")).toBeInViewport();
+});
+
+test("header links stay on the one page and scroll to sections", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name === "mobile", "desktop and tablet nav");
+  await page.goto("/en");
+  await page.waitForLoadState("networkidle");
+  const nav = page.getByRole("navigation", { name: /main/i }).first();
+  await nav.getByRole("link", { name: "Corporate gifts" }).click();
+  await expect(page).toHaveURL(/\/en#gifts$/);
+  await expect(page.locator("#gifts h2")).toBeInViewport();
+  await page.locator("header").getByRole("link", { name: "Contact" }).click();
+  await expect(page).toHaveURL(/\/en#contact$/);
+  await expect(page.locator("#contact h2")).toBeInViewport();
+  // No link on the home page leads to another page, except the privacy policy.
+  const hrefs = await page.$$eval("a[href^='/']", (as) =>
+    as.map((a) => a.getAttribute("href")!),
+  );
+  for (const h of hrefs) expect(h).toMatch(/^\/(en|et|ru)(#\w+|\/privacy)?$/);
 });
 
 test("language switch keeps the page", async ({ page }, info) => {

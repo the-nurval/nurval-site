@@ -1,20 +1,19 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
-import { getCaseSlugs } from "@/lib/content";
 import { PAGE_PATH } from "@/lib/meta";
 import { languageAlternates, url } from "@/lib/seo";
 
-/** sitemap.xml: every page in every language, with hreflang alternates. */
+/**
+ * sitemap.xml with hreflang alternates. Stage 1 is a one-page site: only the home page and
+ * the privacy policy are linked, so only they are listed (the other pages come back in stage 2).
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const paths = [
-    ...Object.values(PAGE_PATH),
-    ...(await getCaseSlugs()).map((s) => `/work/${s}`),
-  ];
+  const paths = [PAGE_PATH.home, PAGE_PATH.privacy];
   return paths.flatMap((path) =>
     routing.locales.map((locale) => ({
       url: url(locale, path),
       changeFrequency: "monthly" as const,
-      priority: path === "" ? 1 : path.startsWith("/work/") ? 0.5 : 0.8,
+      priority: path === "" ? 1 : 0.3,
       alternates: { languages: languageAlternates(path) },
     })),
   );
