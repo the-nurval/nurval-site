@@ -1,14 +1,12 @@
-import { Outfit, Roboto } from "next/font/google";
+import { Onest, Roboto } from "next/font/google";
 
 // Self-hosted at build time (no requests to Google from visitors).
-// Outfit has no Cyrillic: RU headings fall back to Roboto via --font-display.
-export const outfit = Outfit({
-  subsets: ["latin", "latin-ext"],
+// Onest covers Latin, Estonian and Cyrillic: headings look the same in EN, ET and RU (02.12).
+export const onest = Onest({
+  subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["600", "700"],
-  variable: "--font-outfit",
+  variable: "--font-onest",
   display: "swap",
-  // No metric-adjusted Arial fallback here: missing glyphs (Cyrillic) must fall through to Roboto.
-  adjustFontFallback: false,
 });
 
 export const roboto = Roboto({

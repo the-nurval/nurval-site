@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { routing } from "@/i18n/routing";
-import { outfit, roboto } from "../fonts";
+import { onest, roboto } from "../fonts";
 import "../globals.css";
 
 /*
@@ -13,7 +13,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang={routing.defaultLocale}
-      className={`${outfit.variable} ${roboto.variable}`}
+      className={`${onest.variable} ${roboto.variable}`}
       // Lets Next.js switch smooth scrolling off while it moves to the top of a new page.
       data-scroll-behavior="smooth"
       suppressHydrationWarning
