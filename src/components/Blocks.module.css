@@ -448,3 +448,103 @@
     height: 160px;
   }
 }
+
+/* ---------- facts under the first screen ---------- */
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px;
+  background: var(--c-tint);
+}
+.factTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-tile);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.factText {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--c-text-2);
+}
+@media (max-width: 599px) {
+  .fact {
+    padding: 20px;
+  }
+}
+
+/* ---------- quiet text columns (SEO / AI) ---------- */
+.textCols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+.textColTitle {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.textColText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--c-text-2);
+}
+@media (max-width: 1023px) {
+  .textCols {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* ---------- design variant "coloured tiles" (?palette=color) ---------- */
+:global(:root[data-palette="color"]) .fact,
+:global(:root[data-palette="color"]) .tile,
+:global(:root[data-palette="color"]) .card {
+  background: var(--p-1);
+  box-shadow: none;
+}
+:global(:root[data-palette="color"]) li:nth-child(6n + 2) > .card,
+:global(:root[data-palette="color"]) .fact:nth-child(6n + 2),
+:global(:root[data-palette="color"]) .tile:nth-child(6n + 2) {
+  background: var(--p-2);
+}
+:global(:root[data-palette="color"]) li:nth-child(6n + 3) > .card,
+:global(:root[data-palette="color"]) .fact:nth-child(6n + 3),
+:global(:root[data-palette="color"]) .tile:nth-child(6n + 3) {
+  background: var(--p-3);
+}
+:global(:root[data-palette="color"]) li:nth-child(6n + 4) > .card,
+:global(:root[data-palette="color"]) .fact:nth-child(6n + 4),
+:global(:root[data-palette="color"]) .tile:nth-child(6n + 4) {
+  background: var(--p-4);
+}
+:global(:root[data-palette="color"]) .tile:nth-child(6n + 5) {
+  background: var(--p-5);
+}
+:global(:root[data-palette="color"]) .tile:nth-child(6n + 6) {
+  background: var(--p-6);
+}
+:global(:root[data-palette="color"]) .factText {
+  color: var(--c-text);
+}
+:global(:root[data-palette="color"]) .cardMedia {
+  clip-path: none;
+  margin: 20px 20px 20px 0;
+}
+:global(:root[data-palette="color"]) .faqItem {
+  border-color: transparent;
+}
+:global(:root[data-palette="color"]) .faqItem:hover {
+  border-color: var(--c-text);
+}
+:global(:root[data-palette="color"]) .cta {
+  background: var(--c-text);
+}
+:global(:root[data-palette="color"]) .ctaShape,
+:global(:root[data-palette="color"]) .ctaShape2 {
+  background: var(--c-accent);
+}

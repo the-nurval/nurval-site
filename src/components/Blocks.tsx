@@ -231,3 +231,44 @@ export function CtaBand({
     </section>
   );
 }
+
+/** Short facts under the first screen: 4 / 2 / 1 columns. */
+export function Facts({
+  label,
+  items,
+}: {
+  label: string;
+  items: { title: string; text: string }[];
+}) {
+  return (
+    <ul
+      className={`${styles.grid} ${styles.cols4} ${styles.facts}`}
+      aria-label={label}
+    >
+      {items.map((it) => (
+        <li key={it.title} className={styles.fact}>
+          <strong className={styles.factTitle}>{it.title}</strong>
+          <span className={styles.factText}>{it.text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Quiet text blocks for search engines and AI assistants: 3 / 1 / 1 columns. */
+export function TextColumns({
+  items,
+}: {
+  items: { title: string; text: string }[];
+}) {
+  return (
+    <div className={styles.textCols}>
+      {items.map((it) => (
+        <div key={it.title}>
+          <h2 className={styles.textColTitle}>{it.title}</h2>
+          <p className={styles.textColText}>{it.text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}

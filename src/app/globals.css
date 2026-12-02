@@ -200,3 +200,18 @@ a:hover {
   line-height: 1.55;
   color: var(--c-text-2);
 }
+
+/*
+ * Design variant "coloured tiles" (preview only, ?palette=color, 02.12):
+ * black / grey / white interface, purple only on buttons and marks,
+ * colour lives in the tiles. Not the approved design until the owner decides.
+ */
+:root[data-palette="color"] {
+  --c-neutral: #f3f3f4;
+  --p-1: #d9c8f5; /* lavender */
+  --p-2: #e4f47e; /* lime */
+  --p-3: #ffc7d4; /* pink */
+  --p-4: #bfe2ff; /* sky */
+  --p-5: #ffbf8f; /* apricot */
+  --p-6: #bdeed4; /* mint */
+}

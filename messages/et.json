@@ -100,6 +100,72 @@
     "gifts": {
       "photoAlt": "Trükitud täpimustriga kinkekarp ja etikett",
       "videoLabel": "Video: kingitus pakitakse siidipaberisse ja karpi"
+    },
+    "facts": {
+      "label": "Miks Nurval",
+      "items": [
+        {
+          "title": "Peaaegu 24/7",
+          "text": "Võtame päringuid vastu ka õhtuti ja nädalavahetustel"
+        },
+        {
+          "title": "Tarne teile sobival ajal",
+          "text": "Peaaegu alati tasuta — kas või kell 22 või laupäeva hommikul"
+        },
+        {
+          "title": "Faili kontroll on tasuta",
+          "text": "Kontrollime iga faili enne trükki"
+        },
+        {
+          "title": "[TODO: vastamise aeg]",
+          "text": "Vastus päringule koos hinna ja tähtaegadega"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Korduma kippuvad küsimused",
+      "items": [
+        {
+          "q": "Kui kaua tellimuse valmimine võtab?",
+          "a": "See sõltub tootest ja tiraažist: [TODO: tüüpilised tähtajad teenuste kaupa]. Täpse tähtaja anname vastuses teie päringule."
+        },
+        {
+          "q": "Milliseid faile te vastu võtate?",
+          "a": "[TODO: failivormingud ja nõuded trükifailile]. Kontrollime iga faili enne trükki tasuta. Kui faili on vaja parandada, teeme seda tasulise teenuse „Disain ja küljendus“ raames."
+        },
+        {
+          "q": "Mis on minimaalne tiraaž?",
+          "a": "Meile sobivad kõige paremini väikese hulgi tellimused. [TODO: minimaalsed tiraažid teenuste kaupa]."
+        },
+        {
+          "q": "Kuidas hind kujuneb?",
+          "a": "Hind sõltub tootest, materjalist, tiraažist ja tähtajast. Kirjeldage ülesannet selle lehe vormis ning vastame hinna ja tähtaegadega."
+        },
+        {
+          "q": "Kuidas te tarnite?",
+          "a": "Tarne on peaaegu alati tasuta ja teile sobival ajal — kas või kell 22 või laupäeva hommikul. [TODO: tarnepiirkond]."
+        },
+        {
+          "q": "Kuidas maksta?",
+          "a": "Uutele klientidele ettemaks, püsiklientidele arve."
+        }
+      ]
+    },
+    "about": {
+      "items": [
+        {
+          "title": "Nurval — trükised ja ärikingitused Tallinnas",
+          "text": "Nurval OÜ valmistab ettevõtetele trükiseid, etikette ja pakendeid, tekstiilitrükki ja ärikingitusi. Teeme koostööd usaldusväärsete tootjatega ja vastutame tulemuse eest: ideest valmis tiraažini."
+        },
+        {
+          "title": "Kuidas tellida",
+          "text": "Täitke selle lehe vorm või kirjutage info@nurval.ee. Kirjeldage ülesannet, tiraaži ja tähtaega ning lisage fail, kui see on olemas. Vastame hinna ja tähtaegadega. Tasumine: uutele klientidele ettemaks, püsiklientidele arve."
+        },
+        {
+          "title": "Tarne",
+          "text": "Tarne on peaaegu alati tasuta ja teile sobival ajal — kas või kell 22 või laupäeva hommikul. [TODO: tarnepiirkond]."
+        }
+      ]
     }
   },
   "Services": {

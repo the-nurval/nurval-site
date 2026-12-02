@@ -100,6 +100,72 @@
     "gifts": {
       "photoAlt": "A gift box with a printed dotted pattern and a label",
       "videoLabel": "Video: a gift wrapped in tissue paper and packed into a box"
+    },
+    "facts": {
+      "label": "Why Nurval",
+      "items": [
+        {
+          "title": "Almost 24/7",
+          "text": "We take requests evenings and weekends too"
+        },
+        {
+          "title": "Delivery at a time that suits you",
+          "text": "Almost always free — even at 10 pm or on Saturday morning"
+        },
+        {
+          "title": "File check is free",
+          "text": "We check every file before printing"
+        },
+        {
+          "title": "[TODO: response time]",
+          "text": "Reply to a request with price and deadlines"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "How long does an order take?",
+          "a": "It depends on the product and the run: [TODO: typical lead times by service]. We give the exact deadline in our reply to your request."
+        },
+        {
+          "q": "What files do you accept?",
+          "a": "[TODO: file formats and artwork requirements]. We check every file before printing for free. If it needs changes, we fix it as part of the paid Design & layout service."
+        },
+        {
+          "q": "What is the minimum run?",
+          "a": "Small wholesale runs suit us best. [TODO: minimum runs by service]."
+        },
+        {
+          "q": "How is the price calculated?",
+          "a": "The price depends on the product, material, run and deadline. Describe the task in the form on this page and we will reply with a price and deadlines."
+        },
+        {
+          "q": "How do you deliver?",
+          "a": "Delivery is almost always free and at a time that suits you — even at 10 pm or on Saturday morning. [TODO: delivery area]."
+        },
+        {
+          "q": "How do I pay?",
+          "a": "Prepayment for new clients, invoice for regular clients."
+        }
+      ]
+    },
+    "about": {
+      "items": [
+        {
+          "title": "Nurval — printing and corporate gifts in Tallinn",
+          "text": "Nurval OÜ makes printed matter, labels and packaging, textile printing and corporate gifts for businesses. We work with trusted production partners and take responsibility for the result: from the idea to the finished run."
+        },
+        {
+          "title": "How to order",
+          "text": "Fill in the form on this page or write to info@nurval.ee. Describe the task, run and deadline, and attach a file if you have one. We will reply with a price and deadlines. Payment: prepayment for new clients, invoice for regular clients."
+        },
+        {
+          "title": "Delivery",
+          "text": "Delivery is almost always free and at a time that suits you — even at 10 pm or on Saturday morning. [TODO: delivery area]."
+        }
+      ]
     }
   },
   "Services": {

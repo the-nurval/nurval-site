@@ -3,18 +3,22 @@ import { getTranslations } from "next-intl/server";
 import {
   CtaBand,
   DirectionCards,
+  Facts,
+  Faq,
   PhotoVideo,
+  TextColumns,
   Tiles,
 } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { LeadForm } from "@/components/LeadForm";
 import { Hero } from "@/components/Hero";
+import { Palette } from "@/components/Palette";
 import { ScrollCue } from "@/components/ScrollCue";
 import { Page } from "@/components/Page";
 import { WorkCollage } from "@/components/PageBlocks";
 import { Section, SectionTitle } from "@/components/Section";
 import { SectionDots } from "@/components/SectionDots";
-import { PageLd } from "@/components/JsonLd";
+import { PageLd, faqPage } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
 
 const IMG = "/images/temp";
@@ -29,16 +33,22 @@ export default async function HomePage({ params }: LocaleParams) {
   const nav = await getTranslations("Nav");
   const gifts = await getTranslations("Gifts");
   const footer = await getTranslations("Footer");
+  type Text = { title: string; text: string };
+  const facts = t.raw("facts.items") as Text[];
+  const faq = t.raw("faq.items") as { q: string; a: string }[];
+  const about = t.raw("about.items") as Text[];
 
   return (
     <Page>
-      <PageLd page="home" />
+      <Palette />
+      <PageLd page="home" extra={[faqPage(faq)]} />
       <ScrollCue
         targets={[
           { id: "services", label: t("services.title") },
           { id: "work", label: t("work.title") },
           { id: "gifts", label: nav("gifts") },
           { id: "contact", label: nav("contact") },
+          { id: "faq", label: t("faq.title") },
           { id: "request", label: t("request.title") },
         ]}
       />
@@ -50,6 +60,7 @@ export default async function HomePage({ params }: LocaleParams) {
           { id: "work", label: t("work.title") },
           { id: "gifts", label: nav("gifts") },
           { id: "contact", label: nav("contact") },
+          { id: "faq", label: t("faq.title") },
           { id: "request", label: t("request.title") },
         ]}
       />
@@ -69,6 +80,9 @@ export default async function HomePage({ params }: LocaleParams) {
           </>
         }
       />
+      <Section flushTop>
+        <Facts label={t("facts.label")} items={facts} />
+      </Section>
 
       <Section tone="neutral" id="services">
         <SectionTitle>{t("services.title")}</SectionTitle>
@@ -160,10 +174,19 @@ export default async function HomePage({ params }: LocaleParams) {
         }
       />
 
+      <Section tone="neutral" id="faq">
+        <SectionTitle>{t("faq.title")}</SectionTitle>
+        <Faq items={faq} />
+      </Section>
+
       <Section id="request">
         <SectionTitle>{t("request.title")}</SectionTitle>
         <p className="section-lead">{t("request.lead")}</p>
         <LeadForm kind="request" />
+      </Section>
+
+      <Section tone="neutral">
+        <TextColumns items={about} />
       </Section>
     </Page>
   );

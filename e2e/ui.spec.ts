@@ -208,7 +208,7 @@ test("home: the cue at the bottom of the screen leads section by section", async
         return a === (await page.evaluate(() => window.scrollY));
       })
       .toBe(true);
-  for (const id of ["services", "work", "gifts", "contact", "request"]) {
+  for (const id of ["services", "work", "gifts", "contact", "faq", "request"]) {
     // Fixed to the bottom of the screen.
     const box = await cue.boundingBox();
     const vh = page.viewportSize()!.height;
@@ -279,4 +279,20 @@ test("desktop side dots start with Home and lead back to the top", async ({
   await home.click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(home).toHaveAttribute("aria-current", "true");
+});
+
+test("home: facts, FAQ and text blocks; colour variant only on request", async ({
+  page,
+}) => {
+  await page.goto("/en");
+  await expect(
+    page.getByRole("list", { name: "Why Nurval" }).locator("li"),
+  ).toHaveCount(4);
+  await expect(page.locator("#faq details")).toHaveCount(6);
+  await expect(page.locator("html")).not.toHaveAttribute(
+    "data-palette",
+    "color",
+  );
+  await page.goto("/en?palette=color");
+  await expect(page.locator("html")).toHaveAttribute("data-palette", "color");
 });

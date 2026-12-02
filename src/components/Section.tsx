@@ -6,14 +6,20 @@ type Tone = "white" | "neutral" | "tint";
 export function Section({
   tone = "white",
   id,
+  flushTop,
   children,
 }: {
   tone?: Tone;
   id?: string;
+  /** No top padding: continues the block above (e.g. facts right under the first screen). */
+  flushTop?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`${styles.section} ${styles[tone]}`}>
+    <section
+      id={id}
+      className={`${styles.section} ${styles[tone]} ${flushTop ? styles.flushTop : ""}`}
+    >
       <div className={`wrap reveal ${styles.inner}`}>{children}</div>
     </section>
   );
