@@ -1,6 +1,6 @@
 import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
-import { CaseBlock, CtaBand, Faq, Steps, Tiles } from "@/components/Blocks";
+import { CaseBlock, CtaBand, Faq, Tiles } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Hero } from "@/components/Hero";
 import { Page } from "@/components/Page";
@@ -51,18 +51,6 @@ export default async function GiftsPage({ params }: LocaleParams) {
             { icon: "calendar", label: t("make.events") },
             { icon: "people", label: t("make.employees") },
             { icon: "bulb", label: t("make.special") },
-          ]}
-        />
-      </Section>
-
-      <Section>
-        <Steps
-          title={t("steps.title")}
-          items={[
-            { icon: "target", label: t("steps.occasion") },
-            { icon: "layers", label: t("steps.proposal") },
-            { icon: "cube", label: t("steps.sample") },
-            { icon: "factory", label: t("steps.delivery") },
           ]}
         />
       </Section>

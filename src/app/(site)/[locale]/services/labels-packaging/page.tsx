@@ -1,6 +1,6 @@
 import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
-import { CaseBlock, CtaBand, Steps, Tiles } from "@/components/Blocks";
+import { CaseBlock, CtaBand, Tiles } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Hero } from "@/components/Hero";
 import { Page } from "@/components/Page";
@@ -99,18 +99,6 @@ export default async function LabelsPage({ params }: LocaleParams) {
           />
         </Section>
       )}
-
-      <Section tone="neutral">
-        <Steps
-          title={t("steps.title")}
-          items={[
-            { icon: "target", label: t("steps.request") },
-            { icon: "layers", label: t("steps.construction") },
-            { icon: "cube", label: t("steps.sample") },
-            { icon: "factory", label: t("steps.production") },
-          ]}
-        />
-      </Section>
 
       <CtaBand
         title={t("cta.title")}

@@ -140,13 +140,6 @@
       "layer2": "Materjal (paber / kile)",
       "layer3": "Liimikiht"
     },
-    "steps": {
-      "title": "Kuidas see käib",
-      "request": "Päring",
-      "construction": "Konstruktsioon",
-      "sample": "Näidis",
-      "production": "Tootmine"
-    },
     "cta": {
       "title": "Arutame teie toote pakendit"
     }
@@ -183,13 +176,6 @@
       "title": "Näited",
       "alt1": "Brändiga trükitud kalender",
       "alt2": "Brošüüri leht"
-    },
-    "steps": {
-      "title": "Kuidas see käib",
-      "request": "Päring",
-      "quote": "Hinnapakkumine",
-      "layout": "Küljendus",
-      "run": "Valmis tiraaž"
     },
     "cta": {
       "title": "Küsi oma trükitööle hinda"
@@ -232,13 +218,6 @@
       "alt1": "Tikitud logo jakil",
       "alt2": "Logoga trükitud lipp"
     },
-    "steps": {
-      "title": "Kuidas see käib",
-      "idea": "Idee",
-      "layout": "Kujundus",
-      "sample": "Näidis",
-      "run": "Tiraaž"
-    },
     "cta": {
       "title": "Küsi tekstiilitrüki hinda"
     }
@@ -257,13 +236,6 @@
       "events": "Ürituste komplektid",
       "employees": "Kingitused töötajatele",
       "special": "Eriline idee"
-    },
-    "steps": {
-      "title": "Kuidas kinkekomplekt valmib",
-      "occasion": "Sündmus ja eelarve",
-      "proposal": "Pakkumine",
-      "sample": "Näidis",
-      "delivery": "Pakkimine ja tarne"
     },
     "faq": {
       "title": "KKK"

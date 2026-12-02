@@ -1,6 +1,6 @@
 import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
-import { CtaBand, PhotoPair, Steps, Tiles } from "@/components/Blocks";
+import { CtaBand, PhotoPair, Tiles } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Hero } from "@/components/Hero";
 import { Page } from "@/components/Page";
@@ -91,18 +91,6 @@ export default async function TextilePage({ params }: LocaleParams) {
             {b("allWork")}
           </Button>
         </div>
-      </Section>
-
-      <Section tone="neutral">
-        <Steps
-          title={t("steps.title")}
-          items={[
-            { icon: "bulb", label: t("steps.idea") },
-            { icon: "layers", label: t("steps.layout") },
-            { icon: "cube", label: t("steps.sample") },
-            { icon: "factory", label: t("steps.run") },
-          ]}
-        />
       </Section>
 
       <CtaBand

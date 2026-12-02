@@ -8,7 +8,6 @@ import {
   DirectionCards,
   Faq,
   PhotoPair,
-  Steps,
   Tiles,
 } from "@/components/Blocks";
 import { Footer } from "@/components/Footer";
@@ -90,18 +89,6 @@ export default async function UiShowcase({ params }: LocaleParams) {
               { icon: "bag", label: labels("make.bags") },
               { icon: "layers", label: labels("make.sleeves") },
               { icon: "tray", label: labels("make.inserts") },
-            ]}
-          />
-        </Section>
-
-        <Section tone="neutral">
-          <Steps
-            title={home("steps.title")}
-            items={[
-              { icon: "target", label: home("steps.task") },
-              { icon: "layers", label: home("steps.proposal") },
-              { icon: "cube", label: home("steps.sample") },
-              { icon: "factory", label: home("steps.production") },
             ]}
           />
         </Section>

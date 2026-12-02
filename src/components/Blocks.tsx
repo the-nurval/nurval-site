@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { Arrow, Icon, type IconName } from "./Icon";
-import { SectionTitle } from "./Section";
 import styles from "./Blocks.module.css";
 
 /** Icon + label tiles: 3 / 2 / 1 columns. */
@@ -20,41 +19,6 @@ export function Tiles({
         </li>
       ))}
     </ul>
-  );
-}
-
-/** Process steps: icon first, small step number above the label, optional short fact below. 4 / 2 / 1 columns. */
-export function Steps({
-  title,
-  items,
-}: {
-  title: string;
-  items: { icon: IconName; label: string; text?: string }[];
-}) {
-  const detailed = items.some((it) => it.text);
-  return (
-    <>
-      <SectionTitle>{title}</SectionTitle>
-      <ol className={`${styles.grid} ${styles.cols4}`}>
-        {items.map((it, i) => (
-          <li
-            key={it.label}
-            className={`${styles.step} ${detailed ? styles.stepDetailed : ""}`}
-          >
-            <span className={styles.stepHead}>
-              <Icon name={it.icon} />
-              <span className={styles.stepText}>
-                <span className={styles.stepNo}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className={styles.tileLabel}>{it.label}</span>
-              </span>
-            </span>
-            {it.text && <p className={styles.stepBody}>{it.text}</p>}
-          </li>
-        ))}
-      </ol>
-    </>
   );
 }
 

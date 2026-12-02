@@ -1,6 +1,6 @@
 import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
-import { CtaBand, DirectionCards, Steps } from "@/components/Blocks";
+import { CtaBand, DirectionCards } from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { Page, PageIntro } from "@/components/Page";
 import { Section } from "@/components/Section";
@@ -52,18 +52,6 @@ export default async function ServicesPage({ params }: LocaleParams) {
               href: "/corporate-gifts",
               image: `${IMG}/m-gifts-hero.jpg`,
             },
-          ]}
-        />
-      </Section>
-
-      <Section tone="tint">
-        <Steps
-          title={home("steps.title")}
-          items={[
-            { icon: "target", label: home("steps.task") },
-            { icon: "layers", label: home("steps.proposal") },
-            { icon: "cube", label: home("steps.sample") },
-            { icon: "factory", label: home("steps.production") },
           ]}
         />
       </Section>

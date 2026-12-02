@@ -140,13 +140,6 @@
       "layer2": "Material (paper / film)",
       "layer3": "Adhesive layer"
     },
-    "steps": {
-      "title": "How it works",
-      "request": "Request",
-      "construction": "Construction",
-      "sample": "Sample",
-      "production": "Production"
-    },
     "cta": {
       "title": "Let’s discuss packaging for your product"
     }
@@ -183,13 +176,6 @@
       "title": "Examples",
       "alt1": "Printed calendar with a branded design",
       "alt2": "Brochure spread"
-    },
-    "steps": {
-      "title": "How it works",
-      "request": "Request",
-      "quote": "Quote",
-      "layout": "Layout",
-      "run": "Finished run"
     },
     "cta": {
       "title": "Get a price for your print job"
@@ -232,13 +218,6 @@
       "alt1": "Embroidered logo on a jacket",
       "alt2": "Printed flag with a logo"
     },
-    "steps": {
-      "title": "How it works",
-      "idea": "Idea",
-      "layout": "Layout",
-      "sample": "Sample",
-      "run": "Run"
-    },
     "cta": {
       "title": "Get a price for textile printing"
     }
@@ -257,13 +236,6 @@
       "events": "Event kits",
       "employees": "Gifts for employees",
       "special": "A special idea"
-    },
-    "steps": {
-      "title": "How a gift set is made",
-      "occasion": "Occasion & budget",
-      "proposal": "Proposal",
-      "sample": "Sample",
-      "delivery": "Packing & delivery"
     },
     "faq": {
       "title": "FAQ"
