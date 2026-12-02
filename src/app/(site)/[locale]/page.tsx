@@ -1,6 +1,11 @@
 import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
-import { CtaBand, DirectionCards, Tiles } from "@/components/Blocks";
+import {
+  CtaBand,
+  DirectionCards,
+  PhotoVideo,
+  Tiles,
+} from "@/components/Blocks";
 import { Button } from "@/components/Button";
 import { LeadForm } from "@/components/LeadForm";
 import { Hero } from "@/components/Hero";
@@ -126,6 +131,18 @@ export default async function HomePage({ params }: LocaleParams) {
 
       <Section tone="neutral" id="gifts">
         <SectionTitle>{nav("gifts")}</SectionTitle>
+        <PhotoVideo
+          photo={{
+            src: `${IMG}/m-gifts-box.jpg`,
+            alt: t("gifts.photoAlt"),
+            position: "50% 75%",
+          }}
+          video={{
+            src: `${IMG}/m-gifts-packing.mp4`,
+            poster: `${IMG}/m-gifts-packing.jpg`,
+            label: t("gifts.videoLabel"),
+          }}
+        />
         <Tiles
           items={[
             { icon: "gift", label: gifts("make.sets") },

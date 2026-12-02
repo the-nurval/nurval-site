@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { Arrow, Icon, type IconName } from "./Icon";
+import { LoopVideo } from "./LoopVideo";
 import styles from "./Blocks.module.css";
 
 /** Icon + label tiles: 3 / 2 / 1 columns. */
@@ -156,6 +157,29 @@ export function PhotoPair({
           className={styles.pairImg}
         />
       ))}
+    </div>
+  );
+}
+
+/** A photo next to a short silent process video: 2 / 2 / 1 columns, same heights as PhotoPair. */
+export function PhotoVideo({
+  photo,
+  video,
+}: {
+  photo: { src: string; alt: string; position?: string };
+  video: { src: string; poster: string; label: string };
+}) {
+  return (
+    <div className={`${styles.grid} ${styles.cols2}`}>
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        width={1200}
+        height={1600}
+        className={styles.pairImg}
+        style={{ objectPosition: photo.position }}
+      />
+      <LoopVideo {...video} className={styles.pairImg} />
     </div>
   );
 }

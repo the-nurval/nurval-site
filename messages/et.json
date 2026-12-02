@@ -96,6 +96,10 @@
     "request": {
       "title": "Saada päring",
       "lead": "Kirjeldage ülesannet: vastame hinna ja tähtaegadega. Tasumine: [TODO: maksetingimused — nt uutele klientidele ettemaks, püsiklientidele arve]"
+    },
+    "gifts": {
+      "photoAlt": "Trükitud täpimustriga kinkekarp ja etikett",
+      "videoLabel": "Video: kingitus pakitakse siidipaberisse ja karpi"
     }
   },
   "Services": {

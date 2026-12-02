@@ -96,6 +96,10 @@
     "request": {
       "title": "Send a request",
       "lead": "Describe the task: we will reply with a price and deadlines. Payment: [TODO: payment terms — e.g. prepayment for new clients, invoice for regular clients]"
+    },
+    "gifts": {
+      "photoAlt": "A gift box with a printed dotted pattern and a label",
+      "videoLabel": "Video: a gift wrapped in tissue paper and packed into a box"
     }
   },
   "Services": {
