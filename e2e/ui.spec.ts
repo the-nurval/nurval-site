@@ -296,3 +296,15 @@ test("home: facts, FAQ and text blocks; colour variant only on request", async (
   await page.goto("/en?palette=color");
   await expect(page.locator("html")).toHaveAttribute("data-palette", "color");
 });
+
+test("colour variant: the mobile menu covers the whole screen", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "mobile only");
+  await page.goto("/en?palette=color");
+  await page.locator('button[aria-controls="mobile-menu"]').click();
+  const menu = page.locator("#mobile-menu");
+  await expect(menu).toBeVisible();
+  const box = await menu.boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1);
+});

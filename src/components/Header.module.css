@@ -251,16 +251,14 @@
   }
 }
 
-/* Design variant "colour" (?palette=color): light grey translucent bar. */
+/* Design variant "colour" (?palette=color): light grey bar. */
 :global(:root[data-palette="color"]) .header {
-  background: rgb(245 245 247 / 0.92);
+  background: #f5f5f7;
 }
 :global(:root[data-palette="color"]) .bar {
   background: transparent;
 }
-:global(:root[data-palette="color"]) .header {
-  backdrop-filter: saturate(180%) blur(16px);
-}
+/* No backdrop-filter here: it would trap the full-screen mobile menu inside the bar. */
 :global(:root[data-palette="color"]) .scrolled {
   box-shadow: none;
 }
