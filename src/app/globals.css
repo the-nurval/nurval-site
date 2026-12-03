@@ -202,16 +202,26 @@ a:hover {
 }
 
 /*
- * Design variant "coloured tiles" (preview only, ?palette=color, 02.12):
- * black / grey / white interface, purple only on buttons and marks,
- * colour lives in the tiles. Not the approved design until the owner decides.
+ * Design variant "colour" (preview only, ?palette=color, 03.12): after speedy-print.ru.
+ * White page, black text, grey service elements, no purple; tile colours from that site.
+ * Not the approved design until the owner decides.
  */
 :root[data-palette="color"] {
-  --c-neutral: #f3f3f4;
-  --p-1: #d9c8f5; /* lavender */
-  --p-2: #e4f47e; /* lime */
-  --p-3: #ffc7d4; /* pink */
-  --p-4: #bfe2ff; /* sky */
-  --p-5: #ffbf8f; /* apricot */
-  --p-6: #bdeed4; /* mint */
+  --c-accent: #111111;
+  --c-accent-dark: #3a3a3c;
+  --c-tint: #f5f5f7;
+  --c-neutral: #ffffff;
+  --c-line: #d2d2d7;
+  --v-grey: #f5f5f7;
+  --v-blue: #0071e3;
+  --v-lime: #e9f978;
+  --v-pink: #fed9ea;
+  --v-lilac: #e7caf6;
+  --v-sand: #d7c9b2;
+  --v-cream: #eae0c7;
+  --v-sky: #c3f0ff;
+  --v-orange: #f08954;
+  --v-silver: #c6c6c8;
+  --v-slate: #aeaeb0;
+  --v-brown: #482323;
 }

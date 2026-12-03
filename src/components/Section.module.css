@@ -44,3 +44,12 @@
 .flushTop {
   padding-top: 0;
 }
+
+/* Design variant "colour" (?palette=color): plain bold headings, no mark. */
+:global(:root[data-palette="color"]) .mark {
+  display: none;
+}
+/* All sections are white here: one gap between them, not two. */
+:global(:root[data-palette="color"]) .section {
+  padding-bottom: 0;
+}

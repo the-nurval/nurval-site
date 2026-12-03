@@ -99,3 +99,15 @@ textarea.input {
     padding: 24px 20px;
   }
 }
+
+/* Design variant "colour" (?palette=color): rounded grey fields. */
+:global(:root[data-palette="color"]) .input {
+  border-color: transparent;
+  border-radius: 8px;
+  background: var(--v-grey);
+}
+:global(:root[data-palette="color"]) .input:focus {
+  border-color: var(--c-text);
+  box-shadow: none;
+  background: #ffffff;
+}

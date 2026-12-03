@@ -418,3 +418,9 @@
     font-size: 20px;
   }
 }
+
+/* Design variant "colour" (?palette=color): rounded photos. */
+:global(:root[data-palette="color"]) .big,
+:global(:root[data-palette="color"]) .small {
+  border-radius: 8px;
+}

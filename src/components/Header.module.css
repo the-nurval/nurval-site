@@ -250,3 +250,17 @@
     color: var(--c-text);
   }
 }
+
+/* Design variant "colour" (?palette=color): light grey translucent bar. */
+:global(:root[data-palette="color"]) .header {
+  background: rgb(245 245 247 / 0.92);
+}
+:global(:root[data-palette="color"]) .bar {
+  background: transparent;
+}
+:global(:root[data-palette="color"]) .header {
+  backdrop-filter: saturate(180%) blur(16px);
+}
+:global(:root[data-palette="color"]) .scrolled {
+  box-shadow: none;
+}

@@ -73,3 +73,30 @@
     padding: 0 24px;
   }
 }
+
+/* Design variant "colour" (?palette=color): pill buttons, black and grey, no cut corner. */
+:global(:root[data-palette="color"]) .btn {
+  clip-path: none;
+  border-radius: 9999px;
+}
+:global(:root[data-palette="color"]) .primary,
+:global(:root[data-palette="color"]) .white {
+  background: #111111;
+  color: #ffffff;
+}
+:global(:root[data-palette="color"]) .primary:hover,
+:global(:root[data-palette="color"]) .white:hover {
+  background: #3a3a3c;
+  color: #ffffff;
+}
+:global(:root[data-palette="color"]) .outline {
+  background: var(--v-grey);
+  color: var(--c-text);
+}
+:global(:root[data-palette="color"]) .outline::after {
+  display: none;
+}
+:global(:root[data-palette="color"]) .outline:hover {
+  background: #e8e8ed;
+  color: var(--c-text);
+}

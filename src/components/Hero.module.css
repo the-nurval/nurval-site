@@ -106,3 +106,12 @@
     display: none;
   }
 }
+
+/* Design variant "colour" (?palette=color): no shapes, rounded photo. */
+:global(:root[data-palette="color"]) .shape,
+:global(:root[data-palette="color"]) .corner {
+  display: none;
+}
+:global(:root[data-palette="color"]) .img {
+  border-radius: 8px;
+}
