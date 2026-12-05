@@ -30,8 +30,11 @@ export async function organization() {
     logo: `${SITE_URL}/logo.svg`,
     email: "info@nurval.ee",
     description: t("organization"),
+    // Estonian business register code.
+    identifier: "16762373",
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Peterburi tee 2",
       addressLocality: "Tallinn",
       addressCountry: "EE",
     },
@@ -42,6 +45,7 @@ export async function organization() {
       email: "info@nurval.ee",
       availableLanguage: ["et", "en", "ru"],
     },
+    sameAs: ["https://www.instagram.com/nurval.ee/"],
     // What we do, so search engines and AI assistants can name the services.
     hasOfferCatalog: {
       "@type": "OfferCatalog",

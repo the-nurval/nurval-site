@@ -49,9 +49,9 @@
     "privacy": "Privaatsuspoliitika",
     "language": "Keel",
     "contactsTitle": "Kontaktid",
-    "address": "[TODO: tänav ja maja], Tallinn, Eesti",
+    "address": "Peterburi tee 2, Tallinn, Eesti",
     "phone": "[TODO: telefon]",
-    "regCode": "[TODO: registrikood]"
+    "regCode": "Registrikood 16762373"
   },
   "Buttons": {
     "contactUs": "Võta ühendust",
@@ -355,7 +355,7 @@
       {
         "title": "1. Kes vastutab teie andmete eest",
         "paragraphs": [
-          "Teie isikuandmete vastutav töötleja on Nurval OÜ, registrikood [TODO: registrikood], aadress [TODO: tänav ja maja], Tallinn, Eesti.",
+          "Teie isikuandmete vastutav töötleja on Nurval OÜ, registrikood 16762373, aadress Peterburi tee 2, Tallinn, Eesti.",
           "Andmetega seotud küsimustes kirjutage info@nurval.ee."
         ]
       },
@@ -380,6 +380,7 @@
           "Päringule vastamiseks, pakkumise koostamiseks ja näidiste saatmiseks — teie soovil enne lepingu sõlmimist tehtavad toimingud (GDPR artikli 6 lõike 1 punkt b).",
           "Tellimuse täitmiseks: tootmine, tarne ja sellega seotud suhtlus — lepingu täitmine (artikli 6 lõike 1 punkt b).",
           "Arvete ja raamatupidamisdokumentide säilitamiseks — raamatupidamise seadusest tulenev kohustus (artikli 6 lõike 1 punkt c).",
+          "Uudiste ja pakkumiste saatmiseks e-posti teel, kui olete selleks nõusoleku andnud või olete meie klient — nõusolek või meie õigustatud huvi (artikli 6 lõike 1 punktid a ja f).",
           "Veebilehe ja vormide kaitsmiseks rämpsposti ja kuritarvituste eest — meie õigustatud huvi turvalise veebilehe vastu (artikli 6 lõike 1 punkt f)."
         ],
         "after": [
@@ -394,36 +395,50 @@
         ]
       },
       {
-        "title": "5. Kes teie andmeid saavad",
+        "title": "5. Uudiskiri",
+        "paragraphs": [
+          "Võime saata uudiseid ja pakkumisi e-posti teel. Kirjutame ainult neile, kes on selleks nõusoleku andnud (GDPR artikli 6 lõike 1 punkt a), ning oma klientidele sarnaste toodete kohta, mida nad on varem tellinud, nagu lubab elektroonilise side seadus. Selleks kasutame ainult teie nime ja e-posti aadressi.",
+          "Igas kirjas on link uudiskirjast loobumiseks. Võite kirjutada ka info@nurval.ee. Seejärel lõpetame kirjade saatmise ja säilitame ainult märke loobumise kohta, et teile kogemata mitte kirjutada."
+        ]
+      },
+      {
+        "title": "6. Instagram",
+        "paragraphs": [
+          "Meil on Instagrami konto nurval.ee. Kui jälgite meid, kommenteerite või kirjutate meile seal, töötleb teie andmeid Meta Platforms Ireland Ltd. oma privaatsuspoliitika alusel. Konto statistika osas oleme meie ja Meta kaasvastutavad töötlejad (GDPR artikkel 26). Näeme ainult seda, mida Instagram konto omanikele näitab, ja kasutame teie sõnumeid ainult neile vastamiseks."
+        ]
+      },
+      {
+        "title": "7. Kes teie andmeid saavad",
         "paragraphs": [
           "Me ei müü teie andmeid ega anna neid turunduseks edasi. Meie nimel töötlevad neid ainult teenusepakkujad, keda vajame veebilehe ja päringute haldamiseks:"
         ],
         "items": [
           "Cloudflare, Inc. — veebilehe majutus, lisatud failide hoidmine, vormide rämpspostikaitse.",
-          "Meie e-posti teenuse pakkuja — päringuteadete edastamine ja kirjavahetus. [TODO: kinnitada teenus: Spacemail (Spaceship, Inc.)]",
-          "Meie CRM-süsteem päringute haldamiseks. [TODO: kinnitada: Supabase, andmed hoitakse ELis]",
+          "Spaceship, Inc. (Spacemail) — meie e-post: päringuteated ja kirjavahetus.",
+          "Supabase, Inc. — meie CRM-süsteem päringute ja tellimuste haldamiseks.",
           "Tootmispartnerid ja kullerid — ainult see, mis on vajalik tellimuse valmistamiseks ja tarnimiseks (näiteks failid ja tarneaadress).",
           "Raamatupidaja ja ametiasutused — kui seda nõuab seadus."
         ]
       },
       {
-        "title": "6. Andmete edastamine väljapoole Euroopa Majanduspiirkonda",
+        "title": "8. Andmete edastamine väljapoole Euroopa Majanduspiirkonda",
         "paragraphs": [
           "Osa meie teenusepakkujatest asub Ameerika Ühendriikides. Sel juhul kaitseb teie andmeid ELi–USA andmekaitseraamistik (Data Privacy Framework) või Euroopa Komisjoni lepingu tüüptingimused."
         ]
       },
       {
-        "title": "7. Kui kaua andmeid säilitame",
+        "title": "9. Kui kaua andmeid säilitame",
         "items": [
-          "Päringud ja kirjavahetus, millest tellimust ei tulnud: [TODO: säilitamise aeg, näiteks 12 kuud] pärast viimast kontakti.",
+          "Päringud ja kirjavahetus, millest tellimust ei tulnud: 12 kuud pärast viimast kontakti.",
           "Tellimused, arved ja nendega seotud kirjavahetus: 7 aastat majandusaasta lõpust, nagu nõuab raamatupidamise seadus.",
           "Lisatud failid: koos päringu või tellimusega, mille juurde need kuuluvad.",
+          "Uudiskiri: kuni te sellest loobute.",
           "Tehnilised andmed: majutusteenuse pakkuja määratud lühikese aja, tavaliselt mitte kauem kui paar päeva."
         ],
         "after": ["Seejärel andmed kustutatakse."]
       },
       {
-        "title": "8. Teie õigused",
+        "title": "10. Teie õigused",
         "paragraphs": ["Teil on õigus:"],
         "items": [
           "saada koopia oma isikuandmetest ja teavet nende kasutamise kohta;",
@@ -437,13 +452,13 @@
         ]
       },
       {
-        "title": "9. Kaebused",
+        "title": "11. Kaebused",
         "paragraphs": [
           "Kui leiate, et töötleme teie andmeid ebaseaduslikult, võtke palun kõigepealt meiega ühendust — püüame küsimuse lahendada. Teil on ka õigus esitada kaebus Andmekaitse Inspektsioonile, Tatari 39, 10134 Tallinn, info@aki.ee, www.aki.ee."
         ]
       },
       {
-        "title": "10. Poliitika muutmine",
+        "title": "12. Poliitika muutmine",
         "paragraphs": [
           "Võime poliitikat uuendada, kui meie teenused või seadused muutuvad. Kehtiv versioon on alati sellel lehel, viimase uuenduse kuupäev on üleval."
         ]

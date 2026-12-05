@@ -49,9 +49,9 @@
     "privacy": "Privacy policy",
     "language": "Language",
     "contactsTitle": "Contacts",
-    "address": "[TODO: street address], Tallinn, Estonia",
+    "address": "Peterburi tee 2, Tallinn, Estonia",
     "phone": "[TODO: phone]",
-    "regCode": "[TODO: registry code]"
+    "regCode": "Registry code 16762373"
   },
   "Buttons": {
     "contactUs": "Contact us",
@@ -355,7 +355,7 @@
       {
         "title": "1. Who is responsible for your data",
         "paragraphs": [
-          "The controller of your personal data is Nurval OÜ, registry code [TODO: registry code], address [TODO: street address], Tallinn, Estonia.",
+          "The controller of your personal data is Nurval OÜ, registry code 16762373, address Peterburi tee 2, Tallinn, Estonia.",
           "For any question about your data, write to info@nurval.ee."
         ]
       },
@@ -380,6 +380,7 @@
           "To reply to your request, prepare an offer and send samples — steps taken at your request before a contract (GDPR Article 6(1)(b)).",
           "To fulfil an order: production, delivery and communication about it — performance of a contract (Article 6(1)(b)).",
           "To keep invoices and accounting records — legal obligation under the Estonian Accounting Act (Article 6(1)(c)).",
+          "To send news and offers by e-mail, if you agreed to it or are our client — consent or our legitimate interest (Article 6(1)(a) and (f)).",
           "To protect the site and the forms from spam and abuse — our legitimate interest in a secure website (Article 6(1)(f))."
         ],
         "after": [
@@ -394,36 +395,50 @@
         ]
       },
       {
-        "title": "5. Who receives your data",
+        "title": "5. Newsletter",
+        "paragraphs": [
+          "We may send news and offers by e-mail. We write only to people who have agreed to it (GDPR Article 6(1)(a)) and to our clients about products similar to those they have ordered, as allowed by the Estonian Electronic Communications Act. We use only your name and e-mail for this.",
+          "Every letter has a link to unsubscribe. You can also write to info@nurval.ee. After that we stop sending and keep only a note that you unsubscribed, so we do not write to you by mistake."
+        ]
+      },
+      {
+        "title": "6. Instagram",
+        "paragraphs": [
+          "We have an Instagram account, nurval.ee. When you follow us, comment or write to us there, Meta Platforms Ireland Ltd. processes your data under its own privacy policy. For the account statistics we and Meta are joint controllers (GDPR Article 26). We see only what Instagram shows to account owners and use your messages only to answer them."
+        ]
+      },
+      {
+        "title": "7. Who receives your data",
         "paragraphs": [
           "We do not sell your data and do not pass it on for marketing. It is processed on our behalf only by the service providers we need to run the site and handle requests:"
         ],
         "items": [
           "Cloudflare, Inc. — website hosting, storage of attached files, spam check on the forms.",
-          "Our e-mail provider — delivery of request notifications and correspondence. [TODO: confirm the provider: Spacemail (Spaceship, Inc.)]",
-          "Our CRM system for keeping track of requests. [TODO: confirm: Supabase, data stored in the EU]",
+          "Spaceship, Inc. (Spacemail) — our e-mail: request notifications and correspondence.",
+          "Supabase, Inc. — our CRM system for keeping track of requests and orders.",
           "Production partners and couriers — only the details needed to make and deliver your order (for example, the files and the delivery address).",
           "Our accountant and public authorities — when required by law."
         ]
       },
       {
-        "title": "6. Transfers outside the European Economic Area",
+        "title": "8. Transfers outside the European Economic Area",
         "paragraphs": [
           "Some of our service providers are based in the United States. In that case your data is protected by the EU–U.S. Data Privacy Framework or by the European Commission's Standard Contractual Clauses."
         ]
       },
       {
-        "title": "7. How long we keep your data",
+        "title": "9. How long we keep your data",
         "items": [
-          "Requests and correspondence that did not lead to an order: [TODO: retention period, for example 12 months] after the last contact.",
+          "Requests and correspondence that did not lead to an order: 12 months after the last contact.",
           "Orders, invoices and related correspondence: 7 years from the end of the financial year, as required by the Estonian Accounting Act.",
           "Attached files: together with the request or order they belong to.",
+          "Newsletter: until you unsubscribe.",
           "Technical data: for the short period set by our hosting provider, normally not longer than a few days."
         ],
         "after": ["After that, the data is deleted."]
       },
       {
-        "title": "8. Your rights",
+        "title": "10. Your rights",
         "paragraphs": ["You have the right to:"],
         "items": [
           "get a copy of your personal data and information about how it is used;",
@@ -437,13 +452,13 @@
         ]
       },
       {
-        "title": "9. Complaints",
+        "title": "11. Complaints",
         "paragraphs": [
           "If you think we process your data unlawfully, please contact us first — we will try to sort it out. You also have the right to complain to the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon), Tatari 39, 10134 Tallinn, info@aki.ee, www.aki.ee."
         ]
       },
       {
-        "title": "10. Changes to this policy",
+        "title": "12. Changes to this policy",
         "paragraphs": [
           "We may update this policy when our services or the law change. The current version is always on this page, with the date of the last update at the top."
         ]
