@@ -515,6 +515,13 @@
       "request": "Aitäh, saime teie päringu kätte.",
       "samples": "Aitäh, saime teie näidiste päringu kätte."
     },
+    "summary": "Mida te märkisite:",
+    "labels": {
+      "quantity": "Tiraaž",
+      "deadline": "Tähtaeg",
+      "file": "Fail"
+    },
+    "fileReceived": "kätte saadud",
     "price": "Tavatööde hinna saadame tunni jooksul. Keerukamaid projekte vaatame läbi eraldi — võtame teiega ühendust, et üksikasjad läbi arutada.",
     "samplesNext": "Võtame teiega peagi ühendust, et näidised ja saatmine kokku leppida.",
     "questions": "Kiiremaks hinnastamiseks vastake palun sellele kirjale ja märkige:",

@@ -515,6 +515,13 @@
       "request": "Thank you, we have received your request.",
       "samples": "Thank you, we have received your sample request."
     },
+    "summary": "What you told us:",
+    "labels": {
+      "quantity": "Quantity",
+      "deadline": "Deadline",
+      "file": "File"
+    },
+    "fileReceived": "received",
     "price": "For standard jobs we will send you a price within an hour. Complex projects are quoted individually — we will contact you to discuss the details.",
     "samplesNext": "We will contact you soon to agree on the samples and delivery.",
     "questions": "To quote faster, please reply to this e-mail with:",

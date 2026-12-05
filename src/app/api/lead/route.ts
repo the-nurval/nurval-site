@@ -1,10 +1,6 @@
 import { z } from "zod";
 import { getTranslations } from "next-intl/server";
-import {
-  autoReply,
-  type AutoReplyStrings,
-  type Missing,
-} from "@/lib/autoReply";
+import { autoReply, type AutoReplyStrings } from "@/lib/autoReply";
 import {
   getEnv,
   type Lead,
@@ -124,21 +120,19 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, error: "delivery" }, { status: 502 });
 
   // Confirmation to the client; a failure here does not fail the request.
-  const missing: Missing[] =
-    data.kind === "request"
-      ? [
-          ...(data.quantity ? [] : (["quantity"] as const)),
-          ...(data.deadline ? [] : (["deadline"] as const)),
-          ...(fileUrl ? [] : (["file"] as const)),
-        ]
-      : [];
   const strings = (await getTranslations({ locale: data.locale })).raw(
     "Emails",
   ) as AutoReplyStrings;
   await sendAutoReply(
     env,
     data.email,
-    autoReply(strings, data.kind, missing),
+    autoReply(
+      strings,
+      data.kind,
+      data.kind === "request"
+        ? { quantity: data.quantity, deadline: data.deadline, file: !!fileUrl }
+        : {},
+    ),
   ).catch((e) => console.error("leads: auto-reply failed", e));
   return Response.json({ ok: true });
 }
