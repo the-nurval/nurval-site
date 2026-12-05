@@ -318,6 +318,14 @@
     },
     "cta": {
       "title": "Loome kingituse teie brändile"
+    },
+    "more": {
+      "sets": "Valime tooted, lisame teie logo ja pakime kõik teie kujundusega karpi.",
+      "merch": "T-särgid, pusad, riidest kotid ja muu tekstiil teie logoga — ühest näidisest täistiraažini.",
+      "boxes": "Karbid, albumid ja pakendid trüki, pressingu ja sisule vastava sisestusega.",
+      "events": "Komplektid konverentsideks, messideks ja firmaüritusteks — paneme kokku ja toome õigeks kuupäevaks.",
+      "employees": "Kingitused pühadeks, sünnipäevadeks ja uutele töötajatele, tarnega kontorisse.",
+      "special": "Ebatavaline idee? Arutame koos, valime materjalid ja sobiva valmistamisviisi."
     }
   },
   "Work": {
@@ -434,15 +442,11 @@
           "Uudiskiri: kuni te sellest loobute.",
           "Tehnilised andmed: majutusteenuse pakkuja määratud lühikese aja, tavaliselt mitte kauem kui paar päeva."
         ],
-        "after": [
-          "Seejärel andmed kustutatakse."
-        ]
+        "after": ["Seejärel andmed kustutatakse."]
       },
       {
         "title": "10. Teie õigused",
-        "paragraphs": [
-          "Teil on õigus:"
-        ],
+        "paragraphs": ["Teil on õigus:"],
         "items": [
           "saada koopia oma isikuandmetest ja teavet nende kasutamise kohta;",
           "lasta parandada ebaõiged andmed;",
@@ -500,5 +504,26 @@
       "title": "Telli näidised",
       "lead": "[TODO: üks lause — milliseid näidiseid saadate ja millistel tingimustel]"
     }
+  },
+  "Emails": {
+    "subject": {
+      "request": "Nurval: saime teie päringu kätte",
+      "samples": "Nurval: saime teie näidiste päringu kätte"
+    },
+    "greeting": "Tere!",
+    "received": {
+      "request": "Aitäh, saime teie päringu kätte.",
+      "samples": "Aitäh, saime teie näidiste päringu kätte."
+    },
+    "price": "Tavatööde hinna saadame tunni jooksul. Keerukamaid projekte vaatame läbi eraldi — võtame teiega ühendust, et üksikasjad läbi arutada.",
+    "samplesNext": "Võtame teiega peagi ühendust, et näidised ja saatmine kokku leppida.",
+    "questions": "Kiiremaks hinnastamiseks vastake palun sellele kirjale ja märkige:",
+    "missing": {
+      "quantity": "tiraaž (kogus)",
+      "deadline": "mis ajaks tellimust vajate",
+      "file": "kujundus või fail, kui see on olemas — selle võib vastusele lisada"
+    },
+    "addMore": "Kui soovite midagi lisada, vastake lihtsalt sellele kirjale.",
+    "signature": "Nurval OÜ\ninfo@nurval.ee · nurval.ee"
   }
 }

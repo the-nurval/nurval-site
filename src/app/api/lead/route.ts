@@ -1,10 +1,17 @@
 import { z } from "zod";
+import { getTranslations } from "next-intl/server";
+import {
+  autoReply,
+  type AutoReplyStrings,
+  type Missing,
+} from "@/lib/autoReply";
 import {
   getEnv,
   type Lead,
   MAX_FILE_BYTES,
   notifyByEmail,
   saveToCrm,
+  sendAutoReply,
   storeFile,
   verifyTurnstile,
 } from "@/lib/leads";
@@ -115,5 +122,23 @@ export async function POST(req: Request) {
   // The lead must reach at least one channel; otherwise ask the visitor to write directly.
   if (dealId === null && !mailed)
     return Response.json({ ok: false, error: "delivery" }, { status: 502 });
+
+  // Confirmation to the client; a failure here does not fail the request.
+  const missing: Missing[] =
+    data.kind === "request"
+      ? [
+          ...(data.quantity ? [] : (["quantity"] as const)),
+          ...(data.deadline ? [] : (["deadline"] as const)),
+          ...(fileUrl ? [] : (["file"] as const)),
+        ]
+      : [];
+  const strings = (await getTranslations({ locale: data.locale })).raw(
+    "Emails",
+  ) as AutoReplyStrings;
+  await sendAutoReply(
+    env,
+    data.email,
+    autoReply(strings, data.kind, missing),
+  ).catch((e) => console.error("leads: auto-reply failed", e));
   return Response.json({ ok: true });
 }

@@ -172,22 +172,10 @@ export async function saveToCrm(env: Env, lead: Lead): Promise<number | null> {
   });
 }
 
-/** Sends the notification e-mail through the Spacemail mailbox (SMTP). */
-export async function notifyByEmail(
-  env: Env,
-  lead: Lead,
-  dealId: number | null,
-): Promise<boolean> {
-  if (!env.SMTP_HOST || !env.SMTP_USER || !env.SMTP_PASS) {
-    console.warn("leads: SMTP is not configured, e-mail skipped");
-    return false;
-  }
+/** Opens an SMTP connection to the Spacemail mailbox, or null when unavailable. */
+async function connectSmtp(env: Env) {
+  if (!env.SMTP_HOST || !env.SMTP_USER || !env.SMTP_PASS) return null;
   const port = Number(env.SMTP_PORT || 465);
-  const crm =
-    dealId && env.CRM_URL
-      ? `\n\nCRM: ${env.CRM_URL.replace(/\/$/, "")}/#/deals/${dealId}/show`
-      : "";
-  const subject = `${lead.kind === "samples" ? "Samples" : "New request"}: ${lead.company || lead.name}`;
   // worker-mailer uses Cloudflare TCP sockets; it is loaded by worker.ts (see there why).
   const WorkerMailer = (
     globalThis as {
@@ -198,9 +186,9 @@ export async function notifyByEmail(
     console.warn(
       "leads: SMTP client is only available in the Cloudflare Worker, e-mail skipped",
     );
-    return false;
+    return null;
   }
-  const mailer = await WorkerMailer.connect({
+  return WorkerMailer.connect({
     credentials: { username: env.SMTP_USER, password: env.SMTP_PASS },
     authType: ["plain", "login"],
     host: env.SMTP_HOST,
@@ -208,6 +196,44 @@ export async function notifyByEmail(
     secure: port === 465,
     startTls: port !== 465 && env.SMTP_STARTTLS !== "false",
   });
+}
+
+/** Sends the client an automatic confirmation in their language. */
+export async function sendAutoReply(
+  env: Env,
+  to: string,
+  letter: { subject: string; text: string },
+): Promise<boolean> {
+  const mailer = await connectSmtp(env);
+  if (!mailer || !env.SMTP_USER) return false;
+  await mailer.send({
+    from: { name: "Nurval", email: env.SMTP_USER },
+    to: { email: to },
+    reply: { name: "Nurval", email: env.NOTIFY_TO || env.SMTP_USER },
+    subject: letter.subject,
+    text: letter.text,
+  });
+  await mailer.close();
+  return true;
+}
+
+/** Sends the notification e-mail through the Spacemail mailbox (SMTP). */
+export async function notifyByEmail(
+  env: Env,
+  lead: Lead,
+  dealId: number | null,
+): Promise<boolean> {
+  if (!env.SMTP_HOST || !env.SMTP_USER || !env.SMTP_PASS) {
+    console.warn("leads: SMTP is not configured, e-mail skipped");
+    return false;
+  }
+  const crm =
+    dealId && env.CRM_URL
+      ? `\n\nCRM: ${env.CRM_URL.replace(/\/$/, "")}/#/deals/${dealId}/show`
+      : "";
+  const subject = `${lead.kind === "samples" ? "Samples" : "New request"}: ${lead.company || lead.name}`;
+  const mailer = await connectSmtp(env);
+  if (!mailer) return false;
   await mailer.send({
     from: { name: "nurval.ee", email: env.SMTP_USER },
     to: { email: env.NOTIFY_TO || env.SMTP_USER },

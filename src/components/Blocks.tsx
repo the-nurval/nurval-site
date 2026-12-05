@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { Arrow, Icon, type IconName } from "./Icon";
+import { Expandable } from "./Expandable";
 import { LoopVideo } from "./LoopVideo";
 import styles from "./Blocks.module.css";
 
@@ -9,16 +10,34 @@ import styles from "./Blocks.module.css";
 export function Tiles({
   items,
 }: {
-  items: { icon: IconName; label: string }[];
+  /** `more`: a short description that slides up on click. */
+  items: { icon: IconName; label: string; more?: string }[];
 }) {
   return (
     <ul className={`${styles.grid} ${styles.cols3}`}>
-      {items.map((it) => (
-        <li key={it.label} className={styles.tile}>
-          <Icon name={it.icon} />
-          <span className={styles.tileLabel}>{it.label}</span>
-        </li>
-      ))}
+      {items.map((it) => {
+        const body = (
+          <>
+            <Icon name={it.icon} />
+            <span className={styles.tileLabel}>{it.label}</span>
+          </>
+        );
+        return it.more ? (
+          <Expandable
+            key={it.label}
+            as="li"
+            className={styles.tile}
+            label={it.label}
+            more={it.more}
+          >
+            {body}
+          </Expandable>
+        ) : (
+          <li key={it.label} className={styles.tile}>
+            {body}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -35,6 +54,8 @@ export function DirectionCards({
     image?: string;
     imageAlt?: string;
     placeholder?: string;
+    /** A short description that slides up on click (cards without a link only). */
+    more?: string;
   }[];
 }) {
   return (
@@ -74,6 +95,14 @@ export function DirectionCards({
               <Link href={it.href} className={styles.card}>
                 {body}
               </Link>
+            ) : it.more ? (
+              <Expandable
+                className={`${styles.card} ${styles.cardStatic}`}
+                label={it.label}
+                more={it.more}
+              >
+                {body}
+              </Expandable>
             ) : (
               <div className={`${styles.card} ${styles.cardStatic}`}>
                 {body}

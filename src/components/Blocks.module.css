@@ -687,3 +687,147 @@
     height: 40px;
   }
 }
+
+/* ---------- expandable cards and tiles: a short description slides up on click ---------- */
+.expandable {
+  position: relative;
+  overflow: hidden;
+}
+/* Room for the +/× icon in the top right corner. */
+.expandable .tileLabel,
+.expandable .cardLabel {
+  padding-right: 32px;
+}
+.moreBtn {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.moreBtn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+.moreIcon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+.moreIcon::before,
+.moreIcon::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 4px;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+}
+.moreIcon::after {
+  transform: rotate(90deg);
+}
+.expandable[data-open] .moreIcon {
+  transform: rotate(45deg);
+}
+.morePanel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow-y: auto;
+  padding: 24px;
+  background: inherit;
+  color: inherit;
+  visibility: hidden;
+  transform: translateY(100%);
+  transition:
+    transform 0.35s ease,
+    visibility 0s linear 0.35s;
+}
+/* Keeps the first lines clear of the × icon. */
+.morePanel::before {
+  content: "";
+  float: right;
+  width: 28px;
+  height: 20px;
+}
+.expandable[data-open] .morePanel {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.35s ease;
+}
+.moreText {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.expandable.tile,
+.expandable.card {
+  transition: transform 0.25s ease;
+}
+@media (hover: hover) {
+  .expandable.tile:hover,
+  .expandable.cardStatic:hover {
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 599px) {
+  .moreIcon {
+    top: 12px;
+    right: 12px;
+  }
+  .morePanel {
+    padding: 16px;
+  }
+  .moreText {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moreIcon,
+  .morePanel,
+  .expandable[data-open] .morePanel,
+  .expandable.tile,
+  .expandable.card {
+    transition: none;
+  }
+  .expandable.tile:hover,
+  .expandable.cardStatic:hover {
+    transform: none;
+  }
+}
+/* Service cards: the panel slides under the title, so the title stays visible. */
+.card.expandable .cardText {
+  z-index: 3;
+  pointer-events: none;
+}
+.card .morePanel {
+  padding-top: 88px;
+}
+.card .morePanel::before {
+  display: none;
+}
+@media (max-width: 599px) {
+  .card .morePanel {
+    padding-top: 64px;
+  }
+  .expandable .tileLabel,
+  .expandable .cardLabel {
+    padding-right: 20px;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .moreIcon {
+    top: 12px;
+    right: 8px;
+  }
+}

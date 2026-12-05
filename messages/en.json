@@ -318,6 +318,14 @@
     },
     "cta": {
       "title": "We’ll create a gift for your brand"
+    },
+    "more": {
+      "sets": "We pick the items, put your logo on them and pack everything in a box with your design.",
+      "merch": "T-shirts, hoodies, tote bags and other textiles with your logo — from a single sample to a full run.",
+      "boxes": "Boxes, albums and packaging with print, embossing and a custom insert for the contents.",
+      "events": "Sets for conferences, trade fairs and company parties — assembled and delivered by your date.",
+      "employees": "Gifts for holidays, birthdays and new team members, delivered to your office.",
+      "special": "An unusual idea? We discuss it together, choose the materials and find the right way to make it."
     }
   },
   "Work": {
@@ -434,15 +442,11 @@
           "Newsletter: until you unsubscribe.",
           "Technical data: for the short period set by our hosting provider, normally not longer than a few days."
         ],
-        "after": [
-          "After that, the data is deleted."
-        ]
+        "after": ["After that, the data is deleted."]
       },
       {
         "title": "10. Your rights",
-        "paragraphs": [
-          "You have the right to:"
-        ],
+        "paragraphs": ["You have the right to:"],
         "items": [
           "get a copy of your personal data and information about how it is used;",
           "have incorrect data corrected;",
@@ -500,5 +504,26 @@
       "title": "Order samples",
       "lead": "[TODO: one sentence — which samples you send and on what terms]"
     }
+  },
+  "Emails": {
+    "subject": {
+      "request": "Nurval: we have received your request",
+      "samples": "Nurval: we have received your sample request"
+    },
+    "greeting": "Hello,",
+    "received": {
+      "request": "Thank you, we have received your request.",
+      "samples": "Thank you, we have received your sample request."
+    },
+    "price": "For standard jobs we will send you a price within an hour. Complex projects are quoted individually — we will contact you to discuss the details.",
+    "samplesNext": "We will contact you soon to agree on the samples and delivery.",
+    "questions": "To quote faster, please reply to this e-mail with:",
+    "missing": {
+      "quantity": "the quantity",
+      "deadline": "when you need the order",
+      "file": "your artwork or file, if you have one — you can attach it to your reply"
+    },
+    "addMore": "If you want to add anything, just reply to this e-mail.",
+    "signature": "Nurval OÜ\ninfo@nurval.ee · nurval.ee"
   }
 }

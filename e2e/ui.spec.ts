@@ -303,3 +303,27 @@ test("colour design: the mobile menu covers the whole screen", async ({
   const box = await menu.boundingBox();
   expect(box!.height).toBeGreaterThanOrEqual(page.viewportSize()!.height - 1);
 });
+
+test("home: service and gift cards slide up a description on click", async ({
+  page,
+}) => {
+  await page.goto("/ru");
+  // The description is in the HTML from the start (for search engines), hidden until opened.
+  const html = await (await page.request.get("/ru")).text();
+  expect(html).toContain("Подберём состав, нанесём логотип");
+  for (const id of ["#services", "#gifts"]) {
+    const btn = page.locator(`${id} button[aria-expanded]`).first();
+    const panel = page.locator(`#${await btn.getAttribute("aria-controls")}`);
+    await expect(panel).toBeHidden();
+    const box = await btn.boundingBox();
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+    await btn.click();
+    await expect(btn).toHaveAttribute("aria-expanded", "true");
+    await expect(panel).toBeVisible();
+    await btn.click();
+    await expect(btn).toHaveAttribute("aria-expanded", "false");
+    await expect(panel).toBeHidden();
+  }
+  await expect(page.locator("#services button[aria-expanded]")).toHaveCount(4);
+  await expect(page.locator("#gifts button[aria-expanded]")).toHaveCount(6);
+});

@@ -32,6 +32,7 @@ export default async function HomePage({ params }: LocaleParams) {
   const nav = await getTranslations("Nav");
   const gifts = await getTranslations("Gifts");
   const footer = await getTranslations("Footer");
+  const meta = await getTranslations("Meta.descriptions");
   type Text = { title: string; text: string };
   const facts = t.raw("facts.items") as Text[];
   const faq = t.raw("faq.items") as { q: string; a: string }[];
@@ -89,21 +90,25 @@ export default async function HomePage({ params }: LocaleParams) {
             {
               icon: "layers",
               label: t("services.printing"),
+              more: meta("printing"),
               image: `${IMG}/m-print-hero.jpg`,
             },
             {
               icon: "box",
               label: t("services.labels"),
+              more: meta("labels"),
               image: `${IMG}/m-labels-hero.jpg`,
             },
             {
               icon: "tee",
               label: t("services.textile"),
+              more: meta("textile"),
               image: `${IMG}/m-textile-hero.jpg`,
             },
             {
               icon: "gift",
               label: t("services.gifts"),
+              more: meta("gifts"),
               image: `${IMG}/m-gifts-hero.jpg`,
             },
           ]}
@@ -149,12 +154,36 @@ export default async function HomePage({ params }: LocaleParams) {
         />
         <Tiles
           items={[
-            { icon: "gift", label: gifts("make.sets") },
-            { icon: "tee", label: gifts("make.merch") },
-            { icon: "box", label: gifts("make.boxes") },
-            { icon: "calendar", label: gifts("make.events") },
-            { icon: "people", label: gifts("make.employees") },
-            { icon: "bulb", label: gifts("make.special") },
+            {
+              icon: "gift",
+              label: gifts("make.sets"),
+              more: gifts("more.sets"),
+            },
+            {
+              icon: "tee",
+              label: gifts("make.merch"),
+              more: gifts("more.merch"),
+            },
+            {
+              icon: "box",
+              label: gifts("make.boxes"),
+              more: gifts("more.boxes"),
+            },
+            {
+              icon: "calendar",
+              label: gifts("make.events"),
+              more: gifts("more.events"),
+            },
+            {
+              icon: "people",
+              label: gifts("make.employees"),
+              more: gifts("more.employees"),
+            },
+            {
+              icon: "bulb",
+              label: gifts("make.special"),
+              more: gifts("more.special"),
+            },
           ]}
         />
       </Section>
