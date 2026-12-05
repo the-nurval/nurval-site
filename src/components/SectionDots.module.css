@@ -60,7 +60,7 @@
   transform: none;
 }
 
-/* Design variant "colour" (?palette=color): the only purple left on the page (owner, 03.12). */
+/* Colour design (main since 05.12): the only purple left on the page (owner, 03.12). */
 :global(:root[data-palette="color"]) .dot:hover::before,
 :global(:root[data-palette="color"]) .dot[aria-current]::before {
   background: #6d47a7;

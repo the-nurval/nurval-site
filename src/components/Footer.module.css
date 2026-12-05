@@ -135,7 +135,7 @@
   }
 }
 
-/* Design variant "colour" (?palette=color): sections have no bottom padding, the footer adds it. */
+/* Colour design (main since 05.12): sections have no bottom padding, the footer adds it. */
 :global(:root[data-palette="color"]) .footer {
   margin-top: var(--section-y);
 }

@@ -53,7 +53,7 @@
   }
 }
 
-/* Design variant "colour" (?palette=color): always black (no dark blocks). */
+/* Colour design (main since 05.12): always black (no dark blocks). */
 :global(:root[data-palette="color"]) .cue,
 :global(:root[data-palette="color"]) .onDark,
 :global(:root[data-palette="color"]) .onDark:hover {

@@ -45,7 +45,7 @@
   padding-top: 0;
 }
 
-/* Design variant "colour" (?palette=color): plain bold headings, no mark. */
+/* Colour design (main since 05.12): plain bold headings, no mark. */
 :global(:root[data-palette="color"]) .mark {
   display: none;
 }

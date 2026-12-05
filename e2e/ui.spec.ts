@@ -224,13 +224,13 @@ test("home: the cue at the bottom of the screen leads section by section", async
   await expect(cue).toBeHidden();
 });
 
-test("scroll cue turns white over the purple contact band", async ({
+test("colour design: the scroll cue stays black over the grey contact block", async ({
   page,
 }) => {
   await page.goto("/en");
   const cue = page.getByTestId("scroll-cue");
   const color = () => cue.evaluate((el) => getComputedStyle(el).color);
-  await expect.poll(color).toBe("rgb(109, 71, 167)");
+  await expect.poll(color).toBe("rgb(17, 17, 17)");
   // Put the contact band under the bottom of the screen, where the cue sits.
   await page.evaluate(() => {
     const band = document.getElementById("contact")!;
@@ -240,7 +240,7 @@ test("scroll cue turns white over the purple contact band", async ({
       behavior: "instant",
     });
   });
-  await expect.poll(color).toBe("rgb(255, 255, 255)");
+  await expect.poll(color).toBe("rgb(17, 17, 17)");
 });
 
 test("home: “Ask for a price” scrolls to the form on the same page", async ({
@@ -281,7 +281,7 @@ test("desktop side dots start with Home and lead back to the top", async ({
   await expect(home).toHaveAttribute("aria-current", "true");
 });
 
-test("home: facts, FAQ and text blocks; colour variant only on request", async ({
+test("home: facts, FAQ and text blocks; colour design by default", async ({
   page,
 }) => {
   await page.goto("/en");
@@ -289,19 +289,14 @@ test("home: facts, FAQ and text blocks; colour variant only on request", async (
     page.getByRole("list", { name: "Why Nurval" }).locator("li"),
   ).toHaveCount(4);
   await expect(page.locator("#faq details")).toHaveCount(6);
-  await expect(page.locator("html")).not.toHaveAttribute(
-    "data-palette",
-    "color",
-  );
-  await page.goto("/en?palette=color");
   await expect(page.locator("html")).toHaveAttribute("data-palette", "color");
 });
 
-test("colour variant: the mobile menu covers the whole screen", async ({
+test("colour design: the mobile menu covers the whole screen", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "mobile", "mobile only");
-  await page.goto("/en?palette=color");
+  await page.goto("/en");
   await page.locator('button[aria-controls="mobile-menu"]').click();
   const menu = page.locator("#mobile-menu");
   await expect(menu).toBeVisible();

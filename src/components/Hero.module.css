@@ -107,7 +107,7 @@
   }
 }
 
-/* Design variant "colour" (?palette=color): no shapes, rounded photo. */
+/* Colour design (main since 05.12): no shapes, rounded photo. */
 :global(:root[data-palette="color"]) .shape,
 :global(:root[data-palette="color"]) .corner {
   display: none;

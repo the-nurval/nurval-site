@@ -202,9 +202,9 @@ a:hover {
 }
 
 /*
- * Design variant "colour" (preview only, ?palette=color, 03.12): after speedy-print.ru.
+ * Design variant "colour" (main since 05.12; first a preview, 03.12): after speedy-print.ru.
  * White page, black text, grey service elements, no purple; tile colours from that site.
- * Not the approved design until the owner decides.
+ * Approved by the owner on 05.12.
  */
 :root[data-palette="color"] {
   --c-accent: #111111;

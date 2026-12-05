@@ -12,7 +12,6 @@ import {
 import { Button } from "@/components/Button";
 import { LeadForm } from "@/components/LeadForm";
 import { Hero } from "@/components/Hero";
-import { Palette } from "@/components/Palette";
 import { ScrollCue } from "@/components/ScrollCue";
 import { Page } from "@/components/Page";
 import { WorkCollage } from "@/components/PageBlocks";
@@ -40,7 +39,6 @@ export default async function HomePage({ params }: LocaleParams) {
 
   return (
     <Page>
-      <Palette />
       <PageLd page="home" extra={[faqPage(faq)]} />
       <ScrollCue
         targets={[

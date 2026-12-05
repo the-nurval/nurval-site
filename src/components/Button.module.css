@@ -74,7 +74,7 @@
   }
 }
 
-/* Design variant "colour" (?palette=color): pill buttons, black and grey, no cut corner. */
+/* Colour design (main since 05.12): pill buttons, black and grey, no cut corner. */
 :global(:root[data-palette="color"]) .btn {
   clip-path: none;
   border-radius: 9999px;

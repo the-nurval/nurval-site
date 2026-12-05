@@ -419,7 +419,7 @@
   }
 }
 
-/* Design variant "colour" (?palette=color): rounded photos. */
+/* Colour design (main since 05.12): rounded photos. */
 :global(:root[data-palette="color"]) .big,
 :global(:root[data-palette="color"]) .small {
   border-radius: 8px;

@@ -16,6 +16,8 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       className={`${onest.variable} ${roboto.variable}`}
       // Lets Next.js switch smooth scrolling off while it moves to the top of a new page.
       data-scroll-behavior="smooth"
+      // Main design since 05.12: the colour design after speedy-print.ru (styles keyed on this attribute).
+      data-palette="color"
       suppressHydrationWarning
     >
       <body>{children}</body>

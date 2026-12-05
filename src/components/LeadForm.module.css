@@ -100,7 +100,7 @@ textarea.input {
   }
 }
 
-/* Design variant "colour" (?palette=color): rounded grey fields. */
+/* Colour design (main since 05.12): rounded grey fields. */
 :global(:root[data-palette="color"]) .input {
   border-color: transparent;
   border-radius: 8px;
