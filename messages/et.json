@@ -143,7 +143,7 @@
         },
         {
           "q": "Kuidas te tarnite?",
-          "a": "Tarne on peaaegu alati tasuta ja teile sobival ajal — kas või kell 22 või laupäeva hommikul. [TODO: tarnepiirkond]."
+          "a": "Tarne on peaaegu alati tasuta ja teile sobival ajal — kas või kell 22 või laupäeva hommikul. Tallinn ja lähiümbrus: võimalik kiirtarne. Eesti ja Balti riigid: +1 päev. Muud piirkonnad: kokkuleppel — palun küsige."
         },
         {
           "q": "Kuidas maksta?",
@@ -163,7 +163,7 @@
         },
         {
           "title": "Tarne",
-          "text": "Tarne on peaaegu alati tasuta ja teile sobival ajal — kas või kell 22 või laupäeva hommikul. [TODO: tarnepiirkond]."
+          "text": "Tarne on peaaegu alati tasuta ja teile sobival ajal — kas või kell 22 või laupäeva hommikul. Tallinn ja lähiümbrus: võimalik kiirtarne. Eesti ja Balti riigid: +1 päev. Muud piirkonnad: kokkuleppel — palun küsige."
         }
       ]
     }

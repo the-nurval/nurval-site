@@ -143,7 +143,7 @@
         },
         {
           "q": "How do you deliver?",
-          "a": "Delivery is almost always free and at a time that suits you — even at 10 pm or on Saturday morning. [TODO: delivery area]."
+          "a": "Delivery is almost always free and at a time that suits you — even at 10 pm or on Saturday morning. Tallinn and nearby areas: express delivery is possible. Estonia and the Baltic states: +1 day. Other regions: by agreement — please ask."
         },
         {
           "q": "How do I pay?",
@@ -163,7 +163,7 @@
         },
         {
           "title": "Delivery",
-          "text": "Delivery is almost always free and at a time that suits you — even at 10 pm or on Saturday morning. [TODO: delivery area]."
+          "text": "Delivery is almost always free and at a time that suits you — even at 10 pm or on Saturday morning. Tallinn and nearby areas: express delivery is possible. Estonia and the Baltic states: +1 day. Other regions: by agreement — please ask."
         }
       ]
     }
