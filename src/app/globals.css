@@ -225,3 +225,10 @@ a:hover {
   --v-slate: #aeaeb0;
   --v-brown: #482323;
 }
+
+/* Long words in big headings (e.g. RU "конфиденциальности" on phones) wrap instead of widening the page. */
+h1,
+h2 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}

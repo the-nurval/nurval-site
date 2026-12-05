@@ -237,3 +237,44 @@ export function CaseCards({
     </ul>
   );
 }
+
+/** Long legal text (privacy policy): numbered sections with paragraphs and lists. */
+export function LegalText({
+  updated,
+  lead,
+  sections,
+}: {
+  updated: string;
+  lead: string;
+  sections: {
+    title: string;
+    paragraphs?: string[];
+    items?: string[];
+    after?: string[];
+  }[];
+}) {
+  return (
+    <div className={styles.legal}>
+      <p className={styles.legalUpdated}>{updated}</p>
+      <p className={styles.legalLead}>{lead}</p>
+      {sections.map((s) => (
+        <section key={s.title} className={styles.legalSection}>
+          <h2 className={styles.legalTitle}>{s.title}</h2>
+          {s.paragraphs?.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          {s.items && (
+            <ul className={styles.legalList}>
+              {s.items.map((it) => (
+                <li key={it}>{it}</li>
+              ))}
+            </ul>
+          )}
+          {s.after?.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}

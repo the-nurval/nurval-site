@@ -349,7 +349,106 @@
     "intro": {
       "title": "Privacy policy"
     },
-    "body": ["[TODO: privacy policy text (GDPR) — provided by the owner]"]
+    "updated": "Last updated: [TODO: date of publication]",
+    "lead": "This policy explains what personal data Nurval OÜ collects through the website nurval.ee, why, how long we keep it and what rights you have. We follow the EU General Data Protection Regulation (GDPR, Regulation (EU) 2016/679) and the Estonian Personal Data Protection Act.",
+    "sections": [
+      {
+        "title": "1. Who is responsible for your data",
+        "paragraphs": [
+          "The controller of your personal data is Nurval OÜ, registry code [TODO: registry code], address [TODO: street address], Tallinn, Estonia.",
+          "For any question about your data, write to info@nurval.ee."
+        ]
+      },
+      {
+        "title": "2. What data we collect",
+        "paragraphs": [
+          "We only collect what you send us yourself and the technical data needed to run the site safely:"
+        ],
+        "items": [
+          "Request form: name, company (optional), e-mail, what you need, quantity, deadline, an attached file and a comment (all optional except name, e-mail and the task).",
+          "Samples form: name, company (optional), e-mail, which samples you would like and the delivery address.",
+          "Letters and calls: your name, contact details and what you write or tell us.",
+          "Technical data: IP address, browser type, the time of the visit and the pages requested. They are recorded by our hosting provider and used by the spam check on the forms."
+        ],
+        "after": [
+          "We do not use analytics, advertising or tracking tools, and we do not collect special categories of personal data. Please do not send us such data in the forms."
+        ]
+      },
+      {
+        "title": "3. Why we use it and on what legal basis",
+        "items": [
+          "To reply to your request, prepare an offer and send samples — steps taken at your request before a contract (GDPR Article 6(1)(b)).",
+          "To fulfil an order: production, delivery and communication about it — performance of a contract (Article 6(1)(b)).",
+          "To keep invoices and accounting records — legal obligation under the Estonian Accounting Act (Article 6(1)(c)).",
+          "To protect the site and the forms from spam and abuse — our legitimate interest in a secure website (Article 6(1)(f))."
+        ],
+        "after": [
+          "Name, e-mail and a description of the task are needed to reply to a request. Without them we cannot answer. We do not make decisions about you by automated means and do not create profiles."
+        ]
+      },
+      {
+        "title": "4. Cookies",
+        "paragraphs": [
+          "The site uses one cookie, NEXT_LOCALE. It remembers the language you chose and is deleted when you close the browser. It is necessary for the site to work as you asked, so it does not need consent. We do not use analytics or advertising cookies.",
+          "The spam check on the forms (Cloudflare Turnstile) looks at technical data of your browser to tell people from bots. It does not track you across other sites."
+        ]
+      },
+      {
+        "title": "5. Who receives your data",
+        "paragraphs": [
+          "We do not sell your data and do not pass it on for marketing. It is processed on our behalf only by the service providers we need to run the site and handle requests:"
+        ],
+        "items": [
+          "Cloudflare, Inc. — website hosting, storage of attached files, spam check on the forms.",
+          "Our e-mail provider — delivery of request notifications and correspondence. [TODO: confirm the provider: Spacemail (Spaceship, Inc.)]",
+          "Our CRM system for keeping track of requests. [TODO: confirm: Supabase, data stored in the EU]",
+          "Production partners and couriers — only the details needed to make and deliver your order (for example, the files and the delivery address).",
+          "Our accountant and public authorities — when required by law."
+        ]
+      },
+      {
+        "title": "6. Transfers outside the European Economic Area",
+        "paragraphs": [
+          "Some of our service providers are based in the United States. In that case your data is protected by the EU–U.S. Data Privacy Framework or by the European Commission's Standard Contractual Clauses."
+        ]
+      },
+      {
+        "title": "7. How long we keep your data",
+        "items": [
+          "Requests and correspondence that did not lead to an order: [TODO: retention period, for example 12 months] after the last contact.",
+          "Orders, invoices and related correspondence: 7 years from the end of the financial year, as required by the Estonian Accounting Act.",
+          "Attached files: together with the request or order they belong to.",
+          "Technical data: for the short period set by our hosting provider, normally not longer than a few days."
+        ],
+        "after": ["After that, the data is deleted."]
+      },
+      {
+        "title": "8. Your rights",
+        "paragraphs": ["You have the right to:"],
+        "items": [
+          "get a copy of your personal data and information about how it is used;",
+          "have incorrect data corrected;",
+          "have your data deleted, if we do not have to keep it by law;",
+          "restrict the processing or object to it, if it is based on our legitimate interest;",
+          "receive the data you gave us in a machine-readable form and pass it to another company."
+        ],
+        "after": [
+          "Write to info@nurval.ee. We will reply within one month. We may ask you to confirm your identity first."
+        ]
+      },
+      {
+        "title": "9. Complaints",
+        "paragraphs": [
+          "If you think we process your data unlawfully, please contact us first — we will try to sort it out. You also have the right to complain to the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon), Tatari 39, 10134 Tallinn, info@aki.ee, www.aki.ee."
+        ]
+      },
+      {
+        "title": "10. Changes to this policy",
+        "paragraphs": [
+          "We may update this policy when our services or the law change. The current version is always on this page, with the date of the last update at the top."
+        ]
+      }
+    ]
   },
   "Forms": {
     "fields": {

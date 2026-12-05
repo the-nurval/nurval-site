@@ -1,7 +1,7 @@
 import { initLocale, type LocaleParams } from "@/lib/locale";
 import { getTranslations } from "next-intl/server";
 import { Page, PageIntro } from "@/components/Page";
-import { Prose } from "@/components/PageBlocks";
+import { LegalText } from "@/components/PageBlocks";
 import { Section } from "@/components/Section";
 import { PageLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/meta";
@@ -18,7 +18,13 @@ export default async function PrivacyPage({ params }: LocaleParams) {
       <PageLd page="privacy" />
       <PageIntro title={t("intro.title")} />
       <Section>
-        <Prose paragraphs={t.raw("body") as string[]} />
+        <LegalText
+          updated={t("updated")}
+          lead={t("lead")}
+          sections={
+            t.raw("sections") as Parameters<typeof LegalText>[0]["sections"]
+          }
+        />
       </Section>
     </Page>
   );

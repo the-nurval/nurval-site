@@ -349,7 +349,106 @@
     "intro": {
       "title": "Privaatsuspoliitika"
     },
-    "body": ["[TODO: privaatsuspoliitika tekst (GDPR) — omanikult]"]
+    "updated": "Viimati uuendatud: [TODO: avaldamise kuupäev]",
+    "lead": "Selles poliitikas selgitame, milliseid isikuandmeid Nurval OÜ veebilehe nurval.ee kaudu kogub, miks, kui kaua neid säilitab ja millised on teie õigused. Järgime Euroopa Liidu isikuandmete kaitse üldmäärust (GDPR, määrus (EL) 2016/679) ja isikuandmete kaitse seadust.",
+    "sections": [
+      {
+        "title": "1. Kes vastutab teie andmete eest",
+        "paragraphs": [
+          "Teie isikuandmete vastutav töötleja on Nurval OÜ, registrikood [TODO: registrikood], aadress [TODO: tänav ja maja], Tallinn, Eesti.",
+          "Andmetega seotud küsimustes kirjutage info@nurval.ee."
+        ]
+      },
+      {
+        "title": "2. Milliseid andmeid kogume",
+        "paragraphs": [
+          "Kogume ainult seda, mida te ise saadate, ning tehnilisi andmeid, mida on vaja veebilehe turvaliseks toimimiseks:"
+        ],
+        "items": [
+          "Päringuvorm: nimi, ettevõte (valikuline), e-post, mida on vaja teha, tiraaž, tähtaeg, lisatud fail ja kommentaar (kohustuslikud on ainult nimi, e-post ja ülesanne).",
+          "Näidiste vorm: nimi, ettevõte (valikuline), e-post, millised näidised soovite ja tarneaadress.",
+          "Kirjad ja kõned: teie nimi, kontaktandmed ja see, mida meile kirjutate või räägite.",
+          "Tehnilised andmed: IP-aadress, brauseri tüüp, külastuse aeg ja avatud lehed. Need salvestab meie majutusteenuse pakkuja ja neid kasutab vormide rämpspostikaitse."
+        ],
+        "after": [
+          "Me ei kasuta analüütika-, reklaami- ega jälgimisvahendeid ega kogu isikuandmete eriliike. Palun ärge saatke selliseid andmeid vormide kaudu."
+        ]
+      },
+      {
+        "title": "3. Milleks andmeid kasutame ja mis alusel",
+        "items": [
+          "Päringule vastamiseks, pakkumise koostamiseks ja näidiste saatmiseks — teie soovil enne lepingu sõlmimist tehtavad toimingud (GDPR artikli 6 lõike 1 punkt b).",
+          "Tellimuse täitmiseks: tootmine, tarne ja sellega seotud suhtlus — lepingu täitmine (artikli 6 lõike 1 punkt b).",
+          "Arvete ja raamatupidamisdokumentide säilitamiseks — raamatupidamise seadusest tulenev kohustus (artikli 6 lõike 1 punkt c).",
+          "Veebilehe ja vormide kaitsmiseks rämpsposti ja kuritarvituste eest — meie õigustatud huvi turvalise veebilehe vastu (artikli 6 lõike 1 punkt f)."
+        ],
+        "after": [
+          "Ilma nime, e-posti ja ülesande kirjelduseta ei saa me päringule vastata. Me ei tee teie kohta automatiseeritud otsuseid ega koosta profiile."
+        ]
+      },
+      {
+        "title": "4. Küpsised",
+        "paragraphs": [
+          "Veebileht kasutab üht küpsist — NEXT_LOCALE. See jätab meelde teie valitud keele ja kustutatakse brauseri sulgemisel. See on vajalik, et veebileht töötaks nii, nagu te soovisite, seega ei ole selleks nõusolekut vaja. Analüütika- ja reklaamiküpsiseid me ei kasuta.",
+          "Vormide rämpspostikaitse (Cloudflare Turnstile) kontrollib brauseri tehnilisi andmeid, et eristada inimest robotist. See ei jälgi teid teistel veebilehtedel."
+        ]
+      },
+      {
+        "title": "5. Kes teie andmeid saavad",
+        "paragraphs": [
+          "Me ei müü teie andmeid ega anna neid turunduseks edasi. Meie nimel töötlevad neid ainult teenusepakkujad, keda vajame veebilehe ja päringute haldamiseks:"
+        ],
+        "items": [
+          "Cloudflare, Inc. — veebilehe majutus, lisatud failide hoidmine, vormide rämpspostikaitse.",
+          "Meie e-posti teenuse pakkuja — päringuteadete edastamine ja kirjavahetus. [TODO: kinnitada teenus: Spacemail (Spaceship, Inc.)]",
+          "Meie CRM-süsteem päringute haldamiseks. [TODO: kinnitada: Supabase, andmed hoitakse ELis]",
+          "Tootmispartnerid ja kullerid — ainult see, mis on vajalik tellimuse valmistamiseks ja tarnimiseks (näiteks failid ja tarneaadress).",
+          "Raamatupidaja ja ametiasutused — kui seda nõuab seadus."
+        ]
+      },
+      {
+        "title": "6. Andmete edastamine väljapoole Euroopa Majanduspiirkonda",
+        "paragraphs": [
+          "Osa meie teenusepakkujatest asub Ameerika Ühendriikides. Sel juhul kaitseb teie andmeid ELi–USA andmekaitseraamistik (Data Privacy Framework) või Euroopa Komisjoni lepingu tüüptingimused."
+        ]
+      },
+      {
+        "title": "7. Kui kaua andmeid säilitame",
+        "items": [
+          "Päringud ja kirjavahetus, millest tellimust ei tulnud: [TODO: säilitamise aeg, näiteks 12 kuud] pärast viimast kontakti.",
+          "Tellimused, arved ja nendega seotud kirjavahetus: 7 aastat majandusaasta lõpust, nagu nõuab raamatupidamise seadus.",
+          "Lisatud failid: koos päringu või tellimusega, mille juurde need kuuluvad.",
+          "Tehnilised andmed: majutusteenuse pakkuja määratud lühikese aja, tavaliselt mitte kauem kui paar päeva."
+        ],
+        "after": ["Seejärel andmed kustutatakse."]
+      },
+      {
+        "title": "8. Teie õigused",
+        "paragraphs": ["Teil on õigus:"],
+        "items": [
+          "saada koopia oma isikuandmetest ja teavet nende kasutamise kohta;",
+          "lasta parandada ebaõiged andmed;",
+          "nõuda andmete kustutamist, kui seadus ei kohusta meid neid säilitama;",
+          "piirata andmete töötlemist või esitada selle vastu vastuväide, kui töötlemine põhineb meie õigustatud huvil;",
+          "saada meile antud andmed masinloetaval kujul ja anda need üle teisele ettevõttele."
+        ],
+        "after": [
+          "Kirjutage info@nurval.ee. Vastame ühe kuu jooksul. Võime enne paluda teil oma isikut kinnitada."
+        ]
+      },
+      {
+        "title": "9. Kaebused",
+        "paragraphs": [
+          "Kui leiate, et töötleme teie andmeid ebaseaduslikult, võtke palun kõigepealt meiega ühendust — püüame küsimuse lahendada. Teil on ka õigus esitada kaebus Andmekaitse Inspektsioonile, Tatari 39, 10134 Tallinn, info@aki.ee, www.aki.ee."
+        ]
+      },
+      {
+        "title": "10. Poliitika muutmine",
+        "paragraphs": [
+          "Võime poliitikat uuendada, kui meie teenused või seadused muutuvad. Kehtiv versioon on alati sellel lehel, viimase uuenduse kuupäev on üleval."
+        ]
+      }
+    ]
   },
   "Forms": {
     "fields": {
