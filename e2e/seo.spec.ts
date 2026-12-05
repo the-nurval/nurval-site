@@ -90,3 +90,14 @@ test("llms.txt lists the FAQ answers without placeholders", async ({
   expect(txt).toContain("Frequently asked questions");
   expect(txt).not.toContain("[TODO");
 });
+
+test("privacy policy has no placeholders or technical names", async ({
+  page,
+}) => {
+  for (const l of ["en", "et", "ru"]) {
+    await page.goto(`/${l}/privacy`);
+    const text = await page.locator("main").innerText();
+    expect(text).not.toContain("TODO");
+    expect(text).not.toContain("NEXT_LOCALE");
+  }
+});

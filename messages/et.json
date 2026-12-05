@@ -349,7 +349,7 @@
     "intro": {
       "title": "Privaatsuspoliitika"
     },
-    "updated": "Viimati uuendatud: [TODO: avaldamise kuupäev]",
+    "updated": "Viimati uuendatud: 5. detsember 2026",
     "lead": "Selles poliitikas selgitame, milliseid isikuandmeid Nurval OÜ veebilehe nurval.ee kaudu kogub, miks, kui kaua neid säilitab ja millised on teie õigused. Järgime Euroopa Liidu isikuandmete kaitse üldmäärust (GDPR, määrus (EL) 2016/679) ja isikuandmete kaitse seadust.",
     "sections": [
       {
@@ -390,7 +390,7 @@
       {
         "title": "4. Küpsised",
         "paragraphs": [
-          "Veebileht kasutab üht küpsist — NEXT_LOCALE. See jätab meelde teie valitud keele ja kustutatakse brauseri sulgemisel. See on vajalik, et veebileht töötaks nii, nagu te soovisite, seega ei ole selleks nõusolekut vaja. Analüütika- ja reklaamiküpsiseid me ei kasuta.",
+          "Veebileht kasutab üht tehnilist küpsist: see jätab meelde teie valitud keele ja kustutatakse brauseri sulgemisel. See on vajalik, et veebileht töötaks nii, nagu te soovisite, seega ei ole selleks nõusolekut vaja. Analüütika- ja reklaamiküpsiseid me ei kasuta.",
           "Vormide rämpspostikaitse (Cloudflare Turnstile) kontrollib brauseri tehnilisi andmeid, et eristada inimest robotist. See ei jälgi teid teistel veebilehtedel."
         ]
       },
