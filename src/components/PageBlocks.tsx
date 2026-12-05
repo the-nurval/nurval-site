@@ -240,11 +240,9 @@ export function CaseCards({
 
 /** Long legal text (privacy policy): numbered sections with paragraphs and lists. */
 export function LegalText({
-  updated,
   lead,
   sections,
 }: {
-  updated: string;
   lead: string;
   sections: {
     title: string;
@@ -255,7 +253,6 @@ export function LegalText({
 }) {
   return (
     <div className={styles.legal}>
-      <p className={styles.legalUpdated}>{updated}</p>
       <p className={styles.legalLead}>{lead}</p>
       {sections.map((s) => (
         <section key={s.title} className={styles.legalSection}>

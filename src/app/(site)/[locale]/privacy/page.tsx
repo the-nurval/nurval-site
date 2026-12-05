@@ -19,7 +19,6 @@ export default async function PrivacyPage({ params }: LocaleParams) {
       <PageIntro title={t("intro.title")} />
       <Section>
         <LegalText
-          updated={t("updated")}
           lead={t("lead")}
           sections={
             t.raw("sections") as Parameters<typeof LegalText>[0]["sections"]
