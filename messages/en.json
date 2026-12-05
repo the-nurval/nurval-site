@@ -117,8 +117,8 @@
           "text": "We check every file before printing"
         },
         {
-          "title": "[TODO: response time]",
-          "text": "Reply to a request with price and deadlines"
+          "title": "Reply within an hour",
+          "text": "Price for standard jobs within an hour; complex projects are reviewed individually"
         }
       ]
     },
@@ -434,11 +434,15 @@
           "Newsletter: until you unsubscribe.",
           "Technical data: for the short period set by our hosting provider, normally not longer than a few days."
         ],
-        "after": ["After that, the data is deleted."]
+        "after": [
+          "After that, the data is deleted."
+        ]
       },
       {
         "title": "10. Your rights",
-        "paragraphs": ["You have the right to:"],
+        "paragraphs": [
+          "You have the right to:"
+        ],
         "items": [
           "get a copy of your personal data and information about how it is used;",
           "have incorrect data corrected;",

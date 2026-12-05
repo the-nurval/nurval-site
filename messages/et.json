@@ -117,8 +117,8 @@
           "text": "Kontrollime iga faili enne trükki"
         },
         {
-          "title": "[TODO: vastamise aeg]",
-          "text": "Vastus päringule koos hinna ja tähtaegadega"
+          "title": "Vastus tunni jooksul",
+          "text": "Tüüptööde hind tunni jooksul, keerukamaid projekte vaatame läbi eraldi"
         }
       ]
     },
@@ -434,11 +434,15 @@
           "Uudiskiri: kuni te sellest loobute.",
           "Tehnilised andmed: majutusteenuse pakkuja määratud lühikese aja, tavaliselt mitte kauem kui paar päeva."
         ],
-        "after": ["Seejärel andmed kustutatakse."]
+        "after": [
+          "Seejärel andmed kustutatakse."
+        ]
       },
       {
         "title": "10. Teie õigused",
-        "paragraphs": ["Teil on õigus:"],
+        "paragraphs": [
+          "Teil on õigus:"
+        ],
         "items": [
           "saada koopia oma isikuandmetest ja teavet nende kasutamise kohta;",
           "lasta parandada ebaõiged andmed;",
