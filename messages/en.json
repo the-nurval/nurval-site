@@ -127,7 +127,7 @@
       "items": [
         {
           "q": "How long does an order take?",
-          "a": "It depends on the product and the run: [TODO: typical lead times by service]. We give the exact deadline in our reply to your request."
+          "a": "Usually 1 to 3 working days, depending on the complexity of the order and the current production schedule. We give the exact deadline in our reply to your request."
         },
         {
           "q": "What files do you accept?",

@@ -127,7 +127,7 @@
       "items": [
         {
           "q": "Kui kaua tellimuse valmimine võtab?",
-          "a": "See sõltub tootest ja tiraažist: [TODO: tüüpilised tähtajad teenuste kaupa]. Täpse tähtaja anname vastuses teie päringule."
+          "a": "Tavaliselt 1 kuni 3 tööpäeva, sõltuvalt tellimuse keerukusest ja tootmise hetke koormusest. Täpse tähtaja anname vastuses teie päringule."
         },
         {
           "q": "Milliseid faile te vastu võtate?",
