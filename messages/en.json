@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Nurval",
-    "description": "[TODO: page description, about 150 characters]",
+    "description": "Printing, labels and packaging, textile printing and corporate gifts for businesses in Tallinn and Estonia — from idea to finished run.",
     "pages": {
       "home": "Nurval — printing, labels, textile and corporate gifts in Tallinn",
       "services": "Services",
@@ -489,7 +489,7 @@
     "sending": "Sending…",
     "sent": {
       "title": "Thank you!",
-      "request": "We have received your request and will reply by e-mail. [TODO: response time]",
+      "request": "We have received your request and will reply by e-mail. For standard jobs we will send you a price within an hour; complex projects are quoted individually.",
       "samples": "We have received your samples request and will contact you by e-mail. [TODO: when samples are sent]"
     },
     "errors": {

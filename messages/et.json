@@ -1,7 +1,7 @@
 {
   "Meta": {
     "title": "Nurval",
-    "description": "[TODO: lehe kirjeldus, umbes 150 tähemärki]",
+    "description": "Trükised, etiketid ja pakendid, tekstiilitrükk ja ärikingitused ettevõtetele Tallinnas ja üle Eesti — ideest valmis tiraažini.",
     "pages": {
       "home": "Nurval — trükised, etiketid, tekstiil ja ärikingitused Tallinnas",
       "services": "Teenused",
@@ -489,7 +489,7 @@
     "sending": "Saatmine…",
     "sent": {
       "title": "Aitäh!",
-      "request": "Saime teie päringu kätte ja vastame e-posti teel. [TODO: vastamise aeg]",
+      "request": "Saime teie päringu kätte ja vastame e-posti teel. Tavatööde hinna saadame tunni jooksul, keerukamaid projekte vaatame läbi eraldi.",
       "samples": "Saime teie näidiste päringu kätte ja võtame e-posti teel ühendust. [TODO: millal näidised saadetakse]"
     },
     "errors": {
